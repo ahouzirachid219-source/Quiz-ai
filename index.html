@@ -7,33 +7,39 @@
 <title>QUIZ AI</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;padding:18px;background:#080b14;color:white;font-family:Arial,sans-serif}
-header{text-align:center;padding:25px 0}
+body{margin:0;padding:16px;background:#080b14;color:white;font-family:Arial,sans-serif}
+header{text-align:center;padding:22px 0}
 header h1{font-size:38px;margin:0;background:linear-gradient(90deg,#00e5ff,#9b5cff);-webkit-background-clip:text;color:transparent}
-header p,.small{color:#9ba5bd}
-.stats{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:15px}
-.stat,.panel{background:#141a2b;border:1px solid #293550;border-radius:14px;padding:14px}
-.stat{color:#00e5ff;font-weight:bold}
+header p,.muted{color:#9ba5bd}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0}
+.stat{background:#141a2b;border:1px solid #293550;border-radius:12px;padding:12px 5px;text-align:center;font-size:13px;color:#00e5ff}
+.stat b{display:block;font-size:19px;margin-top:5px}
 h2{font-size:21px}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.category{background:linear-gradient(145deg,#171e32,#101525);border:1px solid #293550;border-radius:14px;padding:16px 8px;text-align:center;cursor:pointer;min-height:100px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.category{background:linear-gradient(145deg,#171e32,#101525);border:1px solid #293550;border-radius:14px;padding:15px 7px;text-align:center;cursor:pointer;min-height:96px}
 .category:active{transform:scale(.96)}
-.emoji{font-size:29px}
-.category h3{font-size:14px;margin:8px 0}
-button,select{width:100%;padding:14px;border:0;border-radius:10px;margin-top:12px;font-size:15px}
+.emoji{font-size:27px}
+.category h3{font-size:13px;margin:8px 0 0}
+.panel{background:#141a2b;border:1px solid #293550;border-radius:15px;padding:18px;margin-top:15px}
+button,select{width:100%;padding:14px;border:0;border-radius:10px;margin-top:11px;font-size:15px}
 button{background:linear-gradient(90deg,#00c9e8,#7955ff);color:white;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.5}
 select{background:#202a40;color:white}
 .hidden{display:none!important}
-.option{background:#202a40;border:1px solid #34415e;border-radius:10px;padding:15px;margin:10px 0;cursor:pointer}
+.option{background:#202a40;border:1px solid #34415e;border-radius:10px;padding:15px;margin:10px 0;cursor:pointer;line-height:1.4}
 .correct{background:#12633d;border-color:#25e68b}
 .wrong{background:#762b39;border-color:#ff5368}
-.topline{display:flex;justify-content:space-between;color:#aab4ca;font-size:14px}
+.topline{display:flex;justify-content:space-between;color:#aab4ca;font-size:13px;gap:8px}
 .progress{height:7px;background:#293550;border-radius:10px;margin:15px 0;overflow:hidden}
 .bar{height:100%;background:#00e5ff;width:0}
-.question{font-size:20px;line-height:1.5;margin:22px 0}
+.question{font-size:19px;line-height:1.5;margin:22px 0}
 .result{text-align:center;padding:25px}
 .result h1{font-size:42px;color:#00e5ff}
-footer{text-align:center;color:#65718a;margin:35px 0}
+.feature{background:#171e32;border:1px solid #293550;border-radius:12px;padding:14px;margin:9px 0}
+.feature h3{margin:0 0 6px}
+.feature p{color:#aab4ca;font-size:13px;margin:0}
+.tag{display:inline-block;background:#26334b;padding:5px 9px;border-radius:20px;font-size:11px;color:#00e5ff;margin-top:6px}
+footer{text-align:center;color:#65718a;margin:30px 0}
 @media(min-width:650px){body{max-width:850px;margin:auto}.grid{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
@@ -45,59 +51,86 @@ footer{text-align:center;color:#65718a;margin:35px 0}
 </header>
 
 <div class="stats">
-<div class="stat">🏆 XP: <span id="xp">0</span></div>
-<div class="stat">⭐ Level: <span id="level">1</span></div>
+ <div class="stat">🏆 XP<b id="xp">0</b></div>
+ <div class="stat">⭐ LEVEL<b id="level">1</b></div>
+ <div class="stat">🔥 STREAK<b id="streak">0</b></div>
 </div>
 
 <section id="home">
-<h2>🎮 Choose Your Category</h2>
-<div class="grid" id="categories"></div>
+ <button onclick="dailyChallenge()">📅 DAILY CHALLENGE</button>
+ <button onclick="randomQuiz()" style="background:linear-gradient(90deg,#ff8a00,#ff416c)">🎲 RANDOM QUIZ</button>
+
+ <h2>🎮 Choose Your Category</h2>
+ <div class="grid" id="categories"></div>
+
+ <h2>🏅 Your Achievements</h2>
+ <div id="achievements"></div>
+
+ <h2>📊 Your Statistics</h2>
+ <div class="panel">
+  <p>Completed quizzes: <b id="played">0</b></p>
+  <p>Correct answers: <b id="totalCorrect">0</b></p>
+  <p>Best score: <b id="best">0</b></p>
+  <p>🎁 Rewards: <b id="rewards">0</b></p>
+ </div>
+
+ <div class="panel">
+  <h3>🔊 Sound Effects</h3>
+  <select id="soundSetting" onchange="setSound(this.value)">
+   <option value="on">Sound ON</option>
+   <option value="off">Sound OFF</option>
+  </select>
+ </div>
 </section>
 
 <section id="settings" class="panel hidden">
-<h2 id="categoryTitle"></h2>
-<label>Difficulty</label>
-<select id="difficulty">
-<option value="">Mixed Difficulty</option>
-<option value="easy">Easy</option>
-<option value="medium">Medium</option>
-<option value="hard">Hard</option>
-</select>
-<label>Number of Questions</label>
-<select id="amount">
-<option value="10">10 Questions</option>
-<option value="20" selected>20 Questions</option>
-</select>
-<button onclick="startQuiz()">🚀 START QUIZ</button>
-<button onclick="goHome()" style="background:#293550">← Back</button>
+ <h2 id="categoryTitle">Quiz</h2>
+ <label>Difficulty</label>
+ <select id="difficulty">
+  <option value="">Mixed Difficulty</option>
+  <option value="easy">Easy</option>
+  <option value="medium">Medium</option>
+  <option value="hard">Hard</option>
+ </select>
+ <label>Number of Questions</label>
+ <select id="amount">
+  <option value="10">10 Questions</option>
+  <option value="20" selected>20 Questions</option>
+ </select>
+ <button id="startButton" onclick="startQuiz()">🚀 START QUIZ</button>
+ <button onclick="goHome()" style="background:#293550">← BACK</button>
 </section>
 
 <section id="game" class="panel hidden">
-<div class="topline">
-<span id="count">Question 1</span>
-<span>⏱️ <span id="timer">20</span>s</span>
-</div>
-<div class="progress"><div class="bar" id="bar"></div></div>
-<div class="question" id="question"></div>
-<div id="options"></div>
-<p id="feedback" class="small"></p>
-<button id="next" class="hidden" onclick="nextQuestion()">NEXT →</button>
+ <div class="topline">
+  <span id="count">Question 1</span>
+  <span>❤️ <span id="lives">3</span></span>
+  <span>⏱️ <span id="timer">20</span>s</span>
+ </div>
+ <div class="progress"><div class="bar" id="bar"></div></div>
+ <div class="question" id="question"></div>
+ <div id="options"></div>
+ <p id="feedback" class="muted"></p>
+ <button id="next" class="hidden" onclick="nextQuestion()">NEXT →</button>
 </section>
 
 <section id="result" class="panel result hidden">
-<h2>QUIZ COMPLETED!</h2>
-<h1 id="finalScore">0/20</h1>
-<p id="message"></p>
-<p>🏆 XP Earned: <span id="earned">0</span></p>
-<button onclick="goHome()">🏠 HOME</button>
-<button onclick="startQuiz()">🔄 PLAY AGAIN</button>
+ <h2>QUIZ COMPLETED!</h2>
+ <h1 id="finalScore">0/10</h1>
+ <p id="message"></p>
+ <p>🏆 XP Earned: <b id="earned">0</b></p>
+ <p>❤️ Lives left: <b id="remainingLives">0</b></p>
+ <button onclick="goHome()">🏠 HOME</button>
+ <button onclick="startQuiz()">🔄 PLAY AGAIN</button>
 </section>
 
 <footer>⚡ QUIZ AI • Train Your Brain</footer>
 
 <script>
 const categories=[
-["⚽","Sports",21],
+["⚽","Football","football"],
+["🥊","UFC & Boxing","ufc"],
+["🏅","Sports",21],
 ["🧮","Math",19],
 ["🔬","Science",17],
 ["🌍","Geography",22],
@@ -111,7 +144,6 @@ const categories=[
 ["🚗","Cars",28],
 ["🐾","Animals",27],
 ["🎵","Music",12],
-["🥊","UFC & Boxing",21],
 ["🏎️","Racing",21],
 ["🏍️","Motorcycles",28],
 ["🥋","Martial Arts",21],
@@ -129,21 +161,128 @@ const categories=[
 ["✈️","Travel",22]
 ];
 
+// Each custom question has four answers and one correct answer.
+// Questions in each custom category are unique.
+
+const custom={
+football:[
+["How many players does one football team have on the pitch?",["9","10","11","12"],2],
+["Which country won the 2022 World Cup?",["France","Argentina","Brazil","Germany"],1],
+["Which club is known as the Red Devils?",["Liverpool","Manchester United","Chelsea","Arsenal"],1],
+["How many minutes is a standard football match?",["80","90","100","120"],1],
+["Which player is known as CR7?",["Messi","Neymar","Cristiano Ronaldo","Mbappe"],2],
+["Which country won the 2018 World Cup?",["Germany","France","Croatia","Spain"],1],
+["What is the goalkeeper allowed to use inside their own penalty area?",["Only feet","Hands","Head only","Nothing"],1],
+["Which club plays at the Santiago Bernabeu?",["Barcelona","Real Madrid","Atletico Madrid","Sevilla"],1],
+["How many points does a team get for a league win?",["1","2","3","4"],2],
+["Which country hosted the 2010 World Cup?",["Brazil","South Africa","Russia","Qatar"],1],
+["What colour card means a player is sent off?",["Yellow","Blue","Red","Green"],2],
+["Which club is based in Liverpool?",["Arsenal","Liverpool FC","Chelsea","Everton only"],1],
+["Which player won the 2022 World Cup Golden Ball?",["Mbappe","Messi","Modric","Griezmann"],1],
+["Which country has won the most men's FIFA World Cups?",["Germany","Italy","Brazil","Argentina"],2],
+["What is it called when a player scores three goals in one match?",["Double","Hat-trick","Triple pass","Penalty"],1],
+["Which position usually protects the goal?",["Striker","Goalkeeper","Winger","Midfielder"],1],
+["Which club is nicknamed The Gunners?",["Arsenal","Chelsea","Tottenham","Newcastle"],0],
+["Which nation won Euro 2024?",["England","France","Spain","Portugal"],2],
+["What is the maximum number of substitutions generally allowed in modern top-level football matches?",["2","3","5","8"],2],
+["Which Moroccan player is known as Hakim Ziyech?",["Goalkeeper","Footballer","Tennis player","Boxer"],1]
+],
+ufc:[
+["What does UFC stand for?",["Ultimate Fighting Championship","United Fight Club","Universal Fighting Competition","Ultimate Football Championship"],0],
+["In which sport is a knockout a way to win?",["Boxing","Swimming","Golf","Cycling"],0],
+["What is the main fighting area in the UFC called?",["Ring","Octagon","Court","Track"],1],
+["How many sides does the UFC fighting cage have?",["4","6","8","10"],2],
+["Which martial art focuses on ground fighting and submissions?",["BJJ","Tennis","Cricket","Golf"],0],
+["What does TKO mean?",["Technical Knockout","Total Kick Off","Team Knockout","Timed Kick Out"],0],
+["Which country is Khabib Nurmagomedov from?",["Brazil","Russia","USA","Canada"],1],
+["What is a submission victory?",["Winning by points","Making opponent tap out","Winning by running","Winning by a coin toss"],1],
+["How many rounds are usually in a standard non-title UFC fight?",["2","3","5","7"],1],
+["Which fighter is known as The Notorious?",["Khabib","Conor McGregor","Jon Jones","Anderson Silva"],1],
+["Which country is Alex Pereira from?",["Mexico","Brazil","France","Japan"],1],
+["What is the referee's job in a fight?",["Sell tickets","Enforce rules and protect fighters","Choose music","Train the fighters"],1],
+["Which sport uses a boxing ring?",["Boxing","Football","Basketball","Swimming"],0],
+["What does KO stand for?",["Kick Only","Knockout","Keep Out","Knee Opening"],1],
+["Which fighter is famous for the nickname Bones?",["Jon Jones","Khabib","Nate Diaz","Max Holloway"],0],
+["What is a weight class used for?",["Choosing gloves","Grouping fighters by weight","Choosing the venue","Choosing the referee"],1],
+["Which fighting style is associated with Muay Thai?",["Eight limbs","Only wrestling","Only boxing","Sword fighting"],0],
+["What is a fight decided by judges called?",["Decision","Submission","Knockout","Walkover"],0],
+["Which country is Israel Adesanya associated with as a fighter?",["New Zealand","Spain","Italy","Germany"],0],
+["What does a corner team do?",["Support and advise a fighter between rounds","Judge the fight","Sell the cage","Choose the winner"],0]
+]
+};
+
 let currentCategory=null;
 let questions=[];
-let index=0;
-let score=0;
-let xp=Number(localStorage.getItem("quizXP")||0);
-let timer=null;
-let timeLeft=20;
-let answered=false;
+let index=0,score=0,lives=3,timeLeft=20;
+let timer=null,answered=false;
+let xp=Number(localStorage.getItem("qa_xp")||0);
+let played=Number(localStorage.getItem("qa_played")||0);
+let totalCorrect=Number(localStorage.getItem("qa_correct")||0);
+let best=Number(localStorage.getItem("qa_best")||0);
+let streak=Number(localStorage.getItem("qa_streak")||0);
+let rewards=Number(localStorage.getItem("qa_rewards")||0);
+let soundOn=localStorage.getItem("qa_sound")!=="off";
+let dailyMode=false;
 let lastAmount=20;
+let quizFinished=false;
+
+const achievements=[
+["first","🎯 First Quiz","Complete your first quiz."],
+["perfect","💯 Perfect Score","Get every answer correct."],
+["ten","🔥 10 Correct","Answer 10 questions correctly."],
+["five","🏆 Five Quizzes","Complete five quizzes."],
+["champion","👑 Champion","Reach 500 XP."]
+];
+
+let unlocked=JSON.parse(localStorage.getItem("qa_achievements")||"[]");
+
+function save(){
+ localStorage.setItem("qa_xp",xp);
+ localStorage.setItem("qa_played",played);
+ localStorage.setItem("qa_correct",totalCorrect);
+ localStorage.setItem("qa_best",best);
+ localStorage.setItem("qa_streak",streak);
+ localStorage.setItem("qa_rewards",rewards);
+ localStorage.setItem("qa_achievements",JSON.stringify(unlocked));
+}
 
 function updateStats(){
  document.getElementById("xp").textContent=xp;
  document.getElementById("level").textContent=Math.floor(xp/100)+1;
+ document.getElementById("streak").textContent=streak;
+ document.getElementById("played").textContent=played;
+ document.getElementById("totalCorrect").textContent=totalCorrect;
+ document.getElementById("best").textContent=best;
+ document.getElementById("rewards").textContent=rewards;
+ renderAchievements();
 }
 updateStats();
+
+function renderAchievements(){
+ const el=document.getElementById("achievements");
+ el.innerHTML="";
+ achievements.forEach(a=>{
+  const done=unlocked.includes(a[0]);
+  const div=document.createElement("div");
+  div.className="feature";
+  div.innerHTML=`<h3>${done?"✅":"🔒"} ${a[1]}</h3><p>${a[2]}</p><span class="tag">${done?"UNLOCKED":"LOCKED"}</span>`;
+  el.appendChild(div);
+ });
+}
+
+function unlock(id){
+ if(unlocked.includes(id))return;
+ unlocked.push(id);
+ rewards++;
+ save();
+ alert("🏅 Achievement unlocked!");
+}
+
+function show(id){
+ ["home","settings","game","result"].forEach(x=>
+ document.getElementById(x).classList.add("hidden"));
+ document.getElementById(id).classList.remove("hidden");
+}
 
 const box=document.getElementById("categories");
 categories.forEach(([emoji,name,id])=>{
@@ -154,17 +293,51 @@ categories.forEach(([emoji,name,id])=>{
  box.appendChild(div);
 });
 
-function show(id){
- ["home","settings","game","result"].forEach(x=>
- document.getElementById(x).classList.add("hidden"));
- document.getElementById(id).classList.remove("hidden");
-}
-
 function chooseCategory(name,id){
  currentCategory={name,id};
+ dailyMode=false;
  document.getElementById("categoryTitle").textContent=
- categories.find(x=>x[1]===name)[0]+" "+name;
+ categories.find(c=>c[1]===name)[0]+" "+name;
  show("settings");
+}
+
+function goHome(){
+ clearInterval(timer);
+ show("home");
+ updateStats();
+}
+
+function setSound(value){
+ soundOn=value==="on";
+ localStorage.setItem("qa_sound",value);
+}
+
+document.getElementById("soundSetting").value=soundOn?"on":"off";
+
+function beep(frequency=600){
+ if(!soundOn)return;
+ try{
+  const AudioContext=window.AudioContext||window.webkitAudioContext;
+  const ctx=new AudioContext();
+  const osc=ctx.createOscillator();
+  const gain=ctx.createGain();
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+  osc.frequency.value=frequency;
+  gain.gain.value=.06;
+  osc.start();
+  osc.stop(ctx.currentTime+.12);
+  osc.onended=()=>ctx.close();
+ }catch(e){}
+}
+
+function shuffle(arr){
+ const a=[...arr];
+ for(let i=a.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [a[i],a[j]]=[a[j],a[i]];
+ }
+ return a;
 }
 
 function decode(text){
@@ -173,71 +346,103 @@ function decode(text){
  return el.value;
 }
 
-function shuffle(arr){
- for(let i=arr.length-1;i>0;i--){
-  const j=Math.floor(Math.random()*(i+1));
-  [arr[i],arr[j]]=[arr[j],arr[i]];
+function customQuestions(id,amount){
+ const bank=custom[id]||[];
+ if(bank.length<amount)throw new Error("Not enough unique questions.");
+ return shuffle(bank).slice(0,amount).map(q=>({
+  question:q[0],
+  answers:shuffle(q[1].map(x=>x)),
+  correct:shuffleCorrectIndex(q[1],q[2])
+ }));
+}
+
+// Preserve the correct answer while shuffling the choices.
+function shuffleCorrectIndex(original,correct){
+ const correctAnswer=original[correct];
+ return shuffle(original).indexOf(correctAnswer);
+}
+
+async function fetchQuestions(id,amount,difficulty){
+ const url=new URL("https://opentdb.com/api.php");
+ url.searchParams.set("amount",amount);
+ url.searchParams.set("category",id);
+ url.searchParams.set("type","multiple");
+ if(difficulty)url.searchParams.set("difficulty",difficulty);
+
+ const response=await fetch(url.toString());
+ if(!response.ok)throw new Error("Network problem");
+ const data=await response.json();
+ if(data.response_code!==0)throw new Error("Not enough questions for this selection.");
+
+ const seen=new Set();
+ const result=[];
+
+ data.results.forEach(q=>{
+  const question=decode(q.question);
+  const key=question.toLowerCase().trim();
+  if(seen.has(key))return;
+  seen.add(key);
+
+  const answers=shuffle([
+   ...q.incorrect_answers.map(decode),
+   decode(q.correct_answer)
+  ]);
+  result.push({
+   question,
+   answers,
+   correct:answers.indexOf(decode(q.correct_answer))
+  });
+ });
+
+ if(result.length<amount)throw new Error("Not enough unique questions.");
+ return shuffle(result).slice(0,amount);
+}
+
+function dailyChallenge(){
+ const today=new Date().toISOString().slice(0,10);
+ const done=localStorage.getItem("qa_daily");
+ if(done===today){
+  alert("You have already completed today's challenge! Come back tomorrow.");
+  return;
  }
- return arr;
+ const options=categories.filter(c=>typeof c[2]==="number");
+ const chosen=options[Math.floor(Math.random()*options.length)];
+ currentCategory={name:chosen[1],id:chosen[2]};
+ dailyMode=true;
+ document.getElementById("categoryTitle").textContent="📅 Daily Challenge: "+chosen[1];
+ document.getElementById("amount").value="10";
+ document.getElementById("difficulty").value="";
+ show("settings");
+}
+
+function randomQuiz(){
+ const chosen=categories[Math.floor(Math.random()*categories.length)];
+ chooseCategory(chosen[1],chosen[2]);
 }
 
 async function startQuiz(){
  clearInterval(timer);
- lastAmount=Number(document.getElementById("amount").value);
+ const button=document.getElementById("startButton");
+ const amount=Number(document.getElementById("amount").value);
  const difficulty=document.getElementById("difficulty").value;
- const button=document.querySelector("#settings button");
-
+ lastAmount=amount;
  button.disabled=true;
- button.textContent="⏳ LOADING QUESTIONS...";
+ button.textContent="⏳ LOADING...";
 
  try{
-  const url=new URL("https://opentdb.com/api.php");
-  url.searchParams.set("amount",String(lastAmount));
-  url.searchParams.set("category",String(currentCategory.id));
-  url.searchParams.set("type","multiple");
-  if(difficulty)url.searchParams.set("difficulty",difficulty);
-
-  const response=await fetch(url.toString());
-  if(!response.ok)throw new Error("Network error");
-
-  const data=await response.json();
-
-  if(data.response_code!==0 || data.results.length<lastAmount){
-   throw new Error("Not enough questions available");
+  if(currentCategory.id==="football"||currentCategory.id==="ufc"){
+   questions=customQuestions(currentCategory.id,amount);
+  }else{
+   questions=await fetchQuestions(currentCategory.id,amount,difficulty);
   }
-
-  const seen=new Set();
-  questions=[];
-
-  data.results.forEach(q=>{
-   const key=decode(q.question).toLowerCase().trim();
-   if(seen.has(key))return;
-   seen.add(key);
-
-   const answers=shuffle([
-    ...q.incorrect_answers.map(decode),
-    decode(q.correct_answer)
-   ]);
-
-   questions.push({
-    question:decode(q.question),
-    answers:answers,
-    correct:answers.indexOf(decode(q.correct_answer))
-   });
-  });
-
-  if(questions.length<lastAmount){
-   throw new Error("Not enough unique questions");
-  }
-
-  questions=shuffle(questions).slice(0,lastAmount);
   index=0;
   score=0;
+  lives=3;
+  quizFinished=false;
   show("game");
   displayQuestion();
-
  }catch(error){
-  alert("Could not load enough unique questions. Please try again or choose another difficulty.");
+  alert("Could not load enough unique questions. Please try another difficulty or category.\n\n"+error.message);
  }finally{
   button.disabled=false;
   button.textContent="🚀 START QUIZ";
@@ -248,8 +453,8 @@ function displayQuestion(){
  answered=false;
  clearInterval(timer);
  timeLeft=20;
-
  document.getElementById("timer").textContent=timeLeft;
+ document.getElementById("lives").textContent=lives;
  document.getElementById("count").textContent=
  "Question "+(index+1)+" / "+questions.length;
  document.getElementById("bar").style.width=
@@ -260,7 +465,6 @@ function displayQuestion(){
 
  const options=document.getElementById("options");
  options.innerHTML="";
-
  questions[index].answers.forEach((answer,i)=>{
   const div=document.createElement("div");
   div.className="option";
@@ -280,43 +484,71 @@ function selectAnswer(choice){
  if(answered)return;
  answered=true;
  clearInterval(timer);
-
  const correct=questions[index].correct;
- document.querySelectorAll(".option").forEach((el,i)=>{
+ const options=document.querySelectorAll(".option");
+
+ options.forEach((el,i)=>{
   if(i===correct)el.classList.add("correct");
-  if(i===choice && choice!==correct)el.classList.add("wrong");
+  if(i===choice&&choice!==correct)el.classList.add("wrong");
  });
 
  if(choice===correct){
   score++;
-  document.getElementById("feedback").textContent="✅ Correct!";
+  beep(850);
+  document.getElementById("feedback").textContent="✅ Correct answer!";
  }else{
+  lives--;
+  beep(200);
+  document.getElementById("lives").textContent=lives;
   document.getElementById("feedback").textContent=
-  choice===-1?"⏰ Time is up!":"❌ Wrong answer!";
+   choice===-1?"⏰ Time is up!":"❌ Wrong answer!";
  }
 
  document.getElementById("next").classList.remove("hidden");
  document.getElementById("next").textContent=
- index===questions.length-1?"SEE RESULTS 🏆":"NEXT →";
+ (index===questions.length-1||lives===0)?"SEE RESULTS 🏆":"NEXT →";
 }
 
 function nextQuestion(){
  if(!answered)return;
+ if(lives===0||index===questions.length-1){
+  finishQuiz();
+  return;
+ }
  index++;
- if(index<questions.length)displayQuestion();
- else finishQuiz();
+ displayQuestion();
 }
 
 function finishQuiz(){
+ if(quizFinished)return;
+ quizFinished=true;
  clearInterval(timer);
+
  const earned=score*10;
  xp+=earned;
- localStorage.setItem("quizXP",xp);
- updateStats();
+ played++;
+ totalCorrect+=score;
+ best=Math.max(best,score);
+ streak=score>0?streak+1:0;
 
+ if(dailyMode){
+  localStorage.setItem("qa_daily",new Date().toISOString().slice(0,10));
+  rewards++;
+ }
+ if(played>=1)unlock("first");
+ if(score===questions.length)unlock("perfect");
+ if(totalCorrect>=10)unlock("ten");
+ if(played>=5)unlock("five");
+ if(xp>=500)unlock("champion");
+
+ save();
+ updateStats();
  show("result");
+
  document.getElementById("finalScore").textContent=
  score+"/"+questions.length;
+ document.getElementById("earned").textContent=earned;
+ document.getElementById("remainingLives").textContent=lives;
 
  const percent=score/questions.length*100;
  document.getElementById("message").textContent=
@@ -324,14 +556,8 @@ function finishQuiz(){
  percent>=70?"🔥 Excellent work!":
  percent>=40?"👏 Good job! Keep practicing!":
  "💪 Keep training your brain!";
-
- document.getElementById("earned").textContent=earned;
 }
 
-function goHome(){
- clearInterval(timer);
- show("home");
-}
 </script>
 </body>
 </html>
