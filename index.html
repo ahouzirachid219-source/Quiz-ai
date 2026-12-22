@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -55,23 +56,29 @@ footer{text-align:center;color:#65718a;margin:30px 0}
 </style>
 </head>
 <body>
+
 <header>
 <h1>⚡ QUIZ AI</h1>
 <p>Challenge Your Brain • Become A Legend</p>
 </header>
+
 <div class="stats">
 <div class="stat">🏆 XP<b id="xp">0</b></div>
 <div class="stat">⭐ LEVEL<b id="level">1</b></div>
 <div class="stat">🔥 STREAK<b id="streak">0</b></div>
 </div>
+
 <section id="home">
 <button onclick="dailyChallenge()">📅 DAILY CHALLENGE</button>
 <button onclick="randomQuiz()" style="background:linear-gradient(90deg,#ff8a00,#ff416c)">🎲 RANDOM QUIZ</button>
 <button onclick="startMovie()" style="background:linear-gradient(90deg,#ff416c,#9b5cff)">🎬 MOVIE SCENE CHALLENGE</button>
+
 <h2>🎮 Choose Your Category</h2>
 <div class="grid" id="categories"></div>
+
 <h2>🏅 Your Achievements</h2>
 <div id="achievements"></div>
+
 <h2>📊 Your Statistics</h2>
 <div class="panel">
 <p>Completed quizzes: <b id="played">0</b></p>
@@ -79,6 +86,7 @@ footer{text-align:center;color:#65718a;margin:30px 0}
 <p>Best score: <b id="best">0</b></p>
 <p>🎁 Rewards: <b id="rewards">0</b></p>
 </div>
+
 <div class="panel">
 <h3>🔊 Sound Effects</h3>
 <select id="soundSetting" onchange="setSound(this.value)">
@@ -87,6 +95,7 @@ footer{text-align:center;color:#65718a;margin:30px 0}
 </select>
 </div>
 </section>
+
 <section id="settings" class="panel hidden">
 <h2 id="categoryTitle">Quiz</h2>
 <label>Difficulty</label>
@@ -104,6 +113,7 @@ footer{text-align:center;color:#65718a;margin:30px 0}
 <button id="startButton" onclick="startQuiz()">🚀 START QUIZ</button>
 <button onclick="goHome()" style="background:#293550">← BACK</button>
 </section>
+
 <section id="game" class="panel hidden">
 <div class="topline">
 <span id="count">Question 1</span>
@@ -116,6 +126,7 @@ footer{text-align:center;color:#65718a;margin:30px 0}
 <p id="feedback" class="muted"></p>
 <button id="next" class="hidden" onclick="nextQuestion()">NEXT →</button>
 </section>
+
 <section id="result" class="panel result hidden">
 <h2>QUIZ COMPLETED!</h2>
 <h1 id="finalScore">0/10</h1>
@@ -125,11 +136,12 @@ footer{text-align:center;color:#65718a;margin:30px 0}
 <button onclick="goHome()">🏠 HOME</button>
 <button onclick="startQuiz()">🔄 PLAY AGAIN</button>
 </section>
+
 <section id="movieGame" class="panel hidden">
 <h2>🎬 MOVIE & SERIES CHALLENGE</h2>
 <p class="muted">Guess the movie or series from the image!</p>
 <div class="topline">
-<span id="movieCount">Scene 1</span>
+<span id="movieCount">Question 1</span>
 <span>⏱️ <b id="movieTimer">15</b>s</span>
 <span>⭐ <b id="movieScore">0</b></span>
 </div>
@@ -140,6 +152,7 @@ footer{text-align:center;color:#65718a;margin:30px 0}
 <button id="movieNext" onclick="nextMovie()" class="hidden">NEXT →</button>
 <button onclick="exitMovie()" style="background:#293550">← HOME</button>
 </section>
+
 <section id="movieResult" class="panel result hidden">
 <h2>🎬 MOVIE CHALLENGE COMPLETED!</h2>
 <h1 id="movieFinalScore">0/10</h1>
@@ -148,7 +161,9 @@ footer{text-align:center;color:#65718a;margin:30px 0}
 <button onclick="startMovie()">🔄 PLAY AGAIN</button>
 <button onclick="exitMovie()" style="background:#293550">🏠 HOME</button>
 </section>
+
 <button id="aiButton" onclick="toggleAI()">🤖</button>
+
 <div id="aiChat" class="hidden">
 <div id="aiHeader">
 <b>🤖 QUIZ AI ASSISTANT</b>
@@ -163,9 +178,13 @@ footer{text-align:center;color:#65718a;margin:30px 0}
 <button id="aiSend" onclick="sendAI()">➤</button>
 </div>
 </div>
+
 <footer>⚡ QUIZ AI • Train Your Brain</footer>
+
 <script>
+
 /* CATEGORIES */
+
 const categories=[
 ["⚽","Football","football"],["🥊","UFC & Boxing","ufc"],
 ["🏅","Sports",21],["🧮","Math",19],["🔬","Science",17],
@@ -180,8 +199,11 @@ const categories=[
 ["🏅","World Records",9],["👑","Famous People",26],
 ["🌱","Nature",17],["🍔","Food",9],["✈️","Travel",22]
 ];
+
 /* CUSTOM QUESTIONS */
+
 const custom={
+
 football:[
 ["How many players does one football team have on the pitch?",["9","10","11","12"],2],
 ["Which country won the 2022 World Cup?",["France","Argentina","Brazil","Germany"],1],
@@ -204,6 +226,7 @@ football:[
 ["What is the maximum number of substitutions generally allowed in modern top-level football matches?",["2","3","5","8"],2],
 ["Which Moroccan player is known as Hakim Ziyech?",["Goalkeeper","Footballer","Tennis player","Boxer"],1]
 ],
+
 ufc:[
 ["What does UFC stand for?",["Ultimate Fighting Championship","United Fight Club","Universal Fighting Competition","Ultimate Football Championship"],0],
 ["In which sport is a knockout a way to win?",["Boxing","Swimming","Golf","Cycling"],0],
@@ -226,22 +249,139 @@ ufc:[
 ["Which country is Israel Adesanya associated with as a fighter?",["New Zealand","Spain","Italy","Germany"],0],
 ["What does a corner team do?",["Support and advise a fighter between rounds","Judge the fight","Sell the cage","Choose the winner"],0]
 ]
+
 };
+
 /* MOVIE AND SERIES IMAGE COLLECTION */
+
 const movieScenes=[
-{image:"https://upload.wikimedia.org/wikipedia/en/3/36/Prison_Break_season_1_DVD.jpg",answer:"Prison Break",options:["Prison Break","Breaking Bad","FROM","Money Heist"]},
-{image:"https://upload.wikimedia.org/wikipedia/en/6/61/Breaking_Bad_title_card.png",answer:"Breaking Bad",options:["Peaky Blinders","Breaking Bad","Prison Break","The Walking Dead"]},
-{image:"https://upload.wikimedia.org/wikipedia/en/8/8a/Dark_Knight.jpg",answer:"The Dark Knight",options:["Joker","The Dark Knight","John Wick","Batman Begins"]},
-{image:"https://upload.wikimedia.org/wikipedia/en/b/bc/Interstellar_film_poster.jpg",answer:"Interstellar",options:["Gravity","Interstellar","Avatar","The Martian"]},
-{image:"https://upload.wikimedia.org/wikipedia/en/2/22/Titanic_poster.jpg",answer:"Titanic",options:["Titanic","The Notebook","Avatar","Interstellar"]},
-{image:"https://upload.wikimedia.org/wikipedia/en/9/98/John_Wick_TeaserPoster.jpg",answer:"John Wick",options:["Nobody","John Wick","The Equalizer","Taken"]},
-{image:"https://upload.wikimedia.org/wikipedia/en/5/50/Game_of_Thrones_Season_1.jpg",answer:"Game of Thrones",options:["Vikings","Game of Thrones","The Witcher","The Last Kingdom"]},
-{image:"https://upload.wikimedia.org/wikipedia/en/4/46/Money_Heist_Part_3.jpg",answer:"Money Heist",options:["Lupin","Money Heist","Prison Break","Breaking Bad"]},
-{image:"https://upload.wikimedia.org/wikipedia/en/b/b1/The_Walking_Dead_season_1_DVD.jpg",answer:"The Walking Dead",options:["The Last of Us","The Walking Dead","FROM","Z Nation"]},
-{image:"https://upload.wikimedia.org/wikipedia/en/0/0e/Peaky_Blinders_title_card.jpg",answer:"Peaky Blinders",options:["Peaky Blinders","Vikings","Sherlock","Narcos"]}
+
+{
+image:"https://image.tmdb.org/t/p/w500/ztkUQFLlC19CCMYHW9o1zWhJRNq.jpg",
+answer:"Breaking Bad",
+options:["Breaking Bad","Prison Break","Peaky Blinders","Narcos"]
+},
+
+{
+image:"https://image.tmdb.org/t/p/w500/qJ2tW6WMUDux911r6m7haRef0WH.jpg",
+answer:"The Dark Knight",
+options:["Joker","The Dark Knight","John Wick","Batman Begins"]
+},
+
+{
+image:"https://image.tmdb.org/t/p/w500/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg",
+answer:"Game of Thrones",
+options:["Vikings","Game of Thrones","The Witcher","The Last Kingdom"]
+},
+
+{
+image:"https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg",
+answer:"Interstellar",
+options:["Gravity","Interstellar","Avatar","The Martian"]
+},
+
+{
+image:"https://image.tmdb.org/t/p/w500/49WJfeN0moxb9IPfGn8AIqMGskD.jpg",
+answer:"Stranger Things",
+options:["FROM","Stranger Things","Dark","The Walking Dead"]
+},
+
+{
+image:"https://image.tmdb.org/t/p/w500/q6y0Go1tsGEsmtFryDOJo3dEmqu.jpg",
+answer:"The Shawshank Redemption",
+options:["The Green Mile","The Shawshank Redemption","Titanic","Joker"]
+},
+
+{
+image:"https://image.tmdb.org/t/p/w500/f496cm9enuEsZkSPzCwnTESEK5s.jpg",
+answer:"Friends",
+options:["Friends","How I Met Your Mother","The Office","Sherlock"]
+},
+
+{
+image:"https://image.tmdb.org/t/p/w500/pB8BM7pdSp6B6Ih7QZ4DrQ3PmJK.jpg",
+answer:"Fight Club",
+options:["Joker","Fight Club","The Godfather","Inception"]
+},
+
+{
+image:"https://image.tmdb.org/t/p/w500/reEMJA1uzscCbkpeRJeTT2bjqUp.jpg",
+answer:"Money Heist",
+options:["Lupin","Money Heist","Prison Break","Breaking Bad"]
+},
+
+{
+image:"https://image.tmdb.org/t/p/w500/f89U3ADr1oiB1s9GkdPOEpXUk5H.jpg",
+answer:"The Matrix",
+options:["The Matrix","Inception","Interstellar","Avatar"]
+},
+
+{
+image:"https://image.tmdb.org/t/p/w500/apbrbWs8M9lyOpJYU5WXrpFbk1Z.jpg",
+answer:"Dark",
+options:["FROM","Dark","Lost","Stranger Things"]
+},
+
+{
+image:"https://image.tmdb.org/t/p/w500/arw2vcBveWOVZr6pxd9XTd1TdQa.jpg",
+answer:"Forrest Gump",
+options:["Titanic","Forrest Gump","The Green Mile","Cast Away"]
+},
+
+{
+image:"https://image.tmdb.org/t/p/w500/hlLXt2tOPT6RRnjiUmoxyG1LTFi.jpg",
+answer:"Chernobyl",
+options:["Chernobyl","Dark","The Crown","Breaking Bad"]
+},
+
+{
+image:"https://image.tmdb.org/t/p/w500/udDclJoHjfjb8Ekgsd4FDteOkCU.jpg",
+answer:"Joker",
+options:["Joker","The Batman","The Dark Knight","John Wick"]
+},
+
+{
+image:"https://image.tmdb.org/t/p/w500/7vjaCdMw15FEbXyLQTVa04URsPm.jpg",
+answer:"The Witcher",
+options:["Vikings","The Witcher","Game of Thrones","The Last Kingdom"]
+},
+
+{
+image:"https://image.tmdb.org/t/p/w500/ty8TGRuvJLPUmAR1H1nRIsgwvim.jpg",
+answer:"Gladiator",
+options:["Gladiator","Troy","300","Braveheart"]
+},
+
+{
+image:"https://image.tmdb.org/t/p/w500/dDlEmu3EZ0Pgg93K2SVNLCjCSvE.jpg",
+answer:"Squid Game",
+options:["Squid Game","Alice in Borderland","Dark","Money Heist"]
+},
+
+{
+image:"https://image.tmdb.org/t/p/w500/9xjZS2rlVxm8SFx8kPC3aIGCOYQ.jpg",
+answer:"Titanic",
+options:["Titanic","The Notebook","Avatar","Interstellar"]
+},
+
+{
+image:"https://image.tmdb.org/t/p/w500/vUUqzWa2LnHIVqkaKVlVGkVcZIW.jpg",
+answer:"Peaky Blinders",
+options:["Peaky Blinders","Vikings","Sherlock","Narcos"]
+},
+
+{
+image:"https://image.tmdb.org/t/p/w500/3bhkrj58Vtu7enYsRolD1fZdja1.jpg",
+answer:"The Godfather",
+options:["Scarface","The Godfather","Goodfellas","The Irishman"]
+}
+
 ];
+
 /* GAME VARIABLES */
+
 let currentCategory=null,questions=[],index=0,score=0,lives=3,timeLeft=20,timer=null,answered=false;
+
 let xp=Number(localStorage.getItem("qa_xp")||0);
 let played=Number(localStorage.getItem("qa_played")||0);
 let totalCorrect=Number(localStorage.getItem("qa_correct")||0);
@@ -249,7 +389,9 @@ let best=Number(localStorage.getItem("qa_best")||0);
 let streak=Number(localStorage.getItem("qa_streak")||0);
 let rewards=Number(localStorage.getItem("qa_rewards")||0);
 let soundOn=localStorage.getItem("qa_sound")!=="off";
+
 let dailyMode=false,quizFinished=false;
+
 const achievements=[
 ["first","🎯 First Quiz","Complete your first quiz."],
 ["perfect","💯 Perfect Score","Get every answer correct."],
@@ -257,8 +399,11 @@ const achievements=[
 ["five","🏆 Five Quizzes","Complete five quizzes."],
 ["champion","👑 Champion","Reach 500 XP."]
 ];
+
 let unlocked=JSON.parse(localStorage.getItem("qa_achievements")||"[]");
+
 /* SAVE AND STATS */
+
 function save(){
 localStorage.setItem("qa_xp",xp);
 localStorage.setItem("qa_played",played);
@@ -268,6 +413,7 @@ localStorage.setItem("qa_streak",streak);
 localStorage.setItem("qa_rewards",rewards);
 localStorage.setItem("qa_achievements",JSON.stringify(unlocked));
 }
+
 function updateStats(){
 document.getElementById("xp").textContent=xp;
 document.getElementById("level").textContent=Math.floor(xp/100)+1;
@@ -278,6 +424,7 @@ document.getElementById("best").textContent=best;
 document.getElementById("rewards").textContent=rewards;
 renderAchievements();
 }
+
 function renderAchievements(){
 const el=document.getElementById("achievements");
 el.innerHTML="";
@@ -289,6 +436,7 @@ div.innerHTML=`<h3>${done?"✅":"🔒"} ${a[1]}</h3><p>${a[2]}</p><span class="t
 el.appendChild(div);
 });
 }
+
 function unlock(id){
 if(unlocked.includes(id))return;
 unlocked.push(id);
@@ -296,6 +444,7 @@ rewards++;
 save();
 alert("🏅 Achievement unlocked!");
 }
+
 function checkAchievements(total){
 if(played>=1)unlock("first");
 if(score===total)unlock("perfect");
@@ -303,9 +452,13 @@ if(totalCorrect>=10)unlock("ten");
 if(played>=5)unlock("five");
 if(xp>=500)unlock("champion");
 }
+
 updateStats();
+
 /* CATEGORY DISPLAY */
+
 const box=document.getElementById("categories");
+
 categories.forEach(([emoji,name,id])=>{
 const div=document.createElement("div");
 div.className="category";
@@ -313,28 +466,35 @@ div.innerHTML=`<div class="emoji">${emoji}</div><h3>${name}</h3>`;
 div.onclick=()=>chooseCategory(name,id);
 box.appendChild(div);
 });
+
 function chooseCategory(name,id){
 currentCategory={name,id};
 dailyMode=false;
 document.getElementById("categoryTitle").textContent=categories.find(c=>c[1]===name)[0]+" "+name;
 show("settings");
 }
+
 function show(id){
 ["home","settings","game","result","movieGame","movieResult"].forEach(x=>document.getElementById(x).classList.add("hidden"));
 document.getElementById(id).classList.remove("hidden");
 }
+
 function goHome(){
 clearInterval(timer);
 clearInterval(movieClock);
 show("home");
 updateStats();
 }
+
 function setSound(value){
 soundOn=value==="on";
 localStorage.setItem("qa_sound",value);
 }
+
 document.getElementById("soundSetting").value=soundOn?"on":"off";
+
 /* SOUND */
+
 function beep(frequency=600){
 if(!soundOn)return;
 try{
@@ -342,13 +502,18 @@ const AudioContext=window.AudioContext||window.webkitAudioContext;
 const ctx=new AudioContext();
 const osc=ctx.createOscillator();
 const gain=ctx.createGain();
-osc.connect(gain);gain.connect(ctx.destination);
-osc.frequency.value=frequency;gain.gain.value=.06;
-osc.start();osc.stop(ctx.currentTime+.12);
+osc.connect(gain);
+gain.connect(ctx.destination);
+osc.frequency.value=frequency;
+gain.gain.value=.06;
+osc.start();
+osc.stop(ctx.currentTime+.12);
 osc.onended=()=>ctx.close();
 }catch(e){}
 }
+
 /* UTILITIES */
+
 function shuffle(arr){
 const a=[...arr];
 for(let i=a.length-1;i>0;i--){
@@ -357,93 +522,146 @@ const j=Math.floor(Math.random()*(i+1));
 }
 return a;
 }
+
 function decode(text){
 const el=document.createElement("textarea");
 el.innerHTML=text;
 return el.value;
 }
+
 function makeCustomQuestions(id,amount){
 const bank=custom[id]||[];
 if(bank.length<amount)throw new Error("Not enough unique questions.");
 return shuffle(bank).slice(0,amount).map(q=>{
 const correctAnswer=q[1][q[2]];
 const answers=shuffle([...q[1]]);
-return{question:q[0],answers,correct:answers.indexOf(correctAnswer)};
+return{
+question:q[0],
+answers,
+correct:answers.indexOf(correctAnswer)
+};
 });
 }
+
 /* API QUESTIONS */
+
 async function fetchQuestions(id,amount,difficulty){
 const url=new URL("https://opentdb.com/api.php");
 url.searchParams.set("amount",amount);
 url.searchParams.set("category",id);
 url.searchParams.set("type","multiple");
+
 if(difficulty)url.searchParams.set("difficulty",difficulty);
+
 const response=await fetch(url.toString());
+
 if(!response.ok)throw new Error("Network problem");
+
 const data=await response.json();
+
 if(data.response_code!==0)throw new Error("Not enough questions for this selection.");
+
 const seen=new Set(),result=[];
+
 data.results.forEach(q=>{
 const question=decode(q.question);
 const key=question.toLowerCase().trim();
+
 if(seen.has(key))return;
+
 seen.add(key);
+
 const correctAnswer=decode(q.correct_answer);
 const answers=shuffle([...q.incorrect_answers.map(decode),correctAnswer]);
-result.push({question,answers,correct:answers.indexOf(correctAnswer)});
+
+result.push({
+question,
+answers,
+correct:answers.indexOf(correctAnswer)
 });
+});
+
 if(result.length<amount)throw new Error("Not enough unique questions.");
+
 return shuffle(result).slice(0,amount);
 }
+
 /* DAILY AND RANDOM */
+
 function dailyChallenge(){
 const today=new Date().toISOString().slice(0,10);
+
 if(localStorage.getItem("qa_daily")===today){
 alert("You have already completed today's challenge! Come back tomorrow.");
 return;
 }
+
 const options=categories.filter(c=>typeof c[2]==="number");
 const chosen=options[Math.floor(Math.random()*options.length)];
+
 currentCategory={name:chosen[1],id:chosen[2]};
 dailyMode=true;
+
 document.getElementById("categoryTitle").textContent="📅 Daily Challenge: "+chosen[1];
 document.getElementById("amount").value="10";
 document.getElementById("difficulty").value="";
+
 show("settings");
 }
+
 function randomQuiz(){
 const chosen=categories[Math.floor(Math.random()*categories.length)];
 chooseCategory(chosen[1],chosen[2]);
 }
+
 /* START NORMAL QUIZ */
+
 async function startQuiz(){
 clearInterval(timer);
+
 const button=document.getElementById("startButton");
 const amount=Number(document.getElementById("amount").value);
 const difficulty=document.getElementById("difficulty").value;
+
 button.disabled=true;
 button.textContent="⏳ LOADING...";
+
 try{
+
 if(currentCategory.id==="football"||currentCategory.id==="ufc"){
 questions=makeCustomQuestions(currentCategory.id,amount);
 }else{
 questions=await fetchQuestions(currentCategory.id,amount,difficulty);
 }
-index=0;score=0;lives=3;quizFinished=false;
+
+index=0;
+score=0;
+lives=3;
+quizFinished=false;
+
 show("game");
 displayQuestion();
+
 }catch(error){
+
 alert("Could not load enough unique questions. Please try another difficulty or category.\n\n"+error.message);
+
 }finally{
+
 button.disabled=false;
 button.textContent="🚀 START QUIZ";
+
 }
 }
+
 /* NORMAL GAME */
+
 function displayQuestion(){
 answered=false;
 clearInterval(timer);
+
 timeLeft=20;
+
 document.getElementById("timer").textContent=timeLeft;
 document.getElementById("lives").textContent=lives;
 document.getElementById("count").textContent="Question "+(index+1)+" / "+questions.length;
@@ -451,8 +669,10 @@ document.getElementById("bar").style.width=(index/questions.length*100)+"%";
 document.getElementById("question").textContent=questions[index].question;
 document.getElementById("feedback").textContent="";
 document.getElementById("next").classList.add("hidden");
+
 const options=document.getElementById("options");
 options.innerHTML="";
+
 questions[index].answers.forEach((answer,i)=>{
 const div=document.createElement("div");
 div.className="option";
@@ -460,96 +680,159 @@ div.textContent=answer;
 div.onclick=()=>selectAnswer(i);
 options.appendChild(div);
 });
+
 timer=setInterval(()=>{
 timeLeft--;
 document.getElementById("timer").textContent=timeLeft;
+
 if(timeLeft<=0)selectAnswer(-1);
+
 },1000);
 }
+
 function selectAnswer(choice){
 if(answered)return;
+
 answered=true;
 clearInterval(timer);
+
 const correct=questions[index].correct;
 const options=document.querySelectorAll("#options .option");
+
 options.forEach((el,i)=>{
 if(i===correct)el.classList.add("correct");
 if(i===choice&&choice!==correct)el.classList.add("wrong");
 el.onclick=null;
 });
+
 if(choice===correct){
-score++;beep(850);
+
+score++;
+beep(850);
+
 document.getElementById("feedback").textContent="✅ Correct answer!";
+
 }else{
-lives--;beep(200);
+
+lives--;
+beep(200);
+
 document.getElementById("lives").textContent=lives;
-document.getElementById("feedback").textContent=choice===-1?"⏰ Time is up!":"❌ Wrong answer!";
+
+document.getElementById("feedback").textContent=
+choice===-1?"⏰ Time is up!":"❌ Wrong answer!";
+
 }
+
 const next=document.getElementById("next");
+
 next.classList.remove("hidden");
+
 next.textContent=(index===questions.length-1||lives===0)?"SEE RESULTS 🏆":"NEXT →";
 }
+
 function nextQuestion(){
 if(!answered)return;
-if(lives===0||index===questions.length-1){finishQuiz();return;}
+
+if(lives===0||index===questions.length-1){
+finishQuiz();
+return;
+}
+
 index++;
 displayQuestion();
 }
+
 /* NORMAL RESULTS */
+
 function finishQuiz(){
 if(quizFinished)return;
+
 quizFinished=true;
 clearInterval(timer);
+
 const earned=score*10;
-xp+=earned;played++;totalCorrect+=score;
+
+xp+=earned;
+played++;
+totalCorrect+=score;
 best=Math.max(best,score);
 streak=score>0?streak+1:0;
+
 if(dailyMode){
 localStorage.setItem("qa_daily",new Date().toISOString().slice(0,10));
 rewards++;
 }
+
 checkAchievements(questions.length);
-save();updateStats();show("result");
+
+save();
+updateStats();
+show("result");
+
 document.getElementById("finalScore").textContent=score+"/"+questions.length;
 document.getElementById("earned").textContent=earned;
 document.getElementById("remainingLives").textContent=lives;
+
 const percent=score/questions.length*100;
+
 document.getElementById("message").textContent=
 percent===100?"🏆 PERFECT! YOU ARE A LEGEND!":
 percent>=70?"🔥 Excellent work!":
 percent>=40?"👏 Good job! Keep practicing!":
 "💪 Keep training your brain!";
 }
+
 /* MOVIE CHALLENGE */
+
 let movieQuestions=[],movieIndex=0,moviePoints=0,movieTime=15,movieClock=null,movieAnswered=false;
+
 function startMovie(){
 clearInterval(movieClock);
 clearInterval(timer);
+
 movieQuestions=shuffle(movieScenes);
 movieIndex=0;
 moviePoints=0;
+
 show("movieGame");
 displayMovie();
 }
+
 function displayMovie(){
 clearInterval(movieClock);
+
 movieAnswered=false;
 movieTime=15;
+
 const q=movieQuestions[movieIndex];
+
 document.getElementById("movieCount").textContent="Question "+(movieIndex+1)+" / "+movieQuestions.length;
 document.getElementById("movieScore").textContent=moviePoints;
 document.getElementById("movieTimer").textContent=movieTime;
 document.getElementById("movieFeedback").textContent="";
 document.getElementById("movieNext").classList.add("hidden");
+
 const img=document.getElementById("movieImage");
-img.src=q.image;
-img.alt="Movie or series image";
+
+img.style.display="block";
+img.alt="Movie or series poster";
 img.onerror=()=>{
 img.onerror=null;
-img.src="https://placehold.co/800x450/141a2b/00e5ff?text=Image+Unavailable";
+img.style.display="none";
+document.getElementById("movieFeedback").textContent=
+"⚠️ This poster could not load. You can still answer the question.";
 };
+
+img.onload=()=>{
+img.style.display="block";
+};
+
+img.src=q.image;
+
 const options=document.getElementById("movieOptions");
 options.innerHTML="";
+
 shuffle(q.options).forEach(answer=>{
 const div=document.createElement("div");
 div.className="option";
@@ -557,109 +840,177 @@ div.textContent=answer;
 div.onclick=()=>answerMovie(answer);
 options.appendChild(div);
 });
+
 movieClock=setInterval(()=>{
 movieTime--;
+
 document.getElementById("movieTimer").textContent=movieTime;
+
 if(movieTime<=0)answerMovie(null);
+
 },1000);
 }
+
 function answerMovie(answer){
 if(movieAnswered)return;
+
 movieAnswered=true;
 clearInterval(movieClock);
+
 const q=movieQuestions[movieIndex];
+
 document.querySelectorAll("#movieOptions .option").forEach(el=>{
 el.onclick=null;
+
 if(el.textContent===q.answer)el.classList.add("correct");
+
 if(el.textContent===answer&&answer!==q.answer)el.classList.add("wrong");
 });
+
 if(answer===q.answer){
-moviePoints++;beep(850);
+
+moviePoints++;
+beep(850);
+
 document.getElementById("movieFeedback").textContent="🔥 Correct! +1 point";
+
 }else{
+
 beep(200);
+
 document.getElementById("movieFeedback").textContent=
 answer===null?"⏰ Time is up! Answer: "+q.answer:"❌ Wrong! Answer: "+q.answer;
+
 }
+
 document.getElementById("movieScore").textContent=moviePoints;
+
 const next=document.getElementById("movieNext");
+
 next.classList.remove("hidden");
+
 next.textContent=movieIndex===movieQuestions.length-1?"SEE RESULTS 🏆":"NEXT →";
 }
+
 function nextMovie(){
 if(!movieAnswered)return;
-if(movieIndex===movieQuestions.length-1){finishMovie();return;}
+
+if(movieIndex===movieQuestions.length-1){
+finishMovie();
+return;
+}
+
 movieIndex++;
 displayMovie();
 }
+
 function finishMovie(){
 clearInterval(movieClock);
+
 const earned=moviePoints*10;
-xp+=earned;played++;totalCorrect+=moviePoints;
+
+xp+=earned;
+played++;
+totalCorrect+=moviePoints;
 best=Math.max(best,moviePoints);
 streak=moviePoints>0?streak+1:0;
+
 checkAchievements(movieQuestions.length);
-save();updateStats();
+
+save();
+updateStats();
+
 show("movieResult");
+
 document.getElementById("movieFinalScore").textContent=moviePoints+"/"+movieQuestions.length;
 document.getElementById("movieEarned").textContent=earned;
+
 document.getElementById("movieFinalMessage").textContent=
 moviePoints===movieQuestions.length?"🏆 PERFECT! MOVIE MASTER!":
 moviePoints>=Math.ceil(movieQuestions.length*.7)?"🔥 Excellent movie knowledge!":
 "👏 Keep watching and practicing!";
 }
+
 function exitMovie(){
 clearInterval(movieClock);
 show("home");
 updateStats();
 }
+
 /* AI CHATBOT */
+
 const AI_URL="https://bot.ahouzirachid219.workers.dev";
+
 function toggleAI(){
 document.getElementById("aiChat").classList.toggle("hidden");
 }
+
 function addAIMessage(message,type){
 const box=document.getElementById("aiMessages");
 const div=document.createElement("div");
+
 div.className="aiMessage "+(type==="user"?"aiUser":"aiBot");
 div.textContent=message;
+
 box.appendChild(div);
 box.scrollTop=box.scrollHeight;
 }
+
 async function sendAI(){
 const input=document.getElementById("aiInput");
 const button=document.getElementById("aiSend");
 const message=input.value.trim();
+
 if(!message)return;
+
 addAIMessage(message,"user");
+
 input.value="";
 button.disabled=true;
 button.textContent="...";
+
 const loading=document.createElement("div");
+
 loading.className="aiMessage aiBot";
 loading.textContent="🤖 Thinking...";
+
 const messages=document.getElementById("aiMessages");
+
 messages.appendChild(loading);
 messages.scrollTop=messages.scrollHeight;
+
 try{
+
 const response=await fetch(AI_URL,{
 method:"POST",
 headers:{"Content-Type":"application/json"},
 body:JSON.stringify({message:message})
 });
+
 const data=await response.json();
+
 loading.remove();
+
 if(!response.ok)throw new Error(data.error||"AI request failed");
+
 addAIMessage(data.reply||"No answer received.","bot");
+
 }catch(error){
+
 loading.remove();
+
 addAIMessage("⚠️ AI is not responding. Please try again.","bot");
+
 console.error("QUIZ AI error:",error);
+
 }finally{
+
 button.disabled=false;
 button.textContent="➤";
+
 }
 }
+
 </script>
 </body>
 </html>
