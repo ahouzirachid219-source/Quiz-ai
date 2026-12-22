@@ -5,44 +5,288 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>QUIZ AI</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;padding:16px;background:#080b14;color:white;font-family:Arial,sans-serif}
+
+body{
+ margin:0;
+ padding:16px;
+ background:#080b14;
+ color:white;
+ font-family:Arial,sans-serif;
+}
+
 header{text-align:center;padding:22px 0}
-header h1{font-size:38px;margin:0;background:linear-gradient(90deg,#00e5ff,#9b5cff);-webkit-background-clip:text;color:transparent}
+
+header h1{
+ font-size:38px;
+ margin:0;
+ background:linear-gradient(90deg,#00e5ff,#9b5cff);
+ -webkit-background-clip:text;
+ color:transparent;
+}
+
 header p,.muted{color:#9ba5bd}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0}
-.stat{background:#141a2b;border:1px solid #293550;border-radius:12px;padding:12px 5px;text-align:center;font-size:13px;color:#00e5ff}
-.stat b{display:block;font-size:19px;margin-top:5px}
+
+.stats{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:8px;
+ margin:18px 0;
+}
+
+.stat{
+ background:#141a2b;
+ border:1px solid #293550;
+ border-radius:12px;
+ padding:12px 5px;
+ text-align:center;
+ font-size:13px;
+ color:#00e5ff;
+}
+
+.stat b{
+ display:block;
+ font-size:19px;
+ margin-top:5px;
+}
+
 h2{font-size:21px}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.category{background:linear-gradient(145deg,#171e32,#101525);border:1px solid #293550;border-radius:14px;padding:15px 7px;text-align:center;cursor:pointer;min-height:96px}
+
+.grid{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:10px;
+}
+
+.category{
+ background:linear-gradient(145deg,#171e32,#101525);
+ border:1px solid #293550;
+ border-radius:14px;
+ padding:15px 7px;
+ text-align:center;
+ cursor:pointer;
+ min-height:96px;
+}
+
 .category:active{transform:scale(.96)}
 .emoji{font-size:27px}
 .category h3{font-size:13px;margin:8px 0 0}
-.panel{background:#141a2b;border:1px solid #293550;border-radius:15px;padding:18px;margin-top:15px}
-button,select{width:100%;padding:14px;border:0;border-radius:10px;margin-top:11px;font-size:15px}
-button{background:linear-gradient(90deg,#00c9e8,#7955ff);color:white;font-weight:bold;cursor:pointer}
+
+.panel{
+ background:#141a2b;
+ border:1px solid #293550;
+ border-radius:15px;
+ padding:18px;
+ margin-top:15px;
+}
+
+button,select{
+ width:100%;
+ padding:14px;
+ border:0;
+ border-radius:10px;
+ margin-top:11px;
+ font-size:15px;
+}
+
+button{
+ background:linear-gradient(90deg,#00c9e8,#7955ff);
+ color:white;
+ font-weight:bold;
+ cursor:pointer;
+}
+
 button:disabled{opacity:.5}
-select{background:#202a40;color:white}
+
+select{
+ background:#202a40;
+ color:white;
+}
+
 .hidden{display:none!important}
-.option{background:#202a40;border:1px solid #34415e;border-radius:10px;padding:15px;margin:10px 0;cursor:pointer;line-height:1.4}
+
+.option{
+ background:#202a40;
+ border:1px solid #34415e;
+ border-radius:10px;
+ padding:15px;
+ margin:10px 0;
+ cursor:pointer;
+ line-height:1.4;
+}
+
 .correct{background:#12633d;border-color:#25e68b}
 .wrong{background:#762b39;border-color:#ff5368}
-.topline{display:flex;justify-content:space-between;color:#aab4ca;font-size:13px;gap:8px}
-.progress{height:7px;background:#293550;border-radius:10px;margin:15px 0;overflow:hidden}
-.bar{height:100%;background:#00e5ff;width:0}
-.question{font-size:19px;line-height:1.5;margin:22px 0}
+
+.topline{
+ display:flex;
+ justify-content:space-between;
+ color:#aab4ca;
+ font-size:13px;
+ gap:8px;
+}
+
+.progress{
+ height:7px;
+ background:#293550;
+ border-radius:10px;
+ margin:15px 0;
+ overflow:hidden;
+}
+
+.bar{
+ height:100%;
+ background:#00e5ff;
+ width:0;
+}
+
+.question{
+ font-size:19px;
+ line-height:1.5;
+ margin:22px 0;
+}
+
 .result{text-align:center;padding:25px}
 .result h1{font-size:42px;color:#00e5ff}
-.feature{background:#171e32;border:1px solid #293550;border-radius:12px;padding:14px;margin:9px 0}
+
+.feature{
+ background:#171e32;
+ border:1px solid #293550;
+ border-radius:12px;
+ padding:14px;
+ margin:9px 0;
+}
+
 .feature h3{margin:0 0 6px}
-.feature p{color:#aab4ca;font-size:13px;margin:0}
-.tag{display:inline-block;background:#26334b;padding:5px 9px;border-radius:20px;font-size:11px;color:#00e5ff;margin-top:6px}
-footer{text-align:center;color:#65718a;margin:30px 0}
-@media(min-width:650px){body{max-width:850px;margin:auto}.grid{grid-template-columns:repeat(4,1fr)}}
+
+.feature p{
+ color:#aab4ca;
+ font-size:13px;
+ margin:0;
+}
+
+.tag{
+ display:inline-block;
+ background:#26334b;
+ padding:5px 9px;
+ border-radius:20px;
+ font-size:11px;
+ color:#00e5ff;
+ margin-top:6px;
+}
+
+footer{
+ text-align:center;
+ color:#65718a;
+ margin:30px 0;
+}
+
+@media(min-width:650px){
+ body{max-width:850px;margin:auto}
+ .grid{grid-template-columns:repeat(4,1fr)}
+}
+
+/* AI CHATBOT */
+
+#aiButton{
+ position:fixed;
+ bottom:20px;
+ right:18px;
+ width:62px;
+ height:62px;
+ border-radius:50%;
+ font-size:25px;
+ z-index:1000;
+ box-shadow:0 5px 25px #00e5ff55;
+}
+
+#aiChat{
+ position:fixed;
+ bottom:95px;
+ right:12px;
+ width:calc(100% - 24px);
+ max-width:380px;
+ height:440px;
+ background:#141a2b;
+ border:1px solid #00e5ff;
+ border-radius:17px;
+ z-index:999;
+ display:flex;
+ flex-direction:column;
+ overflow:hidden;
+ box-shadow:0 5px 30px #0009;
+}
+
+#aiHeader{
+ padding:15px;
+ background:#202a40;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+}
+
+#aiMessages{
+ flex:1;
+ overflow-y:auto;
+ padding:12px;
+}
+
+.aiMessage{
+ padding:11px;
+ border-radius:12px;
+ margin:8px 0;
+ max-width:88%;
+ line-height:1.5;
+ white-space:pre-wrap;
+ overflow-wrap:anywhere;
+}
+
+.aiUser{
+ background:#34415e;
+ margin-left:auto;
+}
+
+.aiBot{
+ background:#202a40;
+ border:1px solid #34415e;
+}
+
+#aiInputArea{
+ display:flex;
+ gap:7px;
+ padding:10px;
+ background:#202a40;
+}
+
+#aiInput{
+ flex:1;
+ min-width:0;
+ background:#080b14;
+ color:white;
+ border:1px solid #34415e;
+ border-radius:10px;
+ padding:12px;
+ font-size:15px;
+}
+
+#aiSend{
+ width:65px;
+ margin:0;
+ padding:10px;
+}
+
+#aiClose{
+ width:40px;
+ margin:0;
+ padding:10px;
+ background:#762b39;
+}
+
 </style>
 </head>
+
 <body>
 
 <header>
@@ -57,8 +301,12 @@ footer{text-align:center;color:#65718a;margin:30px 0}
 </div>
 
 <section id="home">
+
  <button onclick="dailyChallenge()">📅 DAILY CHALLENGE</button>
- <button onclick="randomQuiz()" style="background:linear-gradient(90deg,#ff8a00,#ff416c)">🎲 RANDOM QUIZ</button>
+
+ <button onclick="randomQuiz()" style="background:linear-gradient(90deg,#ff8a00,#ff416c)">
+ 🎲 RANDOM QUIZ
+ </button>
 
  <h2>🎮 Choose Your Category</h2>
  <div class="grid" id="categories"></div>
@@ -67,6 +315,7 @@ footer{text-align:center;color:#65718a;margin:30px 0}
  <div id="achievements"></div>
 
  <h2>📊 Your Statistics</h2>
+
  <div class="panel">
   <p>Completed quizzes: <b id="played">0</b></p>
   <p>Correct answers: <b id="totalCorrect">0</b></p>
@@ -81,52 +330,101 @@ footer{text-align:center;color:#65718a;margin:30px 0}
    <option value="off">Sound OFF</option>
   </select>
  </div>
+
 </section>
 
 <section id="settings" class="panel hidden">
+
  <h2 id="categoryTitle">Quiz</h2>
+
  <label>Difficulty</label>
+
  <select id="difficulty">
   <option value="">Mixed Difficulty</option>
   <option value="easy">Easy</option>
   <option value="medium">Medium</option>
   <option value="hard">Hard</option>
  </select>
+
  <label>Number of Questions</label>
+
  <select id="amount">
   <option value="10">10 Questions</option>
   <option value="20" selected>20 Questions</option>
  </select>
+
  <button id="startButton" onclick="startQuiz()">🚀 START QUIZ</button>
+
  <button onclick="goHome()" style="background:#293550">← BACK</button>
+
 </section>
 
 <section id="game" class="panel hidden">
+
  <div class="topline">
   <span id="count">Question 1</span>
   <span>❤️ <span id="lives">3</span></span>
   <span>⏱️ <span id="timer">20</span>s</span>
  </div>
- <div class="progress"><div class="bar" id="bar"></div></div>
+
+ <div class="progress">
+  <div class="bar" id="bar"></div>
+ </div>
+
  <div class="question" id="question"></div>
  <div id="options"></div>
  <p id="feedback" class="muted"></p>
+
  <button id="next" class="hidden" onclick="nextQuestion()">NEXT →</button>
+
 </section>
 
 <section id="result" class="panel result hidden">
+
  <h2>QUIZ COMPLETED!</h2>
  <h1 id="finalScore">0/10</h1>
  <p id="message"></p>
  <p>🏆 XP Earned: <b id="earned">0</b></p>
  <p>❤️ Lives left: <b id="remainingLives">0</b></p>
+
  <button onclick="goHome()">🏠 HOME</button>
  <button onclick="startQuiz()">🔄 PLAY AGAIN</button>
+
 </section>
+
+<!-- AI CHATBOT -->
+
+<button id="aiButton" onclick="toggleAI()">🤖</button>
+
+<div id="aiChat" class="hidden">
+
+ <div id="aiHeader">
+  <b>🤖 QUIZ AI ASSISTANT</b>
+  <button id="aiClose" onclick="toggleAI()">✕</button>
+ </div>
+
+ <div id="aiMessages">
+  <div class="aiMessage aiBot">
+   مرحبا! أنا QUIZ AI 🤖
+   كيفاش نقدر نعاونك اليوم؟
+  </div>
+ </div>
+
+ <div id="aiInputArea">
+  <input
+   id="aiInput"
+   placeholder="Ask me anything..."
+   onkeydown="if(event.key==='Enter')sendAI()"
+  >
+  <button id="aiSend" onclick="sendAI()">➤</button>
+ </div>
+
+</div>
 
 <footer>⚡ QUIZ AI • Train Your Brain</footer>
 
 <script>
+
 const categories=[
 ["⚽","Football","football"],
 ["🥊","UFC & Boxing","ufc"],
@@ -162,7 +460,9 @@ const categories=[
 ];
 
 const custom={
+
 football:[
+
 ["How many players does one football team have on the pitch?",["9","10","11","12"],2],
 ["Which country won the 2022 World Cup?",["France","Argentina","Brazil","Germany"],1],
 ["Which club is known as the Red Devils?",["Liverpool","Manchester United","Chelsea","Arsenal"],1],
@@ -183,8 +483,11 @@ football:[
 ["Which nation won Euro 2024?",["England","France","Spain","Portugal"],2],
 ["What is the maximum number of substitutions generally allowed in modern top-level football matches?",["2","3","5","8"],2],
 ["Which Moroccan player is known as Hakim Ziyech?",["Goalkeeper","Footballer","Tennis player","Boxer"],1]
+
 ],
+
 ufc:[
+
 ["What does UFC stand for?",["Ultimate Fighting Championship","United Fight Club","Universal Fighting Competition","Ultimate Football Championship"],0],
 ["In which sport is a knockout a way to win?",["Boxing","Swimming","Golf","Cycling"],0],
 ["What is the main fighting area in the UFC called?",["Ring","Octagon","Court","Track"],1],
@@ -205,19 +508,23 @@ ufc:[
 ["What is a fight decided by judges called?",["Decision","Submission","Knockout","Walkover"],0],
 ["Which country is Israel Adesanya associated with as a fighter?",["New Zealand","Spain","Italy","Germany"],0],
 ["What does a corner team do?",["Support and advise a fighter between rounds","Judge the fight","Sell the cage","Choose the winner"],0]
+
 ]
+
 };
 
 let currentCategory=null;
 let questions=[];
 let index=0,score=0,lives=3,timeLeft=20;
 let timer=null,answered=false;
+
 let xp=Number(localStorage.getItem("qa_xp")||0);
 let played=Number(localStorage.getItem("qa_played")||0);
 let totalCorrect=Number(localStorage.getItem("qa_correct")||0);
 let best=Number(localStorage.getItem("qa_best")||0);
 let streak=Number(localStorage.getItem("qa_streak")||0);
 let rewards=Number(localStorage.getItem("qa_rewards")||0);
+
 let soundOn=localStorage.getItem("qa_sound")!=="off";
 let dailyMode=false;
 let lastAmount=20;
@@ -234,6 +541,7 @@ const achievements=[
 let unlocked=JSON.parse(localStorage.getItem("qa_achievements")||"[]");
 
 function save(){
+
  localStorage.setItem("qa_xp",xp);
  localStorage.setItem("qa_played",played);
  localStorage.setItem("qa_correct",totalCorrect);
@@ -241,9 +549,11 @@ function save(){
  localStorage.setItem("qa_streak",streak);
  localStorage.setItem("qa_rewards",rewards);
  localStorage.setItem("qa_achievements",JSON.stringify(unlocked));
+
 }
 
 function updateStats(){
+
  document.getElementById("xp").textContent=xp;
  document.getElementById("level").textContent=Math.floor(xp/100)+1;
  document.getElementById("streak").textContent=streak;
@@ -251,138 +561,215 @@ function updateStats(){
  document.getElementById("totalCorrect").textContent=totalCorrect;
  document.getElementById("best").textContent=best;
  document.getElementById("rewards").textContent=rewards;
+
  renderAchievements();
+
 }
+
 updateStats();
 
 function renderAchievements(){
+
  const el=document.getElementById("achievements");
  el.innerHTML="";
+
  achievements.forEach(a=>{
+
   const done=unlocked.includes(a[0]);
   const div=document.createElement("div");
+
   div.className="feature";
-  div.innerHTML=`<h3>${done?"✅":"🔒"} ${a[1]}</h3><p>${a[2]}</p><span class="tag">${done?"UNLOCKED":"LOCKED"}</span>`;
+
+  div.innerHTML=
+   `<h3>${done?"✅":"🔒"} ${a[1]}</h3>
+   <p>${a[2]}</p>
+   <span class="tag">${done?"UNLOCKED":"LOCKED"}</span>`;
+
   el.appendChild(div);
+
  });
+
 }
 
 function unlock(id){
+
  if(unlocked.includes(id))return;
+
  unlocked.push(id);
  rewards++;
+
  save();
+
  alert("🏅 Achievement unlocked!");
+
 }
 
 function show(id){
+
  ["home","settings","game","result"].forEach(x=>
- document.getElementById(x).classList.add("hidden"));
+  document.getElementById(x).classList.add("hidden")
+ );
+
  document.getElementById(id).classList.remove("hidden");
+
 }
 
 const box=document.getElementById("categories");
+
 categories.forEach(([emoji,name,id])=>{
+
  const div=document.createElement("div");
+
  div.className="category";
- div.innerHTML=`<div class="emoji">${emoji}</div><h3>${name}</h3>`;
+
+ div.innerHTML=
+  `<div class="emoji">${emoji}</div><h3>${name}</h3>`;
+
  div.onclick=()=>chooseCategory(name,id);
+
  box.appendChild(div);
+
 });
 
 function chooseCategory(name,id){
+
  currentCategory={name,id};
  dailyMode=false;
+
  document.getElementById("categoryTitle").textContent=
- categories.find(c=>c[1]===name)[0]+" "+name;
+  categories.find(c=>c[1]===name)[0]+" "+name;
+
  show("settings");
+
 }
 
 function goHome(){
+
  clearInterval(timer);
  show("home");
  updateStats();
+
 }
 
 function setSound(value){
+
  soundOn=value==="on";
  localStorage.setItem("qa_sound",value);
+
 }
 
 document.getElementById("soundSetting").value=soundOn?"on":"off";
 
 function beep(frequency=600){
+
  if(!soundOn)return;
+
  try{
+
   const AudioContext=window.AudioContext||window.webkitAudioContext;
   const ctx=new AudioContext();
   const osc=ctx.createOscillator();
   const gain=ctx.createGain();
+
   osc.connect(gain);
   gain.connect(ctx.destination);
+
   osc.frequency.value=frequency;
   gain.gain.value=.06;
+
   osc.start();
   osc.stop(ctx.currentTime+.12);
+
   osc.onended=()=>ctx.close();
+
  }catch(e){}
+
 }
 
 function shuffle(arr){
+
  const a=[...arr];
+
  for(let i=a.length-1;i>0;i--){
+
   const j=Math.floor(Math.random()*(i+1));
   [a[i],a[j]]=[a[j],a[i]];
+
  }
+
  return a;
+
 }
 
 function decode(text){
+
  const el=document.createElement("textarea");
  el.innerHTML=text;
  return el.value;
+
 }
 
-/* FIXED: shuffle answers once, then find the correct answer in that same array. */
 function customQuestions(id,amount){
+
  const bank=custom[id]||[];
- if(bank.length<amount)throw new Error("Not enough unique questions.");
+
+ if(bank.length<amount){
+  throw new Error("Not enough unique questions.");
+ }
 
  return shuffle(bank).slice(0,amount).map(q=>{
+
   const correctAnswer=q[1][q[2]];
   const answers=shuffle([...q[1]]);
 
-  return {
+  return{
    question:q[0],
    answers:answers,
    correct:answers.indexOf(correctAnswer)
   };
+
  });
+
 }
 
 async function fetchQuestions(id,amount,difficulty){
+
  const url=new URL("https://opentdb.com/api.php");
+
  url.searchParams.set("amount",amount);
  url.searchParams.set("category",id);
  url.searchParams.set("type","multiple");
- if(difficulty)url.searchParams.set("difficulty",difficulty);
+
+ if(difficulty){
+  url.searchParams.set("difficulty",difficulty);
+ }
 
  const response=await fetch(url.toString());
- if(!response.ok)throw new Error("Network problem");
+
+ if(!response.ok){
+  throw new Error("Network problem");
+ }
 
  const data=await response.json();
- if(data.response_code!==0)throw new Error("Not enough questions for this selection.");
+
+ if(data.response_code!==0){
+  throw new Error("Not enough questions for this selection.");
+ }
 
  const seen=new Set();
  const result=[];
 
  data.results.forEach(q=>{
+
   const question=decode(q.question);
   const key=question.toLowerCase().trim();
+
   if(seen.has(key))return;
+
   seen.add(key);
 
   const correctAnswer=decode(q.correct_answer);
+
   const answers=shuffle([
    ...q.incorrect_answers.map(decode),
    correctAnswer
@@ -393,54 +780,82 @@ async function fetchQuestions(id,amount,difficulty){
    answers,
    correct:answers.indexOf(correctAnswer)
   });
+
  });
 
- if(result.length<amount)throw new Error("Not enough unique questions.");
+ if(result.length<amount){
+  throw new Error("Not enough unique questions.");
+ }
+
  return shuffle(result).slice(0,amount);
+
 }
 
 function dailyChallenge(){
+
  const today=new Date().toISOString().slice(0,10);
  const done=localStorage.getItem("qa_daily");
 
  if(done===today){
+
   alert("You have already completed today's challenge! Come back tomorrow.");
   return;
+
  }
 
  const options=categories.filter(c=>typeof c[2]==="number");
+
  const chosen=options[Math.floor(Math.random()*options.length)];
 
  currentCategory={name:chosen[1],id:chosen[2]};
  dailyMode=true;
 
- document.getElementById("categoryTitle").textContent="📅 Daily Challenge: "+chosen[1];
+ document.getElementById("categoryTitle").textContent=
+  "📅 Daily Challenge: "+chosen[1];
+
  document.getElementById("amount").value="10";
  document.getElementById("difficulty").value="";
+
  show("settings");
+
 }
 
 function randomQuiz(){
+
  const chosen=categories[Math.floor(Math.random()*categories.length)];
+
  chooseCategory(chosen[1],chosen[2]);
+
 }
 
 async function startQuiz(){
+
  clearInterval(timer);
 
  const button=document.getElementById("startButton");
+
  const amount=Number(document.getElementById("amount").value);
  const difficulty=document.getElementById("difficulty").value;
 
  lastAmount=amount;
+
  button.disabled=true;
  button.textContent="⏳ LOADING...";
 
  try{
+
   if(currentCategory.id==="football"||currentCategory.id==="ufc"){
+
    questions=customQuestions(currentCategory.id,amount);
+
   }else{
-   questions=await fetchQuestions(currentCategory.id,amount,difficulty);
+
+   questions=await fetchQuestions(
+    currentCategory.id,
+    amount,
+    difficulty
+   );
+
   }
 
   index=0;
@@ -452,48 +867,77 @@ async function startQuiz(){
   displayQuestion();
 
  }catch(error){
-  alert("Could not load enough unique questions. Please try another difficulty or category.\n\n"+error.message);
+
+  alert(
+   "Could not load enough unique questions. Please try another difficulty or category.\n\n"+
+   error.message
+  );
+
  }finally{
+
   button.disabled=false;
   button.textContent="🚀 START QUIZ";
+
  }
+
 }
 
 function displayQuestion(){
+
  answered=false;
  clearInterval(timer);
+
  timeLeft=20;
 
  document.getElementById("timer").textContent=timeLeft;
  document.getElementById("lives").textContent=lives;
- document.getElementById("count").textContent=
- "Question "+(index+1)+" / "+questions.length;
- document.getElementById("bar").style.width=
- (index/questions.length*100)+"%";
 
- document.getElementById("question").textContent=questions[index].question;
+ document.getElementById("count").textContent=
+  "Question "+(index+1)+" / "+questions.length;
+
+ document.getElementById("bar").style.width=
+  (index/questions.length*100)+"%";
+
+ document.getElementById("question").textContent=
+  questions[index].question;
+
  document.getElementById("feedback").textContent="";
+
  document.getElementById("next").classList.add("hidden");
 
  const options=document.getElementById("options");
+
  options.innerHTML="";
 
  questions[index].answers.forEach((answer,i)=>{
+
   const div=document.createElement("div");
+
   div.className="option";
   div.textContent=answer;
+
   div.onclick=()=>selectAnswer(i);
+
   options.appendChild(div);
+
  });
 
  timer=setInterval(()=>{
+
   timeLeft--;
+
   document.getElementById("timer").textContent=timeLeft;
-  if(timeLeft<=0)selectAnswer(-1);
+
+  if(timeLeft<=0){
+   selectAnswer(-1);
+  }
+
  },1000);
+
 }
 
 function selectAnswer(choice){
+
  if(answered)return;
 
  answered=true;
@@ -503,43 +947,68 @@ function selectAnswer(choice){
  const options=document.querySelectorAll(".option");
 
  options.forEach((el,i)=>{
-  if(i===correct)el.classList.add("correct");
-  if(i===choice&&choice!==correct)el.classList.add("wrong");
+
+  if(i===correct){
+   el.classList.add("correct");
+  }
+
+  if(i===choice&&choice!==correct){
+   el.classList.add("wrong");
+  }
+
  });
 
  if(choice===correct){
+
   score++;
   beep(850);
-  document.getElementById("feedback").textContent="✅ Correct answer!";
+
+  document.getElementById("feedback").textContent=
+   "✅ Correct answer!";
+
  }else{
+
   lives--;
   beep(200);
+
   document.getElementById("lives").textContent=lives;
+
   document.getElementById("feedback").textContent=
    choice===-1?"⏰ Time is up!":"❌ Wrong answer!";
+
  }
 
  document.getElementById("next").classList.remove("hidden");
+
  document.getElementById("next").textContent=
- (index===questions.length-1||lives===0)?"SEE RESULTS 🏆":"NEXT →";
+  (index===questions.length-1||lives===0)
+   ?"SEE RESULTS 🏆"
+   :"NEXT →";
+
 }
 
 function nextQuestion(){
+
  if(!answered)return;
 
  if(lives===0||index===questions.length-1){
+
   finishQuiz();
   return;
+
  }
 
  index++;
  displayQuestion();
+
 }
 
 function finishQuiz(){
+
  if(quizFinished)return;
 
  quizFinished=true;
+
  clearInterval(timer);
 
  const earned=score*10;
@@ -547,12 +1016,19 @@ function finishQuiz(){
  xp+=earned;
  played++;
  totalCorrect+=score;
+
  best=Math.max(best,score);
  streak=score>0?streak+1:0;
 
  if(dailyMode){
-  localStorage.setItem("qa_daily",new Date().toISOString().slice(0,10));
+
+  localStorage.setItem(
+   "qa_daily",
+   new Date().toISOString().slice(0,10)
+  );
+
   rewards++;
+
  }
 
  if(played>=1)unlock("first");
@@ -563,21 +1039,137 @@ function finishQuiz(){
 
  save();
  updateStats();
+
  show("result");
 
  document.getElementById("finalScore").textContent=
- score+"/"+questions.length;
+  score+"/"+questions.length;
+
  document.getElementById("earned").textContent=earned;
+
  document.getElementById("remainingLives").textContent=lives;
 
  const percent=score/questions.length*100;
 
  document.getElementById("message").textContent=
- percent===100?"🏆 PERFECT! YOU ARE A LEGEND!":
- percent>=70?"🔥 Excellent work!":
- percent>=40?"👏 Good job! Keep practicing!":
- "💪 Keep training your brain!";
+
+  percent===100
+   ?"🏆 PERFECT! YOU ARE A LEGEND!"
+   :percent>=70
+   ?"🔥 Excellent work!"
+   :percent>=40
+   ?"👏 Good job! Keep practicing!"
+   :"💪 Keep training your brain!";
+
 }
+
+/* =========================
+   QUIZ AI CHATBOT
+========================= */
+
+const AI_URL="https://bot.ahouzirachid219.workers.dev";
+
+function toggleAI(){
+
+ document.getElementById("aiChat").classList.toggle("hidden");
+
+}
+
+function addAIMessage(message,type){
+
+ const box=document.getElementById("aiMessages");
+
+ const div=document.createElement("div");
+
+ div.className=
+  "aiMessage "+(type==="user"?"aiUser":"aiBot");
+
+ div.textContent=message;
+
+ box.appendChild(div);
+
+ box.scrollTop=box.scrollHeight;
+
+}
+
+async function sendAI(){
+
+ const input=document.getElementById("aiInput");
+ const button=document.getElementById("aiSend");
+
+ const message=input.value.trim();
+
+ if(!message)return;
+
+ addAIMessage(message,"user");
+
+ input.value="";
+
+ button.disabled=true;
+ button.textContent="...";
+
+ const loading=document.createElement("div");
+
+ loading.className="aiMessage aiBot";
+ loading.textContent="🤖 Thinking...";
+
+ const messages=document.getElementById("aiMessages");
+
+ messages.appendChild(loading);
+ messages.scrollTop=messages.scrollHeight;
+
+ try{
+
+  const response=await fetch(AI_URL,{
+
+   method:"POST",
+
+   headers:{
+    "Content-Type":"application/json"
+   },
+
+   body:JSON.stringify({
+    message:message
+   })
+
+  });
+
+  const data=await response.json();
+
+  loading.remove();
+
+  if(!response.ok){
+
+   throw new Error(data.error||"AI request failed");
+
+  }
+
+  addAIMessage(
+   data.reply||"No answer received.",
+   "bot"
+  );
+
+ }catch(error){
+
+  loading.remove();
+
+  addAIMessage(
+   "⚠️ AI is not responding. Please try again.",
+   "bot"
+  );
+
+  console.error("QUIZ AI error:",error);
+
+ }finally{
+
+  button.disabled=false;
+  button.textContent="➤";
+
+ }
+
+}
+
 </script>
+
 </body>
 </html>
