@@ -14,7 +14,7 @@
 body {
   margin: 0;
   font-family: Arial, sans-serif;
-  background: #080511;
+  background: linear-gradient(135deg, #080511, #160b29);
   color: white;
   min-height: 100vh;
   padding: 20px;
@@ -64,14 +64,9 @@ button:hover {
   opacity: .8;
 }
 
-input {
-  width: 100%;
-  padding: 14px;
-  background: #251a38;
-  border: 1px solid #8c4bca;
-  color: white;
-  border-radius: 10px;
-  margin: 10px 0;
+button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
 }
 
 .answer {
@@ -105,6 +100,16 @@ input {
   text-align: right;
 }
 
+input {
+  width: 100%;
+  padding: 14px;
+  background: #251a38;
+  border: 1px solid #8c4bca;
+  color: white;
+  border-radius: 10px;
+  margin: 10px 0;
+}
+
 footer {
   text-align: center;
   color: #777;
@@ -124,19 +129,21 @@ footer {
 
   <div class="card">
     <h2>🎮 Quiz Challenge</h2>
-    <p id="question">What is the capital of Morocco?</p>
+    <p id="question">Loading question...</p>
 
-    <button class="answer" onclick="check(0)">Casablanca</button>
-    <button class="answer" onclick="check(1)">Rabat</button>
-    <button class="answer" onclick="check(2)">Agadir</button>
+    <button class="answer" onclick="check(0)">Answer 1</button>
+    <button class="answer" onclick="check(1)">Answer 2</button>
+    <button class="answer" onclick="check(2)">Answer 3</button>
 
     <p id="result"></p>
     <p>Score: <span id="score">0</span></p>
+
     <button onclick="nextQuestion()">Next Question ➜</button>
   </div>
 
   <div class="card">
     <h2>🤖 Quiz AI Chat</h2>
+
     <div id="chat">
       <div class="message">
         Hello! Welcome to Quiz AI. Ask me something!
@@ -156,6 +163,7 @@ footer {
 <script>
 let score = 0;
 let current = 0;
+let answered = false;
 
 const questions = [
   {
@@ -182,6 +190,7 @@ const questions = [
 
 function loadQuestion() {
   const q = questions[current];
+
   document.getElementById("question").textContent = q.q;
 
   document.querySelectorAll(".answer").forEach((btn, i) => {
@@ -190,9 +199,14 @@ function loadQuestion() {
   });
 
   document.getElementById("result").textContent = "";
+  answered = false;
 }
 
 function check(index) {
+  if (answered) return;
+
+  answered = true;
+
   const q = questions[current];
   const result = document.getElementById("result");
 
@@ -230,6 +244,7 @@ function send() {
   bot.className = "message";
   bot.textContent =
     "Thanks for your message! Real AI connection is coming soon 🤖";
+
   chat.appendChild(bot);
 
   input.value = "";
