@@ -161,9 +161,6 @@ const categories=[
 ["✈️","Travel",22]
 ];
 
-// Each custom question has four answers and one correct answer.
-// Questions in each custom category are unique.
-
 const custom={
 football:[
 ["How many players does one football team have on the pitch?",["9","10","11","12"],2],
@@ -346,20 +343,21 @@ function decode(text){
  return el.value;
 }
 
+/* FIXED: shuffle answers once, then find the correct answer in that same array. */
 function customQuestions(id,amount){
  const bank=custom[id]||[];
  if(bank.length<amount)throw new Error("Not enough unique questions.");
- return shuffle(bank).slice(0,amount).map(q=>({
-  question:q[0],
-  answers:shuffle(q[1].map(x=>x)),
-  correct:shuffleCorrectIndex(q[1],q[2])
- }));
-}
 
-// Preserve the correct answer while shuffling the choices.
-function shuffleCorrectIndex(original,correct){
- const correctAnswer=original[correct];
- return shuffle(original).indexOf(correctAnswer);
+ return shuffle(bank).slice(0,amount).map(q=>{
+  const correctAnswer=q[1][q[2]];
+  const answers=shuffle([...q[1]]);
+
+  return {
+   question:q[0],
+   answers:answers,
+   correct:answers.indexOf(correctAnswer)
+  };
+ });
 }
 
 async function fetchQuestions(id,amount,difficulty){
@@ -371,6 +369,7 @@ async function fetchQuestions(id,amount,difficulty){
 
  const response=await fetch(url.toString());
  if(!response.ok)throw new Error("Network problem");
+
  const data=await response.json();
  if(data.response_code!==0)throw new Error("Not enough questions for this selection.");
 
@@ -383,14 +382,16 @@ async function fetchQuestions(id,amount,difficulty){
   if(seen.has(key))return;
   seen.add(key);
 
+  const correctAnswer=decode(q.correct_answer);
   const answers=shuffle([
    ...q.incorrect_answers.map(decode),
-   decode(q.correct_answer)
+   correctAnswer
   ]);
+
   result.push({
    question,
    answers,
-   correct:answers.indexOf(decode(q.correct_answer))
+   correct:answers.indexOf(correctAnswer)
   });
  });
 
@@ -401,14 +402,18 @@ async function fetchQuestions(id,amount,difficulty){
 function dailyChallenge(){
  const today=new Date().toISOString().slice(0,10);
  const done=localStorage.getItem("qa_daily");
+
  if(done===today){
   alert("You have already completed today's challenge! Come back tomorrow.");
   return;
  }
+
  const options=categories.filter(c=>typeof c[2]==="number");
  const chosen=options[Math.floor(Math.random()*options.length)];
+
  currentCategory={name:chosen[1],id:chosen[2]};
  dailyMode=true;
+
  document.getElementById("categoryTitle").textContent="📅 Daily Challenge: "+chosen[1];
  document.getElementById("amount").value="10";
  document.getElementById("difficulty").value="";
@@ -422,9 +427,11 @@ function randomQuiz(){
 
 async function startQuiz(){
  clearInterval(timer);
+
  const button=document.getElementById("startButton");
  const amount=Number(document.getElementById("amount").value);
  const difficulty=document.getElementById("difficulty").value;
+
  lastAmount=amount;
  button.disabled=true;
  button.textContent="⏳ LOADING...";
@@ -435,12 +442,15 @@ async function startQuiz(){
   }else{
    questions=await fetchQuestions(currentCategory.id,amount,difficulty);
   }
+
   index=0;
   score=0;
   lives=3;
   quizFinished=false;
+
   show("game");
   displayQuestion();
+
  }catch(error){
   alert("Could not load enough unique questions. Please try another difficulty or category.\n\n"+error.message);
  }finally{
@@ -453,18 +463,21 @@ function displayQuestion(){
  answered=false;
  clearInterval(timer);
  timeLeft=20;
+
  document.getElementById("timer").textContent=timeLeft;
  document.getElementById("lives").textContent=lives;
  document.getElementById("count").textContent=
  "Question "+(index+1)+" / "+questions.length;
  document.getElementById("bar").style.width=
  (index/questions.length*100)+"%";
+
  document.getElementById("question").textContent=questions[index].question;
  document.getElementById("feedback").textContent="";
  document.getElementById("next").classList.add("hidden");
 
  const options=document.getElementById("options");
  options.innerHTML="";
+
  questions[index].answers.forEach((answer,i)=>{
   const div=document.createElement("div");
   div.className="option";
@@ -482,8 +495,10 @@ function displayQuestion(){
 
 function selectAnswer(choice){
  if(answered)return;
+
  answered=true;
  clearInterval(timer);
+
  const correct=questions[index].correct;
  const options=document.querySelectorAll(".option");
 
@@ -511,20 +526,24 @@ function selectAnswer(choice){
 
 function nextQuestion(){
  if(!answered)return;
+
  if(lives===0||index===questions.length-1){
   finishQuiz();
   return;
  }
+
  index++;
  displayQuestion();
 }
 
 function finishQuiz(){
  if(quizFinished)return;
+
  quizFinished=true;
  clearInterval(timer);
 
  const earned=score*10;
+
  xp+=earned;
  played++;
  totalCorrect+=score;
@@ -535,6 +554,7 @@ function finishQuiz(){
   localStorage.setItem("qa_daily",new Date().toISOString().slice(0,10));
   rewards++;
  }
+
  if(played>=1)unlock("first");
  if(score===questions.length)unlock("perfect");
  if(totalCorrect>=10)unlock("ten");
@@ -551,13 +571,13 @@ function finishQuiz(){
  document.getElementById("remainingLives").textContent=lives;
 
  const percent=score/questions.length*100;
+
  document.getElementById("message").textContent=
  percent===100?"🏆 PERFECT! YOU ARE A LEGEND!":
  percent>=70?"🔥 Excellent work!":
  percent>=40?"👏 Good job! Keep practicing!":
  "💪 Keep training your brain!";
 }
-
 </script>
 </body>
 </html>
