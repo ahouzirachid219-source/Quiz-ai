@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -61,33 +60,20 @@ footer{text-align:center;color:#65718a;margin:30px 0}
 
 /* WORLD OF QUIZ AI */
 .world-section{
-  margin-top:22px;
-  padding:18px 12px;
+  margin-top:22px;padding:18px 12px;
   background:linear-gradient(160deg,#101a32,#080d1b);
-  border:1px solid #293d60;
-  border-radius:20px;
-  text-align:center;
-  overflow:hidden;
+  border:1px solid #293d60;border-radius:20px;
+  text-align:center;overflow:hidden;
 }
 .world-title{
   font-size:23px;
   background:linear-gradient(90deg,#00e5ff,#a16bff);
-  -webkit-background-clip:text;
-  color:transparent;
-  margin:5px 0;
+  -webkit-background-clip:text;color:transparent;margin:5px 0;
 }
 .world-subtitle{font-size:12px;color:#9ba5bd}
-.globe-wrap{
-  height:235px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  perspective:700px;
-  margin:12px 0;
-}
+.globe-wrap{height:235px;display:flex;align-items:center;justify-content:center;perspective:700px;margin:12px 0}
 .globe{
-  width:190px;height:190px;border-radius:50%;
-  position:relative;overflow:hidden;
+  width:190px;height:190px;border-radius:50%;position:relative;overflow:hidden;
   border:2px solid #39d9ff;
   box-shadow:0 0 22px #00cfff66,inset -22px -10px 35px #000b;
   background:
@@ -122,9 +108,12 @@ footer{text-align:center;color:#65718a;margin:30px 0}
 }
 #countryInfo h3{color:#00e5ff;margin:0 0 8px}
 .world-question{background:#101a2d;border-radius:10px;padding:12px;margin-top:10px}
-.world-answer{background:#293550;border-radius:8px;padding:10px;margin-top:7px;cursor:pointer}
+.world-answer{background:#293550;border:1px solid #3b4b69;border-radius:8px;padding:11px;margin-top:8px;cursor:pointer}
 .world-answer.correct{background:#12633d!important}
 .world-answer.wrong{background:#762b39!important}
+.world-progress{height:6px;background:#293550;border-radius:10px;margin:12px 0;overflow:hidden}
+.world-progress-bar{height:100%;background:#00e5ff;width:0}
+.world-back{background:#293550;margin-top:12px}
 @media(min-width:650px){.country-grid{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
@@ -144,7 +133,6 @@ footer{text-align:center;color:#65718a;margin:30px 0}
 <button onclick="startMovie()" style="background:linear-gradient(90deg,#ff416c,#9b5cff)">🎬 MOVIE SCENE CHALLENGE</button>
 <button onclick="startWho()" style="background:linear-gradient(90deg,#7c3aed,#00bcd4)">🕵️ WHO AM I? — GUESS THE PERSON</button>
 
-<!-- WORLD OF QUIZ AI -->
 <section class="world-section">
 <h2 class="world-title">🌍 THE WORLD OF QUIZ AI</h2>
 <p class="world-subtitle">Explore the world • Discover countries • Test your knowledge</p>
@@ -325,20 +313,114 @@ const movieScenes=[
 {image:"https://image.tmdb.org/t/p/w780/49WJfeN0moxb9IPfGn8AIqMGskD.jpg",answer:"Stranger Things",options:["FROM","Stranger Things","Dark","The Walking Dead"]}
 ];
 
-/* WORLD COUNTRIES */
+/* WORLD OF QUIZ AI - 45 QUESTIONS */
+
 const worldCountries={
-morocco:{flag:"🇲🇦",name:"Morocco",capital:"Rabat",continent:"Africa",fact:"Morocco is famous for its Atlas Mountains, Sahara Desert and historic cities.",question:"What is the capital of Morocco?",answers:["Casablanca","Rabat","Marrakech","Agadir"],correct:1},
-usa:{flag:"🇺🇸",name:"United States",capital:"Washington, D.C.",continent:"North America",fact:"The United States has 50 states.",question:"How many states are in the USA?",answers:["48","49","50","52"],correct:2},
-france:{flag:"🇫🇷",name:"France",capital:"Paris",continent:"Europe",fact:"The Eiffel Tower is one of the most famous landmarks in France.",question:"What is the capital of France?",answers:["Rome","Paris","Madrid","Berlin"],correct:1},
-brazil:{flag:"🇧🇷",name:"Brazil",capital:"Brasília",continent:"South America",fact:"Brazil is the largest country in South America.",question:"Which language is primarily spoken in Brazil?",answers:["Spanish","French","Portuguese","English"],correct:2},
-japan:{flag:"🇯🇵",name:"Japan",capital:"Tokyo",continent:"Asia",fact:"Japan is made up of thousands of islands.",question:"What is the capital of Japan?",answers:["Seoul","Tokyo","Beijing","Bangkok"],correct:1},
-egypt:{flag:"🇪🇬",name:"Egypt",capital:"Cairo",continent:"Africa",fact:"Egypt is home to the ancient pyramids of Giza.",question:"Which famous river flows through Egypt?",answers:["Amazon","Nile","Danube","Thames"],correct:1},
-spain:{flag:"🇪🇸",name:"Spain",capital:"Madrid",continent:"Europe",fact:"Spain is famous for flamenco, football and historic architecture.",question:"What is the capital of Spain?",answers:["Barcelona","Madrid","Seville","Valencia"],correct:1},
-italy:{flag:"🇮🇹",name:"Italy",capital:"Rome",continent:"Europe",fact:"Italy is home to the Colosseum and the city of Venice.",question:"What is the capital of Italy?",answers:["Milan","Venice","Rome","Naples"],correct:2},
-uk:{flag:"🇬🇧",name:"United Kingdom",capital:"London",continent:"Europe",fact:"The United Kingdom includes England, Scotland, Wales and Northern Ireland.",question:"What is the capital of the United Kingdom?",answers:["Manchester","London","Edinburgh","Liverpool"],correct:1}
+morocco:{
+flag:"🇲🇦",name:"Morocco",capital:"Rabat",continent:"Africa",
+fact:"Morocco is famous for the Atlas Mountains, Sahara Desert and historic cities.",
+questions:[
+{q:"What is the capital of Morocco?",a:["Casablanca","Rabat","Marrakech","Agadir"],c:1},
+{q:"Which mountain range crosses Morocco?",a:["Alps","Andes","Atlas Mountains","Himalayas"],c:2},
+{q:"Which ocean is west of Morocco?",a:["Pacific","Atlantic","Indian","Arctic"],c:1},
+{q:"What is the currency of Morocco?",a:["Euro","Dinar","Dirham","Riyal"],c:2},
+{q:"Which Moroccan city is famous for Jemaa el-Fnaa square?",a:["Fes","Marrakech","Rabat","Tangier"],c:1}
+]},
+usa:{
+flag:"🇺🇸",name:"United States",capital:"Washington, D.C.",continent:"North America",
+fact:"The United States has 50 states and is home to many famous national parks.",
+questions:[
+{q:"How many states are in the USA?",a:["48","49","50","52"],c:2},
+{q:"What is the capital of the USA?",a:["New York","Washington, D.C.","Los Angeles","Chicago"],c:1},
+{q:"Which is the largest US state by area?",a:["Texas","California","Alaska","Florida"],c:2},
+{q:"Which famous statue is located in New York Harbor?",a:["David","Statue of Liberty","The Thinker","Venus"],c:1},
+{q:"Which ocean is on the east coast of the USA?",a:["Atlantic","Pacific","Indian","Arctic"],c:0}
+]},
+france:{
+flag:"🇫🇷",name:"France",capital:"Paris",continent:"Europe",
+fact:"France is famous for its art, cuisine and the Eiffel Tower.",
+questions:[
+{q:"What is the capital of France?",a:["Rome","Paris","Madrid","Berlin"],c:1},
+{q:"Which famous tower is in Paris?",a:["Leaning Tower","Eiffel Tower","Big Ben","CN Tower"],c:1},
+{q:"What is the currency used in France?",a:["Dollar","Pound","Euro","Franc"],c:2},
+{q:"Which museum in Paris houses the Mona Lisa?",a:["Louvre","Prado","Uffizi","British Museum"],c:0},
+{q:"Which sea lies south of France?",a:["Baltic Sea","Mediterranean Sea","Red Sea","Black Sea"],c:1}
+]},
+brazil:{
+flag:"🇧🇷",name:"Brazil",capital:"Brasília",continent:"South America",
+fact:"Brazil is the largest country in South America and is home to much of the Amazon rainforest.",
+questions:[
+{q:"What is the capital of Brazil?",a:["Rio de Janeiro","São Paulo","Brasília","Salvador"],c:2},
+{q:"Which language is primarily spoken in Brazil?",a:["Spanish","French","Portuguese","English"],c:2},
+{q:"Which rainforest is largely located in Brazil?",a:["Congo","Amazon","Daintree","Black Forest"],c:1},
+{q:"What is the famous Brazilian carnival city?",a:["Rio de Janeiro","Brasília","Manaus","Curitiba"],c:0},
+{q:"Which sport is especially popular in Brazil?",a:["Cricket","Ice hockey","Football","Rugby"],c:2}
+]},
+japan:{
+flag:"🇯🇵",name:"Japan",capital:"Tokyo",continent:"Asia",
+fact:"Japan is an island country famous for technology, temples and Mount Fuji.",
+questions:[
+{q:"What is the capital of Japan?",a:["Seoul","Tokyo","Beijing","Bangkok"],c:1},
+{q:"Which mountain is the highest in Japan?",a:["Mount Everest","Mount Fuji","Mount Kilimanjaro","Mount Elbrus"],c:1},
+{q:"What is Japan's famous high-speed train called?",a:["TGV","Shinkansen","Eurostar","Maglev Express"],c:1},
+{q:"Which currency is used in Japan?",a:["Won","Yuan","Yen","Baht"],c:2},
+{q:"What is the traditional Japanese garment called?",a:["Kimono","Sari","Kilt","Poncho"],c:0}
+]},
+egypt:{
+flag:"🇪🇬",name:"Egypt",capital:"Cairo",continent:"Africa",
+fact:"Egypt is home to the ancient pyramids of Giza and the Nile River.",
+questions:[
+{q:"What is the capital of Egypt?",a:["Alexandria","Cairo","Giza","Luxor"],c:1},
+{q:"Which famous river flows through Egypt?",a:["Amazon","Nile","Danube","Thames"],c:1},
+{q:"Which ancient structures are found at Giza?",a:["Colosseum","Pyramids","Stonehenge","Parthenon"],c:1},
+{q:"Which sea lies east of Egypt?",a:["Red Sea","Baltic Sea","Caribbean Sea","North Sea"],c:0},
+{q:"What was the writing system of ancient Egypt called?",a:["Cuneiform","Hieroglyphs","Latin","Runes"],c:1}
+]},
+spain:{
+flag:"🇪🇸",name:"Spain",capital:"Madrid",continent:"Europe",
+fact:"Spain is famous for flamenco, football and historic architecture.",
+questions:[
+{q:"What is the capital of Spain?",a:["Barcelona","Madrid","Seville","Valencia"],c:1},
+{q:"Which famous architect designed much of the Sagrada Família?",a:["Antoni Gaudí","Pablo Picasso","Salvador Dalí","Diego Velázquez"],c:0},
+{q:"Which sea lies east of Spain?",a:["Red Sea","Mediterranean Sea","Black Sea","Baltic Sea"],c:1},
+{q:"Which Spanish city is famous for the Alhambra palace?",a:["Granada","Bilbao","Zaragoza","Toledo"],c:0},
+{q:"What is the traditional Spanish dance associated with Andalusia?",a:["Samba","Flamenco","Waltz","Tango"],c:1}
+]},
+italy:{
+flag:"🇮🇹",name:"Italy",capital:"Rome",continent:"Europe",
+fact:"Italy is home to the Colosseum, Venice and many famous works of art.",
+questions:[
+{q:"What is the capital of Italy?",a:["Milan","Venice","Rome","Naples"],c:2},
+{q:"Which famous ancient arena is in Rome?",a:["Colosseum","Parthenon","Acropolis","Pantheon of Paris"],c:0},
+{q:"Which Italian city is famous for canals?",a:["Turin","Venice","Florence","Palermo"],c:1},
+{q:"Which volcano destroyed Pompeii?",a:["Etna","Vesuvius","Stromboli","Olympus"],c:1},
+{q:"Which Italian food is traditionally made with pasta and sauce?",a:["Sushi","Pizza","Tacos","Curry"],c:1}
+]},
+uk:{
+flag:"🇬🇧",name:"United Kingdom",capital:"London",continent:"Europe",
+fact:"The United Kingdom includes England, Scotland, Wales and Northern Ireland.",
+questions:[
+{q:"What is the capital of the United Kingdom?",a:["Manchester","London","Edinburgh","Liverpool"],c:1},
+{q:"Which river flows through London?",a:["Seine","Thames","Danube","Rhine"],c:1},
+{q:"Which famous clock tower is in London?",a:["Eiffel Tower","Big Ben","Leaning Tower","CN Tower"],c:1},
+{q:"Which country is part of the United Kingdom?",a:["Ireland","Scotland","France","Belgium"],c:1},
+{q:"What is the currency of the United Kingdom?",a:["Euro","Pound sterling","Dollar","Franc"],c:1}
+]}
 };
 
+let worldCurrentId=null;
+let worldQuestionIndex=0;
+let worldAnswered=false;
+let worldSessionPoints=0;
+let worldSessionCorrect=0;
+let worldSessionDone={};
+
 function exploreCountry(id){
+worldCurrentId=id;
+worldQuestionIndex=0;
+worldAnswered=false;
+worldSessionPoints=0;
+worldSessionCorrect=0;
 const c=worldCountries[id];
 const info=$("countryInfo");
 info.classList.remove("hidden");
@@ -347,46 +429,106 @@ info.innerHTML=`
 <p>🏛️ <b>Capital:</b> ${c.capital}</p>
 <p>🌎 <b>Continent:</b> ${c.continent}</p>
 <p>💡 <b>Did you know?</b> ${c.fact}</p>
-<div class="world-question">
-<b>🧠 ${c.question}</b>
-<div id="worldAnswers"></div>
-<p id="worldFeedback"></p>
-</div>`;
-const box=$("worldAnswers");
-c.answers.forEach((answer,i)=>{
-const d=document.createElement("div");
-d.className="world-answer";
-d.textContent=answer;
-d.onclick=()=>answerWorld(id,i,d);
-box.appendChild(d);
-});
+<div class="world-progress"><div id="worldProgressBar" class="world-progress-bar"></div></div>
+<div id="worldQuestionArea"></div>
+`;
+showWorldQuestion();
 info.scrollIntoView({behavior:"smooth",block:"nearest"});
 }
-function answerWorld(id,choice,el){
-const c=worldCountries[id];
+
+function showWorldQuestion(){
+const c=worldCountries[worldCurrentId];
+const q=c.questions[worldQuestionIndex];
+worldAnswered=false;
+const area=$("worldQuestionArea");
+area.innerHTML=`
+<div class="topline">
+<span>Question ${worldQuestionIndex+1} / ${c.questions.length}</span>
+<span>⭐ ${worldSessionPoints} points</span>
+</div>
+<div class="world-question">
+<b>🧠 ${q.q}</b>
+<div id="worldAnswers"></div>
+<p id="worldFeedback" class="muted"></p>
+<button id="worldNext" class="hidden" onclick="nextWorldQuestion()">NEXT →</button>
+</div>
+`;
+$("worldProgressBar").style.width=(worldQuestionIndex/c.questions.length*100)+"%";
 const box=$("worldAnswers");
-if(box.dataset.done==="yes")return;
-box.dataset.done="yes";
-[...box.children].forEach((d,i)=>{
-d.onclick=null;
-if(i===c.correct)d.classList.add("correct");
-if(i===choice&&choice!==c.correct)d.classList.add("wrong");
+const answers=q.a.map((answer,index)=>({answer,index})).sort(()=>Math.random()-.5);
+answers.forEach(item=>{
+const d=document.createElement("div");
+d.className="world-answer";
+d.textContent=item.answer;
+d.onclick=()=>answerWorld(item.index,d);
+box.appendChild(d);
 });
-if(choice===c.correct){
-xp+=10;totalCorrect++;beep(850);
+}
+
+function answerWorld(choice){
+if(worldAnswered)return;
+worldAnswered=true;
+const c=worldCountries[worldCurrentId];
+const q=c.questions[worldQuestionIndex];
+const box=$("worldAnswers");
+[...box.children].forEach(d=>{
+d.onclick=null;
+const answerIndex=q.a.indexOf(d.textContent);
+if(answerIndex===q.c)d.classList.add("correct");
+if(answerIndex===choice&&choice!==q.c)d.classList.add("wrong");
+});
+if(choice===q.c){
+worldSessionPoints+=10;
+worldSessionCorrect++;
+xp+=10;
+totalCorrect++;
+beep(850);
 $("worldFeedback").textContent="✅ Correct! +10 XP";
 }else{
 beep(200);
-$("worldFeedback").textContent="❌ Wrong answer! Correct answer: "+c.answers[c.correct];
+$("worldFeedback").textContent="❌ Wrong answer! Correct answer: "+q.a[q.c];
 }
-save();updateStats();
+save();
+updateStats();
+const next=$("worldNext");
+next.classList.remove("hidden");
+next.textContent=worldQuestionIndex===c.questions.length-1?"FINISH COUNTRY 🏆":"NEXT QUESTION →";
 }
+
+function nextWorldQuestion(){
+if(!worldAnswered)return;
+const c=worldCountries[worldCurrentId];
+if(worldQuestionIndex===c.questions.length-1){
+finishWorldCountry();
+return;
+}
+worldQuestionIndex++;
+showWorldQuestion();
+}
+
+function finishWorldCountry(){
+const c=worldCountries[worldCurrentId];
+$("worldProgressBar").style.width="100%";
+$("worldQuestionArea").innerHTML=`
+<div class="world-question" style="text-align:center">
+<h2>🏆 ${c.flag} ${c.name} COMPLETED!</h2>
+<h1 style="color:#00e5ff;font-size:38px">${worldSessionCorrect}/${c.questions.length}</h1>
+<p>⭐ XP earned this round: <b>${worldSessionPoints}</b></p>
+<p>🌍 You finished all questions about ${c.name}!</p>
+<button onclick="exploreCountry('${worldCurrentId}')">🔄 PLAY AGAIN</button>
+<button class="world-back" onclick="document.getElementById('countryInfo').classList.add('hidden')">← CLOSE</button>
+</div>
+`;
+}
+
+/* QUIZ SYSTEM */
 
 let currentCategory=null,questions=[],index=0,score=0,lives=3,timeLeft=20,timer=null,answered=false;
 let xp=Number(localStorage.getItem("qa_xp")||0),played=Number(localStorage.getItem("qa_played")||0),totalCorrect=Number(localStorage.getItem("qa_correct")||0),best=Number(localStorage.getItem("qa_best")||0),streak=Number(localStorage.getItem("qa_streak")||0),rewards=Number(localStorage.getItem("qa_rewards")||0);
 let soundOn=localStorage.getItem("qa_sound")!=="off",dailyMode=false,quizFinished=false;
 const achievements=[["first","🎯 First Quiz","Complete your first quiz."],["perfect","💯 Perfect Score","Get every answer correct."],["ten","🔥 10 Correct","Answer 10 questions correctly."],["five","🏆 Five Quizzes","Complete five quizzes."],["champion","👑 Champion","Reach 500 XP."]];
 let unlocked=JSON.parse(localStorage.getItem("qa_achievements")||"[]");
+
 function save(){
 localStorage.setItem("qa_xp",xp);
 localStorage.setItem("qa_played",played);
