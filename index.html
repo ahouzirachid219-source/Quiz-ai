@@ -79,6 +79,33 @@ footer{text-align:center;color:#788cae;margin:30px 0;font-size:12px;letter-spaci
 #home>button:nth-of-type(3){background:linear-gradient(105deg,#7655cf,#236eae)}
 #home>button:nth-of-type(4){background:linear-gradient(105deg,#345db5,#188da7)}
 
+/* NEW 3D GLOBE BUTTON */
+#globeLaunch{
+ min-height:76px;
+ margin:17px 0 10px;
+ border:1px solid #70eaffaa;
+ border-radius:18px;
+ background:linear-gradient(110deg,#123e75,#3b4bc0,#087e9e);
+ box-shadow:0 0 25px #39cfff44,inset 0 1px #ffffff55;
+ font-size:16px;
+ letter-spacing:1px;
+ text-shadow:0 1px 8px #0008;
+ position:relative;
+ overflow:hidden;
+}
+#globeLaunch:before{
+ content:"";
+ position:absolute;
+ width:120px;
+ height:120px;
+ border-radius:50%;
+ background:#76eaff33;
+ filter:blur(25px);
+ top:-65px;
+ right:-25px;
+}
+#globeLaunch span{display:block;font-size:11px;font-weight:normal;letter-spacing:1.5px;margin-top:6px;color:#d9f7ff}
+
 /* COUNTRIES 3D */
 #countriesWorld{position:fixed;inset:0;z-index:2000;display:none;overflow-y:auto;padding:15px;background:radial-gradient(ellipse at top,#172b58,#02040c 70%)}
 #countriesWorld.active{display:block}
@@ -115,6 +142,13 @@ footer{text-align:center;color:#788cae;margin:30px 0;font-size:12px;letter-spaci
 <button onclick="randomQuiz()">🎲 RANDOM QUIZ</button>
 <button onclick="startMovie()">🎬 MOVIE SCENE CHALLENGE</button>
 <button onclick="startWho()">🕵️ WHO AM I? — GUESS THE PERSON</button>
+
+<!-- NEW 3D GLOBE LAUNCHER -->
+<button id="globeLaunch" onclick="openCountries()">
+🌍 EXPLORE THE WORLD — 3D GLOBE
+<span>Discover countries • Rotate Earth • Test your knowledge</span>
+</button>
+
 <h2>🪐 Explore Quiz Worlds</h2>
 <div class="grid" id="categories"></div>
 <h2>🏅 Your Achievements</h2>
@@ -465,8 +499,6 @@ function setSound(v){
  soundOn=v==="on";
  localStorage.setItem("qa_sound",v);
 }
-
-$("soundSetting").value=soundOn?"on":"off";
 
 function beep(f=600){
  if(!soundOn)return;
@@ -923,7 +955,14 @@ async function openCountries(){
  $("countriesWorld").classList.add("active");
  $("countryQuiz").classList.add("hidden");
 
- if(countryGlobe)return;
+ if(countryGlobe){
+  setTimeout(()=>{
+   const box=$("globeBox");
+   countryGlobe.width(box.clientWidth);
+   countryGlobe.height(box.clientHeight);
+  },100);
+  return;
+ }
 
  $("countryInfo").innerHTML="<h2>🌍 Loading Earth...</h2>";
 
@@ -957,7 +996,14 @@ async function openCountries(){
    <button onclick="randomCountry()">🎲 SURPRISE ME</button>
   `;
 
+  setTimeout(()=>{
+   const box=$("globeBox");
+   countryGlobe.width(box.clientWidth);
+   countryGlobe.height(box.clientHeight);
+  },100);
+
  }catch(e){
+  countryGlobe=null;
   $("countryInfo").innerHTML=`
    <h2>⚠️ Loading error</h2>
    <p>Please check your internet connection and try again.</p>
@@ -1009,6 +1055,7 @@ async function selectCountry(feature){
    capital,
    region:c.region||"Unknown",
    subregion:c.subregion||"Unknown",
+   continent:c.continents?.join(", ")||"Unknown",
    population:c.population||0,
    area:c.area||0,
    languages,
@@ -1068,18 +1115,36 @@ function randomCountry(){
  }
 }
 
+/* Rebuild the quiz interface if results were previously displayed */
+function buildCountryQuiz(){
+ $("countryQuiz").innerHTML=`
+  <h2>🧠 COUNTRY QUIZ</h2>
+  <div class="topline">
+   <span id="countryQCount">Question 1</span>
+   <span>⭐ <b id="countryQScore">0</b></span>
+  </div>
+  <div class="progress"><div class="bar" id="countryQBar"></div></div>
+  <div id="countryQuestion"></div>
+  <div id="countryOptions"></div>
+  <p id="countryFeedback" class="muted"></p>
+  <button id="countryNext" class="hidden" onclick="nextCountryQuestion()">NEXT →</button>
+ `;
+}
+
 function startCountryQuiz(){
  if(!selectedCountry?.info){
   alert("Please select a country first!");
   return;
  }
 
+ if(!$("countryQuestion"))buildCountryQuiz();
+
  const c=selectedCountry.info;
 
  countryQuestions=shuffle([
   {q:"What is the capital of "+c.name+"?",a:c.capital},
   {q:"Which region is "+c.name+" in?",a:c.region},
-  {q:"Which continent is "+c.name+" part of?",a:selectedCountry.properties.CONTINENT||"Unknown"},
+  {q:"Which continent is "+c.name+" part of?",a:c.continent},
   {q:"What is the official name of "+c.name+"?",a:c.official},
   {q:"Which currency is used in "+c.name+"?",a:c.currencies},
   {q:"Which language is spoken in "+c.name+"?",a:c.languages},
