@@ -59,38 +59,87 @@ footer{text-align:center;color:#65718a;margin:30px 0}
 #aiClose{width:40px;margin:0;padding:10px;background:#762b39}
 @media(min-width:650px){body{max-width:850px;margin:auto}.grid{grid-template-columns:repeat(4,1fr)}}
 
-/* WORLD OF QUIZ AI */
-.world-section{margin-top:22px;padding:18px 12px;background:linear-gradient(160deg,#101a32,#080d1b);border:1px solid #293d60;border-radius:20px;text-align:center;overflow:hidden}
-.world-title{font-size:23px;background:linear-gradient(90deg,#00e5ff,#a16bff);-webkit-background-clip:text;color:transparent;margin:5px 0}
-.world-subtitle{font-size:12px;color:#9ba5bd}
-.globe-wrap{height:235px;display:flex;align-items:center;justify-content:center;perspective:700px;margin:12px 0}
-.globe{width:190px;height:190px;border-radius:50%;position:relative;overflow:hidden;border:2px solid #39d9ff;box-shadow:0 0 22px #00cfff66,inset -22px -10px 35px #000b;background:radial-gradient(ellipse at 30% 35%,#53d99c 0 8%,transparent 9%),radial-gradient(ellipse at 65% 28%,#65dc9b 0 12%,transparent 13%),radial-gradient(ellipse at 45% 65%,#4cc58b 0 15%,transparent 16%),radial-gradient(ellipse at 75% 72%,#43b77c 0 8%,transparent 9%),radial-gradient(circle at 35% 30%,#3e9ee9,#07518e 65%,#031b3e);animation:globeRotate 12s linear infinite}
-.globe:before{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-linear-gradient(90deg,transparent 0 27px,#b4edff44 28px 29px,transparent 30px 56px);border-left:2px solid #9beaff66;border-right:2px solid #9beaff66}
-.globe:after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(110deg,transparent 35%,#ffffff22 50%,transparent 68%)}
-@keyframes globeRotate{0%{transform:rotateY(0deg)}100%{transform:rotateY(360deg)}}
-.world-label{color:#00e5ff;font-weight:bold;letter-spacing:2px;font-size:12px}
-.country-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:15px}
-.country{background:#19243b;border:1px solid #344766;border-radius:11px;padding:12px 4px;color:white;cursor:pointer;font-size:12px}
-.country:active{transform:scale(.95)}
-.country span{display:block;font-size:23px;margin-bottom:5px}
-#countryInfo{margin-top:14px;background:#1a2942;border:1px solid #00c9e8;border-radius:13px;padding:14px;text-align:left;line-height:1.6}
-#countryInfo h3{color:#00e5ff;margin:0 0 8px}
-.world-question{background:#101a2d;border-radius:10px;padding:12px;margin-top:10px}
-.world-answer{background:#293550;border:1px solid #3b4b69;border-radius:8px;padding:11px;margin-top:8px;cursor:pointer}
-.world-progress{height:6px;background:#293550;border-radius:10px;margin:12px 0;overflow:hidden}
-.world-progress-bar{height:100%;background:#00e5ff;width:0}
-.world-back{background:#293550;margin-top:12px}
-@media(min-width:650px){.country-grid{grid-template-columns:repeat(3,1fr)}}
+/* ===== QUIZ AI — NEON GAMING REDESIGN (visual layer only) ===== */
+:root{color-scheme:dark;--bg:#070611;--panel:rgba(20,16,43,.82);--line:rgba(160,105,255,.28);--purple:#9b5cff;--cyan:#35e7ff;--pink:#ff4fd8;--muted:#aaa5c7}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{position:relative;isolation:isolate;max-width:100%;min-height:100vh;margin:0 auto;padding:18px 15px 35px;background:radial-gradient(ellipse at 50% -12%,rgba(119,54,255,.25),transparent 48%),radial-gradient(ellipse at 100% 35%,rgba(0,210,255,.09),transparent 38%),linear-gradient(160deg,#080611 0%,#0b0920 55%,#070611 100%);color:#f7f3ff;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;letter-spacing:.1px}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.2;background-image:linear-gradient(rgba(172,130,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(172,130,255,.07) 1px,transparent 1px);background-size:38px 38px;mask-image:linear-gradient(to bottom,black,transparent 85%)}
+header{position:relative;text-align:center;padding:28px 12px 24px;margin:0 0 18px;border:1px solid rgba(161,108,255,.22);border-radius:25px;background:linear-gradient(135deg,rgba(35,20,75,.8),rgba(12,14,36,.75));box-shadow:0 15px 55px rgba(94,39,191,.17),inset 0 1px rgba(255,255,255,.08);overflow:hidden}
+header:before{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:#9b5cff;filter:blur(95px);opacity:.23;top:-145px;left:calc(50% - 110px)}
+header h1{position:relative;font-size:clamp(36px,9vw,54px);font-weight:950;letter-spacing:2px;margin:0;background:linear-gradient(100deg,#fff 5%,#c7a5ff 42%,#55eaff 85%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 20px rgba(155,92,255,.45))}
+header p,.muted{color:#aaa5c7}
+header p{position:relative;margin:8px 0 0;font-size:12px;letter-spacing:2px;text-transform:uppercase}
+h2{font-size:20px;letter-spacing:.3px;margin:25px 2px 13px;color:#f4edff}
+h3{color:#f5efff}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:17px 0 24px}
+.stat{position:relative;overflow:hidden;background:linear-gradient(145deg,rgba(36,25,72,.92),rgba(16,17,42,.94));border:1px solid rgba(159,105,255,.32);border-radius:17px;padding:13px 5px;text-align:center;font-size:10px;letter-spacing:1.1px;color:#bda0ff;box-shadow:0 8px 25px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.05)}
+.stat b{display:block;font-size:22px;margin-top:5px;color:#fff;text-shadow:0 0 15px rgba(155,92,255,.6)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.category{position:relative;overflow:hidden;min-height:112px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:16px 9px;border:1px solid rgba(155,92,255,.3);border-radius:19px;background:linear-gradient(145deg,rgba(35,25,70,.94),rgba(13,17,43,.96));box-shadow:0 9px 24px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.055);cursor:pointer;transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+.category:before{content:"";position:absolute;inset:-60% 35% 55% -25%;background:radial-gradient(circle,rgba(174,98,255,.28),transparent 68%);pointer-events:none}
+.category:after{content:"";position:absolute;left:18%;right:18%;bottom:0;height:2px;background:linear-gradient(90deg,transparent,var(--purple),var(--cyan),transparent);opacity:.8}
+.category:active{transform:scale(.96)}
+.category:hover{transform:translateY(-3px);border-color:rgba(64,225,255,.7);box-shadow:0 12px 30px rgba(104,62,220,.2),0 0 20px rgba(60,215,255,.1)}
+.emoji{position:relative;font-size:30px;filter:drop-shadow(0 0 10px rgba(173,112,255,.4))}
+.category h3{position:relative;font-size:12px;line-height:1.3;margin:7px 0 0;text-align:center;font-weight:750}
+.panel{background:linear-gradient(145deg,rgba(28,21,58,.92),rgba(12,16,39,.96));border:1px solid rgba(155,92,255,.3);border-radius:21px;padding:18px;margin-top:15px;box-shadow:0 14px 40px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.045);backdrop-filter:blur(14px)}
+button,select{width:100%;padding:14px 15px;border:1px solid rgba(190,151,255,.2);border-radius:13px;margin-top:11px;font-size:14px;font-weight:750;letter-spacing:.25px;transition:transform .18s ease,filter .18s ease,box-shadow .18s ease}
+button{background:linear-gradient(105deg,#8b43ff 0%,#6549ed 48%,#1dbfe8 100%);color:white;cursor:pointer;box-shadow:0 7px 22px rgba(115,68,239,.22),inset 0 1px rgba(255,255,255,.2);text-shadow:0 1px 2px rgba(0,0,0,.2)}
+button:active{transform:scale(.98);filter:brightness(1.13)}
+button:hover{filter:brightness(1.12);box-shadow:0 9px 28px rgba(115,68,239,.32),0 0 17px rgba(49,210,255,.12)}
+button:disabled{opacity:.48;cursor:not-allowed;filter:grayscale(.3)}
+select{background:#17152f;color:#f6f0ff;border:1px solid rgba(163,123,255,.35);outline:none}
+label{display:block;margin:13px 0 5px;color:#c9b9ee;font-size:13px;font-weight:700}
+.hidden{display:none!important}
+.option{background:linear-gradient(110deg,rgba(38,29,77,.95),rgba(18,27,57,.96));border:1px solid rgba(157,117,255,.3);border-radius:13px;padding:15px;margin:10px 0;cursor:pointer;line-height:1.45;transition:transform .16s,border-color .16s,background .16s;box-shadow:inset 0 1px rgba(255,255,255,.035)}
+.option:active{transform:scale(.985)}
+.option:hover{border-color:rgba(55,222,255,.65);background:linear-gradient(110deg,rgba(56,35,105,.96),rgba(17,38,69,.96))}
+.correct{background:linear-gradient(100deg,#075d49,#087c69)!important;border-color:#31f2b2!important;box-shadow:0 0 18px rgba(49,242,178,.15)!important}
+.wrong{background:linear-gradient(100deg,#6c244c,#8a294c)!important;border-color:#ff5b9b!important;box-shadow:0 0 18px rgba(255,91,155,.15)!important}
+.topline{display:flex;justify-content:space-between;color:#c2b9dd;font-size:12px;gap:8px}
+.progress{height:8px;background:#211b3c;border-radius:20px;margin:16px 0;overflow:hidden;border:1px solid rgba(166,125,255,.12)}
+.bar{height:100%;background:linear-gradient(90deg,#a34cff,#5e6bff,#35e7ff);width:0;border-radius:20px;box-shadow:0 0 14px rgba(88,189,255,.65);transition:width .25s ease}
+.question{font-size:19px;line-height:1.5;margin:22px 0;color:#fff;font-weight:750}
+.result{text-align:center;padding:27px 19px}
+.result h1{font-size:clamp(38px,10vw,54px);color:#b78aff;text-shadow:0 0 22px rgba(155,92,255,.45)}
+.feature{background:linear-gradient(110deg,rgba(35,26,72,.95),rgba(16,23,48,.95));border:1px solid rgba(155,92,255,.25);border-radius:15px;padding:14px;margin:9px 0}
+.feature h3{margin:0 0 6px}
+.feature p{color:#b2abc9;font-size:13px;margin:0}
+.tag{display:inline-block;background:rgba(137,86,255,.18);border:1px solid rgba(155,92,255,.28);padding:5px 10px;border-radius:20px;font-size:10px;color:#c8a8ff;margin-top:8px;letter-spacing:.6px}
+footer{text-align:center;color:#81799e;margin:30px 0;font-size:12px;letter-spacing:1px}
+.movie-image{width:100%;height:260px;object-fit:cover;border-radius:15px;border:1px solid rgba(155,92,255,.4);margin:12px 0;background:#080611;box-shadow:0 8px 28px rgba(0,0,0,.3)}
+.movie-caption{font-size:12px;color:#aaa5c7;text-align:center;margin-top:-5px}
+.hint{background:rgba(32,27,65,.9);border:1px solid rgba(155,92,255,.28);border-radius:12px;padding:13px;margin:10px 0;line-height:1.5}
+.hint.locked{color:#77708f}
+.hint.revealed{border-color:#35e7ff;color:#fff;box-shadow:0 0 15px rgba(53,231,255,.1)}
+.who-card{text-align:center;font-size:17px;line-height:1.5;padding:14px}
+#aiButton{position:fixed;bottom:20px;right:18px;width:62px;height:62px;border-radius:22px;font-size:25px;z-index:1000;box-shadow:0 5px 28px rgba(155,92,255,.5),0 0 0 5px rgba(155,92,255,.1);border:1px solid rgba(255,255,255,.3);background:linear-gradient(145deg,#a24dff,#4d62f5,#18bfe9)}
+#aiChat{position:fixed;bottom:95px;right:12px;width:calc(100% - 24px);max-width:380px;height:min(440px,70vh);background:rgba(17,14,39,.98);border:1px solid rgba(53,231,255,.55);border-radius:20px;z-index:999;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 15px 55px rgba(0,0,0,.6),0 0 25px rgba(155,92,255,.17);backdrop-filter:blur(18px)}
+#aiHeader{padding:15px;background:linear-gradient(100deg,#35205f,#172d59);display:flex;justify-content:space-between;align-items:center}
+#aiMessages{flex:1;overflow-y:auto;padding:12px}
+.aiMessage{padding:11px;border-radius:12px;margin:8px 0;max-width:88%;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.aiUser{background:linear-gradient(110deg,#6840c8,#3d53a5);margin-left:auto;color:white}
+.aiBot{background:#201b3d;border:1px solid rgba(155,92,255,.22);color:#f1eaff}
+#aiInputArea{display:flex;gap:7px;padding:10px;background:#17142f}
+#aiInput{flex:1;min-width:0;background:#090817;color:white;border:1px solid rgba(155,92,255,.35);border-radius:12px;padding:12px;font-size:15px}
+#aiSend{width:65px;margin:0;padding:10px}
+#aiClose{width:40px;margin:0;padding:10px;background:linear-gradient(120deg,#9b356e,#672b56)}
+#settings select{margin-bottom:8px}
+#home>button{min-height:49px}
+#home>button:nth-of-type(1){background:linear-gradient(105deg,#7648ef,#3e66e8)}
+#home>button:nth-of-type(2){background:linear-gradient(105deg,#bd43e9,#f04c91)}
+#home>button:nth-of-type(3){background:linear-gradient(105deg,#e84991,#8847ef)}
+#home>button:nth-of-type(4){background:linear-gradient(105deg,#6445e8,#16bcd9)}
+@media(min-width:650px){body{max-width:900px;padding:28px 24px}.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}.category{min-height:128px}.panel{padding:23px}header{padding:38px 20px}}
+@media(prefers-reduced-motion:no-preference){header h1{animation:neonPulse 4s ease-in-out infinite alternate}.category{animation:cardRise .5s both}.category:nth-child(2n){animation-delay:.05s}@keyframes neonPulse{from{filter:drop-shadow(0 0 10px rgba(155,92,255,.28))}to{filter:drop-shadow(0 0 22px rgba(53,231,255,.38))}}@keyframes cardRise{from{opacity:.75;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}}
+
 </style>
 </head>
 <body>
-
 <header><h1>⚡ QUIZ AI</h1><p>Challenge Your Brain • Become A Legend</p></header>
-
 <div class="stats">
-<div class="stat">🏆 XP<b id="xp">0</b></div>
-<div class="stat">⭐ LEVEL<b id="level">1</b></div>
-<div class="stat">🔥 STREAK<b id="streak">0</b></div>
+<div class="stat">🏆 XP<b id="xp">0</b></div><div class="stat">⭐ LEVEL<b id="level">1</b></div><div class="stat">🔥 STREAK<b id="streak">0</b></div>
 </div>
 
 <section id="home">
@@ -98,134 +147,68 @@ footer{text-align:center;color:#65718a;margin:30px 0}
 <button onclick="randomQuiz()" style="background:linear-gradient(90deg,#ff8a00,#ff416c)">🎲 RANDOM QUIZ</button>
 <button onclick="startMovie()" style="background:linear-gradient(90deg,#ff416c,#9b5cff)">🎬 MOVIE SCENE CHALLENGE</button>
 <button onclick="startWho()" style="background:linear-gradient(90deg,#7c3aed,#00bcd4)">🕵️ WHO AM I? — GUESS THE PERSON</button>
-
-<section class="world-section">
-<h2 class="world-title">🌍 THE WORLD OF QUIZ AI</h2>
-<p class="world-subtitle">Explore the world • Discover countries • Test your knowledge</p>
-<div class="globe-wrap"><div class="globe"></div></div>
-<div class="world-label">SELECT A COUNTRY TO EXPLORE</div>
-<div class="country-grid">
-<button class="country" onclick="exploreCountry('morocco')"><span>🇲🇦</span>Morocco</button>
-<button class="country" onclick="exploreCountry('usa')"><span>🇺🇸</span>USA</button>
-<button class="country" onclick="exploreCountry('france')"><span>🇫🇷</span>France</button>
-<button class="country" onclick="exploreCountry('brazil')"><span>🇧🇷</span>Brazil</button>
-<button class="country" onclick="exploreCountry('japan')"><span>🇯🇵</span>Japan</button>
-<button class="country" onclick="exploreCountry('egypt')"><span>🇪🇬</span>Egypt</button>
-<button class="country" onclick="exploreCountry('spain')"><span>🇪🇸</span>Spain</button>
-<button class="country" onclick="exploreCountry('italy')"><span>🇮🇹</span>Italy</button>
-<button class="country" onclick="exploreCountry('uk')"><span>🇬🇧</span>United Kingdom</button>
-</div>
-<div id="countryInfo" class="hidden"></div>
-</section>
-
-<h2>🎮 Choose Your Category</h2>
-<div class="grid" id="categoryGrid"></div>
-
+<h2>🎮 Choose Your Category</h2><div class="grid" id="categories"></div>
 <h2>🏅 Your Achievements</h2><div id="achievements"></div>
-<h2>📊 Your Statistics</h2>
-<div class="panel">
-<p>Completed quizzes: <b id="played">0</b></p>
-<p>Correct answers: <b id="totalCorrect">0</b></p>
-<p>Best score: <b id="best">0</b></p>
-<p>🎁 Rewards: <b id="rewards">0</b></p>
-</div>
-<div class="panel"><h3>🔊 Sound Effects</h3>
-<select id="soundSetting" onchange="setSound(this.value)">
-<option value="on">Sound ON</option><option value="off">Sound OFF</option>
-</select></div>
+<h2>📊 Your Statistics</h2><div class="panel">
+<p>Completed quizzes: <b id="played">0</b></p><p>Correct answers: <b id="totalCorrect">0</b></p><p>Best score: <b id="best">0</b></p><p>🎁 Rewards: <b id="rewards">0</b></p></div>
+<div class="panel"><h3>🔊 Sound Effects</h3><select id="soundSetting" onchange="setSound(this.value)"><option value="on">Sound ON</option><option value="off">Sound OFF</option></select></div>
 </section>
 
 <section id="settings" class="panel hidden">
 <h2 id="categoryTitle">Quiz</h2><label>Difficulty</label>
 <select id="difficulty"><option value="">Mixed Difficulty</option><option value="easy">Easy</option><option value="medium">Medium</option><option value="hard">Hard</option></select>
-<label>Number of Questions</label>
-<select id="amount"><option value="10">10 Questions</option><option value="20" selected>20 Questions</option></select>
-<button id="startButton" onclick="startQuiz()">🚀 START QUIZ</button>
-<button onclick="goHome()" style="background:#293550">← BACK</button>
+<label>Number of Questions</label><select id="amount"><option value="10">10 Questions</option><option value="20" selected>20 Questions</option></select>
+<button id="startButton" onclick="startQuiz()">🚀 START QUIZ</button><button onclick="goHome()" style="background:#293550">← BACK</button>
 </section>
 
 <section id="game" class="panel hidden">
 <div class="topline"><span id="count">Question 1</span><span>❤️ <span id="lives">3</span></span><span>⏱️ <span id="timer">20</span>s</span></div>
-<div class="progress"><div class="bar" id="bar"></div></div>
-<div class="question" id="question"></div><div id="options"></div>
-<p id="feedback" class="muted"></p>
-<button id="next" class="hidden" onclick="nextQuestion()">NEXT →</button>
+<div class="progress"><div class="bar" id="bar"></div></div><div class="question" id="question"></div><div id="options"></div><p id="feedback" class="muted"></p><button id="next" class="hidden" onclick="nextQuestion()">NEXT →</button>
 </section>
 
 <section id="result" class="panel result hidden">
-<h2>QUIZ COMPLETED!</h2><h1 id="finalScore">0/10</h1>
-<p id="message"></p><p>🏆 XP Earned: <b id="earned">0</b></p>
-<p>❤️ Lives left: <b id="remainingLives">0</b></p>
-<button onclick="goHome()">🏠 HOME</button>
-<button onclick="startQuiz()">🔄 PLAY AGAIN</button>
+<h2>QUIZ COMPLETED!</h2><h1 id="finalScore">0/10</h1><p id="message"></p><p>🏆 XP Earned: <b id="earned">0</b></p><p>❤️ Lives left: <b id="remainingLives">0</b></p>
+<button onclick="goHome()">🏠 HOME</button><button onclick="startQuiz()">🔄 PLAY AGAIN</button>
 </section>
 
 <section id="movieGame" class="panel hidden">
-<h2>🎬 MOVIE & SERIES SCENE CHALLENGE</h2>
-<p class="muted">Identify the title from a famous scene — no title or poster clues!</p>
+<h2>🎬 MOVIE & SERIES SCENE CHALLENGE</h2><p class="muted">Identify the title from a famous scene — no title or poster clues!</p>
 <div class="topline"><span id="movieCount">Question 1</span><span>⏱️ <b id="movieTimer">15</b>s</span><span>⭐ <b id="movieScore">0</b></span></div>
 <img id="movieImage" class="movie-image" alt="A scene from a movie or TV series">
 <div class="movie-caption">Look carefully at the scene and guess the title.</div>
-<h3 id="movieQuestion">Which movie or series is this?</h3>
-<div id="movieOptions"></div><p id="movieFeedback" class="muted"></p>
-<button id="movieNext" onclick="nextMovie()" class="hidden">NEXT →</button>
-<button onclick="exitMovie()" style="background:#293550">← HOME</button>
+<h3 id="movieQuestion">Which movie or series is this?</h3><div id="movieOptions"></div><p id="movieFeedback" class="muted"></p>
+<button id="movieNext" onclick="nextMovie()" class="hidden">NEXT →</button><button onclick="exitMovie()" style="background:#293550">← HOME</button>
 </section>
 
 <section id="whoGame" class="panel hidden">
 <h2>🕵️ WHO AM I?</h2><p class="muted">Reveal the clues one by one and guess the famous person!</p>
 <div class="topline"><span id="whoCount">Question 1</span><span>⏱️ <b id="whoTimer">25</b>s</span><span>⭐ <b id="whoScore">0</b></span></div>
 <div class="who-card"><div style="font-size:48px">❓</div><h3>Who am I?</h3><p id="whoCategory" class="muted">Famous person</p></div>
-<div id="whoHints"></div>
-<button id="revealHint" onclick="revealWhoHint()" style="background:#293550">💡 REVEAL NEXT HINT</button>
+<div id="whoHints"></div><button id="revealHint" onclick="revealWhoHint()" style="background:#293550">💡 REVEAL NEXT HINT</button>
 <div id="whoOptions"></div><p id="whoFeedback" class="muted"></p>
-<button id="whoNext" onclick="nextWho()" class="hidden">NEXT →</button>
-<button onclick="exitWho()" style="background:#293550">← HOME</button>
+<button id="whoNext" onclick="nextWho()" class="hidden">NEXT →</button><button onclick="exitWho()" style="background:#293550">← HOME</button>
 </section>
-
 <section id="whoResult" class="panel result hidden">
-<h2>🕵️ WHO AM I? COMPLETED!</h2><h1 id="whoFinalScore">0/10</h1>
-<p id="whoFinalMessage"></p><p>🏆 XP Earned: <b id="whoEarned">0</b></p>
-<button onclick="startWho()">🔄 PLAY AGAIN</button>
-<button onclick="exitWho()" style="background:#293550">🏠 HOME</button>
+<h2>🕵️ WHO AM I? COMPLETED!</h2><h1 id="whoFinalScore">0/10</h1><p id="whoFinalMessage"></p><p>🏆 XP Earned: <b id="whoEarned">0</b></p>
+<button onclick="startWho()">🔄 PLAY AGAIN</button><button onclick="exitWho()" style="background:#293550">🏠 HOME</button>
 </section>
 
 <section id="movieResult" class="panel result hidden">
-<h2>🎬 MOVIE CHALLENGE COMPLETED!</h2><h1 id="movieFinalScore">0/10</h1>
-<p id="movieFinalMessage"></p><p>🏆 XP Earned: <b id="movieEarned">0</b></p>
-<button onclick="startMovie()">🔄 PLAY AGAIN</button>
-<button onclick="exitMovie()" style="background:#293550">🏠 HOME</button>
+<h2>🎬 MOVIE CHALLENGE COMPLETED!</h2><h1 id="movieFinalScore">0/10</h1><p id="movieFinalMessage"></p><p>🏆 XP Earned: <b id="movieEarned">0</b></p>
+<button onclick="startMovie()">🔄 PLAY AGAIN</button><button onclick="exitMovie()" style="background:#293550">🏠 HOME</button>
 </section>
 
 <button id="aiButton" onclick="toggleAI()">🤖</button>
-<div id="aiChat" class="hidden">
-<div id="aiHeader"><b>🤖 QUIZ AI ASSISTANT</b><button id="aiClose" onclick="toggleAI()">✕</button></div>
+<div id="aiChat" class="hidden"><div id="aiHeader"><b>🤖 QUIZ AI ASSISTANT</b><button id="aiClose" onclick="toggleAI()">✕</button></div>
 <div id="aiMessages"><div class="aiMessage aiBot">مرحبا! أنا QUIZ AI 🤖
 كيفاش نقدر نعاونك اليوم؟</div></div>
-<div id="aiInputArea">
-<input id="aiInput" placeholder="Ask me anything..." onkeydown="if(event.key==='Enter')sendAI()">
-<button id="aiSend" onclick="sendAI()">➤</button>
-</div></div>
-
+<div id="aiInputArea"><input id="aiInput" placeholder="Ask me anything..." onkeydown="if(event.key==='Enter')sendAI()"><button id="aiSend" onclick="sendAI()">➤</button></div></div>
 <footer>⚡ QUIZ AI • Train Your Brain</footer>
 
 <script>
 const categories=[
 ["⚽","Football","football"],["🥊","UFC & Boxing","ufc"],["🏅","Sports",21],["🧮","Math",19],["🔬","Science",17],["🌍","Geography",22],["🏛️","History",23],["💻","Technology",18],["🎬","Movies & Series",11],["🎮","Video Games",15],["🧠","General Knowledge",9],["📚","English",10],["🇲🇦","Morocco",22],["🚗","Cars",28],["🐾","Animals",27],["🎵","Music",12],["🏎️","Racing",21],["🏍️","Motorcycles",28],["🥋","Martial Arts",21],["🧩","Riddles",9],["🚀","Space",17],["🐉","Mythology",20],["💰","Business",9],["🌐","Languages",10],["🕌","Islamic Knowledge",9],["🏫","School",19],["🏅","World Records",9],["👑","Famous People",26],["🌱","Nature",17],["🍔","Food",9],["✈️","Travel",22]
 ];
-
-function renderCategories(){
-const grid=$("categoryGrid");
-grid.innerHTML="";
-categories.forEach(category=>{
-const card=document.createElement("div");
-card.className="category";
-card.innerHTML=`<div class="emoji">${category[0]}</div><h3>${category[1]}</h3>`;
-card.onclick=()=>chooseCategory(category[1],category[2]);
-grid.appendChild(card);
-});
-}
-
 const custom={
 football:[
 ["How many players does one football team have on the pitch?",["9","10","11","12"],2],
@@ -246,8 +229,7 @@ football:[
 ["Which club is nicknamed The Gunners?",["Arsenal","Chelsea","Tottenham","Newcastle"],0],
 ["Which nation won Euro 2024?",["England","France","Spain","Portugal"],2],
 ["What is the maximum number of substitutions generally allowed in modern top-level football matches?",["2","3","5","8"],2],
-["Which Moroccan player is Hakim Ziyech?",["Goalkeeper","Footballer","Tennis player","Boxer"],1],
-["Which country won the 2026 FIFA World Cup?",["Argentina","France","Brazil","To be determined"],3]
+["Which Moroccan player is Hakim Ziyech?",["Goalkeeper","Footballer","Tennis player","Boxer"],1]
 ],
 ufc:[
 ["What does UFC stand for?",["Ultimate Fighting Championship","United Fight Club","Universal Fighting Competition","Ultimate Football Championship"],0],
@@ -295,234 +277,51 @@ const movieScenes=[
 {image:"https://image.tmdb.org/t/p/w780/49WJfeN0moxb9IPfGn8AIqMGskD.jpg",answer:"Stranger Things",options:["FROM","Stranger Things","Dark","The Walking Dead"]}
 ];
 
-/* WORLD OF QUIZ AI */
-const worldCountries={
-morocco:{flag:"🇲🇦",name:"Morocco",capital:"Rabat",continent:"Africa",fact:"Morocco is famous for the Atlas Mountains, Sahara Desert and historic cities.",questions:[
-{q:"What is the capital of Morocco?",a:["Casablanca","Rabat","Marrakech","Agadir"],c:1},
-{q:"Which mountain range crosses Morocco?",a:["Alps","Andes","Atlas Mountains","Himalayas"],c:2},
-{q:"Which ocean is west of Morocco?",a:["Pacific","Atlantic","Indian","Arctic"],c:1},
-{q:"What is the currency of Morocco?",a:["Euro","Dinar","Dirham","Riyal"],c:2},
-{q:"Which Moroccan city is famous for Jemaa el-Fnaa square?",a:["Fes","Marrakech","Rabat","Tangier"],c:1}
-]},
-usa:{flag:"🇺🇸",name:"United States",capital:"Washington, D.C.",continent:"North America",fact:"The United States has 50 states and is home to many famous national parks.",questions:[
-{q:"How many states are in the USA?",a:["48","49","50","52"],c:2},
-{q:"What is the capital of the USA?",a:["New York","Washington, D.C.","Los Angeles","Chicago"],c:1},
-{q:"Which is the largest US state by area?",a:["Texas","California","Alaska","Florida"],c:2},
-{q:"Which famous statue is located in New York Harbor?",a:["David","Statue of Liberty","The Thinker","Venus"],c:1},
-{q:"Which ocean is on the east coast of the USA?",a:["Atlantic","Pacific","Indian","Arctic"],c:0}
-]},
-france:{flag:"🇫🇷",name:"France",capital:"Paris",continent:"Europe",fact:"France is famous for its art, cuisine and the Eiffel Tower.",questions:[
-{q:"What is the capital of France?",a:["Rome","Paris","Madrid","Berlin"],c:1},
-{q:"Which famous tower is in Paris?",a:["Leaning Tower","Eiffel Tower","Big Ben","CN Tower"],c:1},
-{q:"What is the currency used in France?",a:["Dollar","Pound","Euro","Franc"],c:2},
-{q:"Which museum in Paris houses the Mona Lisa?",a:["Louvre","Prado","Uffizi","British Museum"],c:0},
-{q:"Which sea lies south of France?",a:["Baltic Sea","Mediterranean Sea","Red Sea","Black Sea"],c:1}
-]},
-brazil:{flag:"🇧🇷",name:"Brazil",capital:"Brasília",continent:"South America",fact:"Brazil is the largest country in South America and is home to much of the Amazon rainforest.",questions:[
-{q:"What is the capital of Brazil?",a:["Rio de Janeiro","São Paulo","Brasília","Salvador"],c:2},
-{q:"Which language is primarily spoken in Brazil?",a:["Spanish","French","Portuguese","English"],c:2},
-{q:"Which rainforest is largely located in Brazil?",a:["Congo","Amazon","Daintree","Black Forest"],c:1},
-{q:"What is the famous Brazilian carnival city?",a:["Rio de Janeiro","Brasília","Manaus","Curitiba"],c:0},
-{q:"Which sport is especially popular in Brazil?",a:["Cricket","Ice hockey","Football","Rugby"],c:2}
-]},
-japan:{flag:"🇯🇵",name:"Japan",capital:"Tokyo",continent:"Asia",fact:"Japan is an island country famous for technology, temples and Mount Fuji.",questions:[
-{q:"What is the capital of Japan?",a:["Seoul","Tokyo","Beijing","Bangkok"],c:1},
-{q:"Which mountain is the highest in Japan?",a:["Mount Everest","Mount Fuji","Mount Kilimanjaro","Mount Elbrus"],c:1},
-{q:"What is Japan's famous high-speed train called?",a:["TGV","Shinkansen","Eurostar","Maglev Express"],c:1},
-{q:"Which currency is used in Japan?",a:["Won","Yuan","Yen","Baht"],c:2},
-{q:"What is the traditional Japanese garment called?",a:["Kimono","Sari","Kilt","Poncho"],c:0}
-]},
-egypt:{flag:"🇪🇬",name:"Egypt",capital:"Cairo",continent:"Africa",fact:"Egypt is home to the ancient pyramids of Giza and the Nile River.",questions:[
-{q:"What is the capital of Egypt?",a:["Alexandria","Cairo","Giza","Luxor"],c:1},
-{q:"Which famous river flows through Egypt?",a:["Amazon","Nile","Danube","Thames"],c:1},
-{q:"Which ancient structures are found at Giza?",a:["Colosseum","Pyramids","Stonehenge","Parthenon"],c:1},
-{q:"Which sea lies east of Egypt?",a:["Red Sea","Baltic Sea","Caribbean Sea","North Sea"],c:0},
-{q:"What was the writing system of ancient Egypt called?",a:["Cuneiform","Hieroglyphs","Latin","Runes"],c:1}
-]},
-spain:{flag:"🇪🇸",name:"Spain",capital:"Madrid",continent:"Europe",fact:"Spain is famous for flamenco, football and historic architecture.",questions:[
-{q:"What is the capital of Spain?",a:["Barcelona","Madrid","Seville","Valencia"],c:1},
-{q:"Which famous architect designed much of the Sagrada Família?",a:["Antoni Gaudí","Pablo Picasso","Salvador Dalí","Diego Velázquez"],c:0},
-{q:"Which sea lies east of Spain?",a:["Red Sea","Mediterranean Sea","Black Sea","Baltic Sea"],c:1},
-{q:"Which Spanish city is famous for the Alhambra palace?",a:["Granada","Bilbao","Zaragoza","Toledo"],c:0},
-{q:"What is the traditional Spanish dance associated with Andalusia?",a:["Samba","Flamenco","Waltz","Tango"],c:1}
-]},
-italy:{flag:"🇮🇹",name:"Italy",capital:"Rome",continent:"Europe",fact:"Italy is home to the Colosseum, Venice and many famous works of art.",questions:[
-{q:"What is the capital of Italy?",a:["Milan","Venice","Rome","Naples"],c:2},
-{q:"Which famous ancient arena is in Rome?",a:["Colosseum","Parthenon","Acropolis","Pantheon of Paris"],c:0},
-{q:"Which Italian city is famous for canals?",a:["Turin","Venice","Florence","Palermo"],c:1},
-{q:"Which volcano destroyed Pompeii?",a:["Etna","Vesuvius","Stromboli","Olympus"],c:1},
-{q:"Which Italian food is traditionally made with pasta and sauce?",a:["Sushi","Pizza","Tacos","Curry"],c:1}
-]},
-uk:{flag:"🇬🇧",name:"United Kingdom",capital:"London",continent:"Europe",fact:"The United Kingdom includes England, Scotland, Wales and Northern Ireland.",questions:[
-{q:"What is the capital of the United Kingdom?",a:["Manchester","London","Edinburgh","Liverpool"],c:1},
-{q:"Which river flows through London?",a:["Seine","Thames","Danube","Rhine"],c:1},
-{q:"Which famous clock tower is in London?",a:["Eiffel Tower","Big Ben","Leaning Tower","CN Tower"],c:1},
-{q:"Which country is part of the United Kingdom?",a:["Ireland","Scotland","France","Belgium"],c:1},
-{q:"What is the currency of the United Kingdom?",a:["Euro","Pound sterling","Dollar","Franc"],c:1}
-]}
-};
-
-let worldCurrentId=null,worldQuestionIndex=0,worldAnswered=false,worldSessionPoints=0,worldSessionCorrect=0;
-function exploreCountry(id){
-worldCurrentId=id;worldQuestionIndex=0;worldAnswered=false;worldSessionPoints=0;worldSessionCorrect=0;
-const c=worldCountries[id],info=$("countryInfo");
-info.classList.remove("hidden");
-info.innerHTML=`<h3>${c.flag} ${c.name}</h3><p>🏛️ <b>Capital:</b> ${c.capital}</p><p>🌎 <b>Continent:</b> ${c.continent}</p><p>💡 <b>Did you know?</b> ${c.fact}</p><div class="world-progress"><div id="worldProgressBar" class="world-progress-bar"></div></div><div id="worldQuestionArea"></div>`;
-showWorldQuestion();info.scrollIntoView({behavior:"smooth",block:"nearest"});
-}
-function showWorldQuestion(){
-const c=worldCountries[worldCurrentId],q=c.questions[worldQuestionIndex];
-worldAnswered=false;
-$("worldQuestionArea").innerHTML=`<div class="topline"><span>Question ${worldQuestionIndex+1} / ${c.questions.length}</span><span>⭐ ${worldSessionPoints} points</span></div><div class="world-question"><b>🧠 ${q.q}</b><div id="worldAnswers"></div><p id="worldFeedback" class="muted"></p><button id="worldNext" class="hidden" onclick="nextWorldQuestion()">NEXT →</button></div>`;
-$("worldProgressBar").style.width=(worldQuestionIndex/c.questions.length*100)+"%";
-const box=$("worldAnswers");
-shuffle(q.a.map((answer,index)=>({answer,index}))).forEach(item=>{
-const d=document.createElement("div");d.className="world-answer";d.textContent=item.answer;d.dataset.answer=item.index;d.onclick=()=>answerWorld(item.index);box.appendChild(d);
-});
-}
-function answerWorld(choice){
-if(worldAnswered)return;worldAnswered=true;
-const c=worldCountries[worldCurrentId],q=c.questions[worldQuestionIndex];
-[...$("worldAnswers").children].forEach(d=>{
-d.onclick=null;const i=Number(d.dataset.answer);
-if(i===q.c)d.classList.add("correct");
-if(i===choice&&choice!==q.c)d.classList.add("wrong");
-});
-if(choice===q.c){worldSessionPoints+=10;worldSessionCorrect++;xp+=10;totalCorrect++;beep(850);$("worldFeedback").textContent="✅ Correct! +10 XP";}
-else{beep(200);$("worldFeedback").textContent="❌ Wrong answer! Correct answer: "+q.a[q.c];}
-save();updateStats();
-const next=$("worldNext");next.classList.remove("hidden");
-next.textContent=worldQuestionIndex===c.questions.length-1?"FINISH COUNTRY 🏆":"NEXT QUESTION →";
-}
-function nextWorldQuestion(){
-if(!worldAnswered)return;
-const c=worldCountries[worldCurrentId];
-if(worldQuestionIndex===c.questions.length-1){finishWorldCountry();return;}
-worldQuestionIndex++;showWorldQuestion();
-}
-function finishWorldCountry(){
-const c=worldCountries[worldCurrentId];
-$("worldProgressBar").style.width="100%";
-$("worldQuestionArea").innerHTML=`<div class="world-question" style="text-align:center"><h2>🏆 ${c.flag} ${c.name} COMPLETED!</h2><h1 style="color:#00e5ff;font-size:38px">${worldSessionCorrect}/${c.questions.length}</h1><p>⭐ XP earned this round: <b>${worldSessionPoints}</b></p><p>🌍 You finished all questions about ${c.name}!</p><button onclick="exploreCountry('${worldCurrentId}')">🔄 PLAY AGAIN</button><button class="world-back" onclick="document.getElementById('countryInfo').classList.add('hidden')">← CLOSE</button></div>`;
-}
-
-/* QUIZ SYSTEM */
 let currentCategory=null,questions=[],index=0,score=0,lives=3,timeLeft=20,timer=null,answered=false;
 let xp=Number(localStorage.getItem("qa_xp")||0),played=Number(localStorage.getItem("qa_played")||0),totalCorrect=Number(localStorage.getItem("qa_correct")||0),best=Number(localStorage.getItem("qa_best")||0),streak=Number(localStorage.getItem("qa_streak")||0),rewards=Number(localStorage.getItem("qa_rewards")||0);
 let soundOn=localStorage.getItem("qa_sound")!=="off",dailyMode=false,quizFinished=false;
 const achievements=[["first","🎯 First Quiz","Complete your first quiz."],["perfect","💯 Perfect Score","Get every answer correct."],["ten","🔥 10 Correct","Answer 10 questions correctly."],["five","🏆 Five Quizzes","Complete five quizzes."],["champion","👑 Champion","Reach 500 XP."]];
 let unlocked=JSON.parse(localStorage.getItem("qa_achievements")||"[]");
-function save(){
-localStorage.setItem("qa_xp",xp);localStorage.setItem("qa_played",played);localStorage.setItem("qa_correct",totalCorrect);localStorage.setItem("qa_best",best);localStorage.setItem("qa_streak",streak);localStorage.setItem("qa_rewards",rewards);localStorage.setItem("qa_achievements",JSON.stringify(unlocked));
-}
-function updateStats(){
-xpEl.textContent=xp;levelEl.textContent=Math.floor(xp/100)+1;streakEl.textContent=streak;playedEl.textContent=played;totalCorrectEl.textContent=totalCorrect;bestEl.textContent=best;rewardsEl.textContent=rewards;renderAchievements();
-}
+
+function save(){localStorage.setItem("qa_xp",xp);localStorage.setItem("qa_played",played);localStorage.setItem("qa_correct",totalCorrect);localStorage.setItem("qa_best",best);localStorage.setItem("qa_streak",streak);localStorage.setItem("qa_rewards",rewards);localStorage.setItem("qa_achievements",JSON.stringify(unlocked))}
+function updateStats(){xpEl.textContent=xp;levelEl.textContent=Math.floor(xp/100)+1;streakEl.textContent=streak;playedEl.textContent=played;totalCorrectEl.textContent=totalCorrect;bestEl.textContent=best;rewardsEl.textContent=rewards;renderAchievements()}
 const $=id=>document.getElementById(id);
 const xpEl=$("xp"),levelEl=$("level"),streakEl=$("streak"),playedEl=$("played"),totalCorrectEl=$("totalCorrect"),bestEl=$("best"),rewardsEl=$("rewards");
-function renderAchievements(){
-const el=$("achievements");el.innerHTML="";
-achievements.forEach(a=>{
-const done=unlocked.includes(a[0]),d=document.createElement("div");d.className="feature";
-d.innerHTML=`<h3>${done?"✅":"🔒"} ${a[1]}</h3><p>${a[2]}</p><span class="tag">${done?"UNLOCKED":"LOCKED"}</span>`;el.appendChild(d);
-});
-}
-function unlock(id){if(unlocked.includes(id))return;unlocked.push(id);rewards++;save();alert("🏅 Achievement unlocked!");}
-function checkAchievements(total){
-if(played>=1)unlock("first");if(score===total)unlock("perfect");if(totalCorrect>=10)unlock("ten");if(played>=5)unlock("five");if(xp>=500)unlock("champion");
-}
-function show(id){
-["home","settings","game","result","movieGame","movieResult","whoGame","whoResult"].forEach(x=>$(x).classList.add("hidden"));$(id).classList.remove("hidden");
-}
-function chooseCategory(name,id){
-currentCategory={name,id};dailyMode=false;
-$("categoryTitle").textContent=(categories.find(c=>c[1]===name)?.[0]||"🎮")+" "+name;show("settings");
-}
-function goHome(){clearInterval(timer);clearInterval(movieClock);clearInterval(whoClock);show("home");updateStats();}
+function renderAchievements(){const el=$("achievements");el.innerHTML="";achievements.forEach(a=>{const done=unlocked.includes(a[0]),d=document.createElement("div");d.className="feature";d.innerHTML=`<h3>${done?"✅":"🔒"} ${a[1]}</h3><p>${a[2]}</p><span class="tag">${done?"UNLOCKED":"LOCKED"}</span>`;el.appendChild(d)})}
+function unlock(id){if(unlocked.includes(id))return;unlocked.push(id);rewards++;save();alert("🏅 Achievement unlocked!")}
+function checkAchievements(total){if(played>=1)unlock("first");if(score===total)unlock("perfect");if(totalCorrect>=10)unlock("ten");if(played>=5)unlock("five");if(xp>=500)unlock("champion")}
+updateStats();
+
+categories.forEach(([emoji,name,id])=>{const d=document.createElement("div");d.className="category";d.innerHTML=`<div class="emoji">${emoji}</div><h3>${name}</h3>`;d.onclick=()=>chooseCategory(name,id);$("categories").appendChild(d)});
+function show(id){["home","settings","game","result","movieGame","movieResult","whoGame","whoResult"].forEach(x=>$(x).classList.add("hidden"));$(id).classList.remove("hidden")}
+function chooseCategory(name,id){currentCategory={name,id};dailyMode=false;$("categoryTitle").textContent=(categories.find(c=>c[1]===name)?.[0]||"🎮")+" "+name;show("settings")}
+function goHome(){clearInterval(timer);clearInterval(movieClock);show("home");updateStats()}
 function setSound(v){soundOn=v==="on";localStorage.setItem("qa_sound",v)}
 $("soundSetting").value=soundOn?"on":"off";
-function beep(f=600){
-if(!soundOn)return;
-try{const C=window.AudioContext||window.webkitAudioContext,c=new C(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=f;g.gain.value=.06;o.start();o.stop(c.currentTime+.12);o.onended=()=>c.close();}catch(e){}
-}
-function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
-function decode(t){const e=document.createElement("textarea");e.innerHTML=t;return e.value;}
-function makeCustomQuestions(id,n){
-const b=custom[id]||[];if(b.length<n)throw Error("Not enough questions in this category.");
-return shuffle(b).slice(0,n).map(q=>{let a=shuffle(q[1]);return{question:q[0],answers:a,correct:a.indexOf(q[1][q[2]])};});
-}
-async function fetchQuestions(id,n,diff){
-const u=new URL("https://opentdb.com/api.php");u.searchParams.set("amount",n);u.searchParams.set("category",id);u.searchParams.set("type","multiple");if(diff)u.searchParams.set("difficulty",diff);
-const r=await fetch(u);if(!r.ok)throw Error("Network problem");
-const data=await r.json();if(data.response_code!==0)throw Error("Not enough questions for this selection.");
-const out=[],seen=new Set();
-data.results.forEach(q=>{const question=decode(q.question),key=question.toLowerCase().trim();if(seen.has(key))return;seen.add(key);const correctAnswer=decode(q.correct_answer),answers=shuffle([...q.incorrect_answers.map(decode),correctAnswer]);out.push({question,answers,correct:answers.indexOf(correctAnswer)});});
-if(out.length<n)throw Error("Not enough unique questions. Try another difficulty.");return shuffle(out).slice(0,n);
-}
-function dailyChallenge(){
-const today=new Date().toISOString().slice(0,10);
-if(localStorage.getItem("qa_daily")===today){alert("You have already completed today's challenge! Come back tomorrow.");return;}
-const a=categories.filter(c=>typeof c[2]==="number"),c=a[Math.floor(Math.random()*a.length)];
-currentCategory={name:c[1],id:c[2]};dailyMode=true;$("categoryTitle").textContent="📅 Daily Challenge: "+c[1];$("amount").value="10";$("difficulty").value="";show("settings");
-}
-function randomQuiz(){const c=categories[Math.floor(Math.random()*categories.length)];chooseCategory(c[1],c[2]);}
-async function startQuiz(){
-clearInterval(timer);const b=$("startButton"),n=Number($("amount").value),d=$("difficulty").value;
-b.disabled=true;b.textContent="⏳ LOADING...";
-try{
-questions=["football","ufc"].includes(currentCategory.id)?makeCustomQuestions(currentCategory.id,n):await fetchQuestions(currentCategory.id,n,d);
-index=0;score=0;lives=3;quizFinished=false;show("game");displayQuestion();
-}catch(e){alert("Could not load questions.\n\n"+e.message);}
-finally{b.disabled=false;b.textContent="🚀 START QUIZ";}
-}
-function displayQuestion(){
-answered=false;clearInterval(timer);timeLeft=20;$("timer").textContent=timeLeft;$("lives").textContent=lives;$("count").textContent=`Question ${index+1} / ${questions.length}`;$("bar").style.width=(index/questions.length*100)+"%";$("question").textContent=questions[index].question;$("feedback").textContent="";$("next").classList.add("hidden");
-const box=$("options");box.innerHTML="";
-questions[index].answers.forEach((a,i)=>{const d=document.createElement("div");d.className="option";d.textContent=a;d.onclick=()=>selectAnswer(i);box.appendChild(d);});
-timer=setInterval(()=>{timeLeft--;$("timer").textContent=timeLeft;if(timeLeft<=0)selectAnswer(-1);},1000);
-}
-function selectAnswer(choice){
-if(answered)return;answered=true;clearInterval(timer);const correct=questions[index].correct;
-document.querySelectorAll("#options .option").forEach((e,i)=>{if(i===correct)e.classList.add("correct");if(i===choice&&choice!==correct)e.classList.add("wrong");e.onclick=null;});
-if(choice===correct){score++;beep(850);$("feedback").textContent="✅ Correct answer!";}
-else{lives--;beep(200);$("lives").textContent=lives;$("feedback").textContent=choice===-1?"⏰ Time is up!":"❌ Wrong answer!";}
-const n=$("next");n.classList.remove("hidden");n.textContent=(index===questions.length-1||lives===0)?"SEE RESULTS 🏆":"NEXT →";
-}
-function nextQuestion(){if(!answered)return;if(lives===0||index===questions.length-1){finishQuiz();return;}index++;displayQuestion();}
-function finishQuiz(){
-if(quizFinished)return;quizFinished=true;clearInterval(timer);
-const earned=score*10;xp+=earned;played++;totalCorrect+=score;best=Math.max(best,score);streak=score>0?streak+1:0;
-if(dailyMode){localStorage.setItem("qa_daily",new Date().toISOString().slice(0,10));rewards++;}
-checkAchievements(questions.length);save();updateStats();show("result");
-$("finalScore").textContent=score+"/"+questions.length;$("earned").textContent=earned;$("remainingLives").textContent=lives;
-const p=score/questions.length*100;$("message").textContent=p===100?"🏆 PERFECT! YOU ARE A LEGEND!":p>=70?"🔥 Excellent work!":p>=40?"👏 Good job! Keep practicing!":"💪 Keep training your brain!";
-}
+function beep(f=600){if(!soundOn)return;try{const C=window.AudioContext||window.webkitAudioContext,c=new C(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=f;g.gain.value=.06;o.start();o.stop(c.currentTime+.12);o.onended=()=>c.close()}catch(e){}}
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function decode(t){const e=document.createElement("textarea");e.innerHTML=t;return e.value}
+function makeCustomQuestions(id,n){const b=custom[id]||[];if(b.length<n)throw Error("Not enough questions in this category.");return shuffle(b).slice(0,n).map(q=>{let a=shuffle(q[1]);return{question:q[0],answers:a,correct:a.indexOf(q[1][q[2]])}})}
+async function fetchQuestions(id,n,diff){const u=new URL("https://opentdb.com/api.php");u.searchParams.set("amount",n);u.searchParams.set("category",id);u.searchParams.set("type","multiple");if(diff)u.searchParams.set("difficulty",diff);const r=await fetch(u);if(!r.ok)throw Error("Network problem");const data=await r.json();if(data.response_code!==0)throw Error("Not enough questions for this selection.");const out=[],seen=new Set();data.results.forEach(q=>{const question=decode(q.question),key=question.toLowerCase().trim();if(seen.has(key))return;seen.add(key);const correctAnswer=decode(q.correct_answer),answers=shuffle([...q.incorrect_answers.map(decode),correctAnswer]);out.push({question,answers,correct:answers.indexOf(correctAnswer)})});if(out.length<n)throw Error("Not enough unique questions. Try another difficulty.");return shuffle(out).slice(0,n)}
+
+function dailyChallenge(){const today=new Date().toISOString().slice(0,10);if(localStorage.getItem("qa_daily")===today){alert("You have already completed today's challenge! Come back tomorrow.");return}const a=categories.filter(c=>typeof c[2]==="number"),c=a[Math.floor(Math.random()*a.length)];currentCategory={name:c[1],id:c[2]};dailyMode=true;$("categoryTitle").textContent="📅 Daily Challenge: "+c[1];$("amount").value="10";$("difficulty").value="";show("settings")}
+function randomQuiz(){const c=categories[Math.floor(Math.random()*categories.length)];chooseCategory(c[1],c[2])}
+async function startQuiz(){clearInterval(timer);const b=$("startButton"),n=Number($("amount").value),d=$("difficulty").value;b.disabled=true;b.textContent="⏳ LOADING...";try{questions=["football","ufc"].includes(currentCategory.id)?makeCustomQuestions(currentCategory.id,n):await fetchQuestions(currentCategory.id,n,d);index=0;score=0;lives=3;quizFinished=false;show("game");displayQuestion()}catch(e){alert("Could not load questions.\n\n"+e.message)}finally{b.disabled=false;b.textContent="🚀 START QUIZ"}}
+function displayQuestion(){answered=false;clearInterval(timer);timeLeft=20;$("timer").textContent=timeLeft;$("lives").textContent=lives;$("count").textContent=`Question ${index+1} / ${questions.length}`;$("bar").style.width=(index/questions.length*100)+"%";$("question").textContent=questions[index].question;$("feedback").textContent="";$("next").classList.add("hidden");const box=$("options");box.innerHTML="";questions[index].answers.forEach((a,i)=>{const d=document.createElement("div");d.className="option";d.textContent=a;d.onclick=()=>selectAnswer(i);box.appendChild(d)});timer=setInterval(()=>{timeLeft--;$("timer").textContent=timeLeft;if(timeLeft<=0)selectAnswer(-1)},1000)}
+function selectAnswer(choice){if(answered)return;answered=true;clearInterval(timer);const correct=questions[index].correct;document.querySelectorAll("#options .option").forEach((e,i)=>{if(i===correct)e.classList.add("correct");if(i===choice&&choice!==correct)e.classList.add("wrong");e.onclick=null});if(choice===correct){score++;beep(850);$("feedback").textContent="✅ Correct answer!"}else{lives--;beep(200);$("lives").textContent=lives;$("feedback").textContent=choice===-1?"⏰ Time is up!":"❌ Wrong answer!"}const n=$("next");n.classList.remove("hidden");n.textContent=(index===questions.length-1||lives===0)?"SEE RESULTS 🏆":"NEXT →"}
+function nextQuestion(){if(!answered)return;if(lives===0||index===questions.length-1){finishQuiz();return}index++;displayQuestion()}
+function finishQuiz(){if(quizFinished)return;quizFinished=true;clearInterval(timer);const earned=score*10;xp+=earned;played++;totalCorrect+=score;best=Math.max(best,score);streak=score>0?streak+1:0;if(dailyMode){localStorage.setItem("qa_daily",new Date().toISOString().slice(0,10));rewards++}checkAchievements(questions.length);save();updateStats();show("result");$("finalScore").textContent=score+"/"+questions.length;$("earned").textContent=earned;$("remainingLives").textContent=lives;const p=score/questions.length*100;$("message").textContent=p===100?"🏆 PERFECT! YOU ARE A LEGEND!":p>=70?"🔥 Excellent work!":p>=40?"👏 Good job! Keep practicing!":"💪 Keep training your brain!"}
 
 /* MOVIE SCENE CHALLENGE */
 let movieQuestions=[],movieIndex=0,moviePoints=0,movieTime=15,movieClock=null,movieAnswered=false;
-function startMovie(){clearInterval(movieClock);clearInterval(timer);clearInterval(whoClock);movieQuestions=shuffle(movieScenes);movieIndex=0;moviePoints=0;show("movieGame");displayMovie();}
-function displayMovie(){
-clearInterval(movieClock);movieAnswered=false;movieTime=15;const q=movieQuestions[movieIndex];
-$("movieCount").textContent=`Question ${movieIndex+1} / ${movieQuestions.length}`;$("movieScore").textContent=moviePoints;$("movieTimer").textContent=movieTime;$("movieFeedback").textContent="";$("movieNext").classList.add("hidden");
-const img=$("movieImage");img.style.display="block";img.alt="Movie or TV scene";img.onerror=()=>{img.style.display="none";$("movieFeedback").textContent="⚠️ This scene image is temporarily unavailable. Please skip this question.";};img.onload=()=>img.style.display="block";img.src=q.image;
-const box=$("movieOptions");box.innerHTML="";shuffle(q.options).forEach(a=>{const d=document.createElement("div");d.className="option";d.textContent=a;d.onclick=()=>answerMovie(a);box.appendChild(d);});
-movieClock=setInterval(()=>{movieTime--;$("movieTimer").textContent=movieTime;if(movieTime<=0)answerMovie(null);},1000);
-}
-function answerMovie(answer){
-if(movieAnswered)return;movieAnswered=true;clearInterval(movieClock);const q=movieQuestions[movieIndex];
-document.querySelectorAll("#movieOptions .option").forEach(e=>{e.onclick=null;if(e.textContent===q.answer)e.classList.add("correct");if(e.textContent===answer&&answer!==q.answer)e.classList.add("wrong");});
-if(answer===q.answer){moviePoints++;beep(850);$("movieFeedback").textContent="🔥 Correct! +1 point";}
-else{beep(200);$("movieFeedback").textContent=answer===null?"⏰ Time is up! Answer: "+q.answer:"❌ Wrong! Answer: "+q.answer;}
-$("movieScore").textContent=moviePoints;const n=$("movieNext");n.classList.remove("hidden");n.textContent=movieIndex===movieQuestions.length-1?"SEE RESULTS 🏆":"NEXT →";
-}
-function nextMovie(){if(!movieAnswered)return;if(movieIndex===movieQuestions.length-1){finishMovie();return;}movieIndex++;displayMovie();}
-function finishMovie(){
-clearInterval(movieClock);const earned=moviePoints*10;xp+=earned;played++;totalCorrect+=moviePoints;best=Math.max(best,moviePoints);streak=moviePoints>0?streak+1:0;checkAchievements(movieQuestions.length);save();updateStats();show("movieResult");
-$("movieFinalScore").textContent=moviePoints+"/"+movieQuestions.length;$("movieEarned").textContent=earned;$("movieFinalMessage").textContent=moviePoints===movieQuestions.length?"🏆 PERFECT! MOVIE MASTER!":moviePoints>=Math.ceil(movieQuestions.length*.7)?"🔥 Excellent movie knowledge!":"👏 Keep watching and practicing!";
-}
-function exitMovie(){clearInterval(movieClock);show("home");updateStats();}
+function startMovie(){clearInterval(movieClock);clearInterval(timer);movieQuestions=shuffle(movieScenes);movieIndex=0;moviePoints=0;show("movieGame");displayMovie()}
+function displayMovie(){clearInterval(movieClock);movieAnswered=false;movieTime=15;const q=movieQuestions[movieIndex];$("movieCount").textContent=`Question ${movieIndex+1} / ${movieQuestions.length}`;$("movieScore").textContent=moviePoints;$("movieTimer").textContent=movieTime;$("movieFeedback").textContent="";$("movieNext").classList.add("hidden");const img=$("movieImage");img.style.display="block";img.alt="Movie or TV scene";img.onerror=()=>{img.style.display="none";$("movieFeedback").textContent="⚠️ This scene image is temporarily unavailable. Please skip this question."};img.onload=()=>img.style.display="block";img.src=q.image;const box=$("movieOptions");box.innerHTML="";shuffle(q.options).forEach(a=>{const d=document.createElement("div");d.className="option";d.textContent=a;d.onclick=()=>answerMovie(a);box.appendChild(d)});movieClock=setInterval(()=>{movieTime--;$("movieTimer").textContent=movieTime;if(movieTime<=0)answerMovie(null)},1000)}
+function answerMovie(answer){if(movieAnswered)return;movieAnswered=true;clearInterval(movieClock);const q=movieQuestions[movieIndex];document.querySelectorAll("#movieOptions .option").forEach(e=>{e.onclick=null;if(e.textContent===q.answer)e.classList.add("correct");if(e.textContent===answer&&answer!==q.answer)e.classList.add("wrong")});if(answer===q.answer){moviePoints++;beep(850);$("movieFeedback").textContent="🔥 Correct! +1 point"}else{beep(200);$("movieFeedback").textContent=answer===null?"⏰ Time is up! Answer: "+q.answer:"❌ Wrong! Answer: "+q.answer} $("movieScore").textContent=moviePoints;const n=$("movieNext");n.classList.remove("hidden");n.textContent=movieIndex===movieQuestions.length-1?"SEE RESULTS 🏆":"NEXT →"}
+function nextMovie(){if(!movieAnswered)return;if(movieIndex===movieQuestions.length-1){finishMovie();return}movieIndex++;displayMovie()}
+function finishMovie(){clearInterval(movieClock);const earned=moviePoints*10;xp+=earned;played++;totalCorrect+=moviePoints;best=Math.max(best,moviePoints);streak=moviePoints>0?streak+1:0;checkAchievements(movieQuestions.length);save();updateStats();show("movieResult");$("movieFinalScore").textContent=moviePoints+"/"+movieQuestions.length;$("movieEarned").textContent=earned;$("movieFinalMessage").textContent=moviePoints===movieQuestions.length?"🏆 PERFECT! MOVIE MASTER!":moviePoints>=Math.ceil(movieQuestions.length*.7)?"🔥 Excellent movie knowledge!":"👏 Keep watching and practicing!"}
+function exitMovie(){clearInterval(movieClock);show("home");updateStats()}
 
-/* WHO AM I */
+/* WHO AM I — progressive clues */
 const whoPeople=[
 {category:"Football",answer:"Lionel Messi",hints:["I was born in Argentina.","I won the 2022 FIFA World Cup.","I played for Barcelona for many years."]},
 {category:"Football",answer:"Cristiano Ronaldo",hints:["I was born in Portugal.","My famous shirt number is 7.","I have played for Real Madrid, Manchester United and Juventus."]},
@@ -548,54 +347,19 @@ const whoPeople=[
 {category:"Morocco",answer:"Achraf Hakimi",hints:["I am a Moroccan footballer.","I helped Morocco reach the 2022 World Cup semi-finals.","I play as a right-back for Paris Saint-Germain."]}
 ];
 let whoQuestions=[],whoIndex=0,whoPoints=0,whoTime=25,whoClock=null,whoAnswered=false,whoHintsShown=0;
-function startWho(){clearInterval(whoClock);clearInterval(timer);clearInterval(movieClock);whoQuestions=shuffle(whoPeople).slice(0,10);whoIndex=0;whoPoints=0;show("whoGame");displayWho();}
-function displayWho(){
-clearInterval(whoClock);whoAnswered=false;whoHintsShown=0;whoTime=25;const q=whoQuestions[whoIndex];
-$("whoCount").textContent=`Question ${whoIndex+1} / ${whoQuestions.length}`;$("whoTimer").textContent=whoTime;$("whoScore").textContent=whoPoints;$("whoCategory").textContent=q.category;$("whoFeedback").textContent="";$("whoNext").classList.add("hidden");$("revealHint").disabled=false;$("revealHint").textContent="💡 REVEAL NEXT HINT";
-$("whoHints").innerHTML=q.hints.map((h,i)=>`<div class="hint locked" id="whoHint${i}">🔒 Hint ${i+1} — hidden</div>`).join("");
-const wrong=shuffle(whoPeople.filter(p=>p.answer!==q.answer).map(p=>p.answer)).slice(0,3),opts=shuffle([q.answer,...wrong]);$("whoOptions").innerHTML="";
-opts.forEach(a=>{const d=document.createElement("div");d.className="option";d.textContent=a;d.onclick=()=>answerWho(a);$("whoOptions").appendChild(d);});
-whoClock=setInterval(()=>{whoTime--;$("whoTimer").textContent=whoTime;if(whoTime<=0)answerWho(null);},1000);
-}
-function revealWhoHint(){
-if(whoAnswered)return;const q=whoQuestions[whoIndex];if(whoHintsShown>=q.hints.length)return;
-const i=whoHintsShown++;const el=$("whoHint"+i);el.classList.remove("locked");el.classList.add("revealed");el.textContent="💡 Hint "+(i+1)+": "+q.hints[i];
-if(whoHintsShown===q.hints.length){$("revealHint").disabled=true;$("revealHint").textContent="ALL HINTS REVEALED";}
-}
-function answerWho(answer){
-if(whoAnswered)return;whoAnswered=true;clearInterval(whoClock);const q=whoQuestions[whoIndex];
-document.querySelectorAll("#whoOptions .option").forEach(e=>{e.onclick=null;if(e.textContent===q.answer)e.classList.add("correct");if(e.textContent===answer&&answer!==q.answer)e.classList.add("wrong");});
-if(answer===q.answer){const gained=whoHintsShown===0?3:whoHintsShown===1?2:1;whoPoints+=gained;beep(850);$("whoFeedback").textContent="✅ Correct! +"+gained+" points";}
-else{beep(200);$("whoFeedback").textContent=(answer===null?"⏰ Time is up! ":"❌ Not quite! ")+"The answer was: "+q.answer;}
-$("whoScore").textContent=whoPoints;$("revealHint").disabled=true;$("whoNext").classList.remove("hidden");$("whoNext").textContent=whoIndex===whoQuestions.length-1?"SEE RESULTS 🏆":"NEXT →";
-}
-function nextWho(){if(!whoAnswered)return;if(whoIndex===whoQuestions.length-1){finishWho();return;}whoIndex++;displayWho();}
-function finishWho(){
-clearInterval(whoClock);const earned=whoPoints*5;xp+=earned;played++;totalCorrect+=whoPoints;best=Math.max(best,whoPoints);streak=whoPoints>0?streak+1:0;checkAchievements(whoQuestions.length);save();updateStats();show("whoResult");
-$("whoFinalScore").textContent=whoPoints+" points";$("whoEarned").textContent=earned;$("whoFinalMessage").textContent=whoPoints>=25?"🏆 Incredible! You know your famous people!":whoPoints>=15?"🔥 Great guessing!":"👏 Keep practicing your clues!";
-}
-function exitWho(){clearInterval(whoClock);show("home");updateStats();}
+function startWho(){clearInterval(whoClock);clearInterval(timer);clearInterval(movieClock);whoQuestions=shuffle(whoPeople).slice(0,10);whoIndex=0;whoPoints=0;show("whoGame");displayWho()}
+function displayWho(){clearInterval(whoClock);whoAnswered=false;whoHintsShown=0;whoTime=25;const q=whoQuestions[whoIndex];$("whoCount").textContent=`Question ${whoIndex+1} / ${whoQuestions.length}`;$("whoTimer").textContent=whoTime;$("whoScore").textContent=whoPoints;$("whoCategory").textContent=q.category;$("whoFeedback").textContent="";$("whoNext").classList.add("hidden");$("revealHint").disabled=false;$("revealHint").textContent="💡 REVEAL NEXT HINT";$("whoHints").innerHTML=q.hints.map((h,i)=>`<div class="hint locked" id="whoHint${i}">🔒 Hint ${i+1} — hidden</div>`).join("");const wrong=shuffle(whoPeople.filter(p=>p.answer!==q.answer).map(p=>p.answer)).slice(0,3);const opts=shuffle([q.answer,...wrong]);$("whoOptions").innerHTML="";opts.forEach(a=>{const d=document.createElement("div");d.className="option";d.textContent=a;d.onclick=()=>answerWho(a);$("whoOptions").appendChild(d)});whoClock=setInterval(()=>{whoTime--;$("whoTimer").textContent=whoTime;if(whoTime<=0)answerWho(null)},1000)}
+function revealWhoHint(){if(whoAnswered)return;const q=whoQuestions[whoIndex];if(whoHintsShown>=q.hints.length)return;const i=whoHintsShown++;const el=$("whoHint"+i);el.classList.remove("locked");el.classList.add("revealed");el.textContent="💡 Hint "+(i+1)+": "+q.hints[i];if(whoHintsShown===q.hints.length){$("revealHint").disabled=true;$("revealHint").textContent="ALL HINTS REVEALED"}}
+function answerWho(answer){if(whoAnswered)return;whoAnswered=true;clearInterval(whoClock);const q=whoQuestions[whoIndex];document.querySelectorAll("#whoOptions .option").forEach(e=>{e.onclick=null;if(e.textContent===q.answer)e.classList.add("correct");if(e.textContent===answer&&answer!==q.answer)e.classList.add("wrong")});if(answer===q.answer){const gained=whoHintsShown===0?3:whoHintsShown===1?2:1;whoPoints+=gained;beep(850);$("whoFeedback").textContent="✅ Correct! +"+gained+" points"}else{beep(200);$("whoFeedback").textContent=(answer===null?"⏰ Time is up! ":"❌ Not quite! ")+"The answer was: "+q.answer}$("whoScore").textContent=whoPoints;$("revealHint").disabled=true;$("whoNext").classList.remove("hidden");$("whoNext").textContent=whoIndex===whoQuestions.length-1?"SEE RESULTS 🏆":"NEXT →"}
+function nextWho(){if(!whoAnswered)return;if(whoIndex===whoQuestions.length-1){finishWho();return}whoIndex++;displayWho()}
+function finishWho(){clearInterval(whoClock);const earned=whoPoints*5;xp+=earned;played++;totalCorrect+=whoPoints;best=Math.max(best,whoPoints);streak=whoPoints>0?streak+1:0;checkAchievements(whoQuestions.length);save();updateStats();show("whoResult");$("whoFinalScore").textContent=whoPoints+" points";$("whoEarned").textContent=earned;$("whoFinalMessage").textContent=whoPoints>=25?"🏆 Incredible! You know your famous people!":whoPoints>=15?"🔥 Great guessing!":"👏 Keep practicing your clues!"}
+function exitWho(){clearInterval(whoClock);show("home");updateStats()}
 
-/* AI CHATBOT */
+/* AI CHATBOT — keeps your existing Cloudflare Worker endpoint */
 const AI_URL="https://bot.ahouzirachid219.workers.dev";
-function toggleAI(){$("aiChat").classList.toggle("hidden");}
-function addAIMessage(message,type){
-const d=document.createElement("div");d.className="aiMessage "+(type==="user"?"aiUser":"aiBot");d.textContent=message;$("aiMessages").appendChild(d);$("aiMessages").scrollTop=$("aiMessages").scrollHeight;
-}
-async function sendAI(){
-const input=$("aiInput"),button=$("aiSend"),message=input.value.trim();if(!message)return;
-addAIMessage(message,"user");input.value="";button.disabled=true;button.textContent="...";
-const loading=document.createElement("div");loading.className="aiMessage aiBot";loading.textContent="🤖 Thinking...";$("aiMessages").appendChild(loading);
-try{
-const r=await fetch(AI_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message})});
-const data=await r.json();loading.remove();if(!r.ok)throw Error(data.error||"AI request failed");addAIMessage(data.reply||"No answer received.","bot");
-}catch(e){loading.remove();addAIMessage("⚠️ AI is not responding. Please try again.","bot");console.error("QUIZ AI error:",e);}
-finally{button.disabled=false;button.textContent="➤";}
-}
-
-/* INITIALIZE */
-updateStats();
-renderCategories();
+function toggleAI(){$("aiChat").classList.toggle("hidden")}
+function addAIMessage(message,type){const d=document.createElement("div");d.className="aiMessage "+(type==="user"?"aiUser":"aiBot");d.textContent=message;$("aiMessages").appendChild(d);$("aiMessages").scrollTop=$("aiMessages").scrollHeight}
+async function sendAI(){const input=$("aiInput"),button=$("aiSend"),message=input.value.trim();if(!message)return;addAIMessage(message,"user");input.value="";button.disabled=true;button.textContent="...";const loading=document.createElement("div");loading.className="aiMessage aiBot";loading.textContent="🤖 Thinking...";$("aiMessages").appendChild(loading);try{const r=await fetch(AI_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message})});const data=await r.json();loading.remove();if(!r.ok)throw Error(data.error||"AI request failed");addAIMessage(data.reply||"No answer received.","bot")}catch(e){loading.remove();addAIMessage("⚠️ AI is not responding. Please try again.","bot");console.error("QUIZ AI error:",e)}finally{button.disabled=false;button.textContent="➤"}}
 </script>
 </body>
 </html>
