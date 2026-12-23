@@ -80,31 +80,10 @@ footer{text-align:center;color:#788cae;margin:30px 0;font-size:12px;letter-spaci
 #home>button:nth-of-type(4){background:linear-gradient(105deg,#345db5,#188da7)}
 #globeLaunch{min-height:76px;margin:17px 0 10px;border:1px solid #70eaffaa;border-radius:18px;background:linear-gradient(110deg,#123e75,#3b4bc0,#087e9e);box-shadow:0 0 25px #39cfff44,inset 0 1px #ffffff55;font-size:16px;letter-spacing:1px;text-shadow:0 1px 8px #0008;position:relative;overflow:hidden}
 #globeLaunch span{display:block;font-size:11px;font-weight:normal;letter-spacing:1.5px;margin-top:6px;color:#d9f7ff}
-
-/* GLOBE NOW LIVES ON THE HOME PAGE */
-#countriesWorld{
- display:block;
- width:100%;
- margin:18px 0 25px;
- padding:15px;
- border:1px solid #5bcfff66;
- border-radius:24px;
- background:linear-gradient(145deg,rgba(9,22,48,.96),rgba(3,8,23,.98));
- box-shadow:0 0 35px #287dff33,inset 0 1px #ffffff12;
-}
+#countriesWorld{display:block;width:100%;margin:18px 0 25px;padding:15px;border:1px solid #5bcfff66;border-radius:24px;background:linear-gradient(145deg,rgba(9,22,48,.96),rgba(3,8,23,.98));box-shadow:0 0 35px #287dff33,inset 0 1px #ffffff12}
 .country-top{display:flex;justify-content:center;align-items:center;gap:10px;max-width:1000px;margin:0 auto 8px}
 .country-top h2{margin:10px 0;color:#8beaff;text-align:center}
-#globeBox{
- width:100%;
- height:390px;
- margin:10px auto;
- border:1px solid #5bcfff66;
- border-radius:22px;
- overflow:hidden;
- background:radial-gradient(circle,#101e43,#02040c);
- box-shadow:0 0 35px #287dff33;
- position:relative;
-}
+#globeBox{width:100%;height:390px;margin:10px auto;border:1px solid #5bcfff66;border-radius:22px;overflow:hidden;background:radial-gradient(circle,#101e43,#02040c);box-shadow:0 0 35px #287dff33;position:relative}
 #globeBox canvas{display:block;max-width:100%}
 .country-info{max-width:950px;margin:15px auto;padding:18px;border:1px solid #5bcfff55;border-radius:18px;background:rgba(10,23,48,.94)}
 .country-info h2{margin-top:0;color:#77eaff}
@@ -159,7 +138,6 @@ footer{text-align:center;color:#788cae;margin:30px 0;font-size:12px;letter-spaci
 <h2>🪐 Explore Quiz Worlds</h2>
 <div class="grid" id="categories"></div>
 
-<!-- ALWAYS VISIBLE 3D EARTH -->
 <div id="countriesWorld">
  <div class="country-top">
   <h2>🌍 EXPLORE OUR PLANET</h2>
@@ -290,9 +268,9 @@ footer{text-align:center;color:#788cae;margin:30px 0;font-size:12px;letter-spaci
 <button onclick="exitMovie()" style="background:#293550">🏠 HOME</button>
 </section>
 
-<button id="aiButton" onclick="toggleAI()">🤖</button>
+<button id="aiButton" onclick="toggleAI(true)" aria-expanded="false">🤖</button>
 <div id="aiChat" class="hidden">
-<div id="aiHeader"><b>🤖 QUIZ AI ASSISTANT</b><button id="aiClose" onclick="toggleAI()">✕</button></div>
+<div id="aiHeader"><b>🤖 QUIZ AI ASSISTANT</b><button id="aiClose" onclick="toggleAI(false)">✕</button></div>
 <div id="aiMessages"><div class="aiMessage aiBot">مرحبا! أنا QUIZ AI 🤖
 كيفاش نقدر نعاونك اليوم؟</div></div>
 <div id="aiInputArea">
@@ -303,7 +281,41 @@ footer{text-align:center;color:#788cae;margin:30px 0;font-size:12px;letter-spaci
 
 <footer>🌌 QUIZ AI • Explore The Universe</footer>
 
-<script src="https://unpkg.com/globe.gl"></script>
+<!-- Load the 3D globe library with a backup CDN -->
+<script>
+window.__globeReady=new Promise((resolve,reject)=>{
+ const urls=[
+  "https://unpkg.com/globe.gl",
+  "https://cdn.jsdelivr.net/npm/globe.gl"
+ ];
+ let index=0;
+
+ function loadNext(){
+  if(typeof window.Globe==="function"){
+   resolve(window.Globe);
+   return;
+  }
+
+  if(index>=urls.length){
+   reject(new Error("Could not load the 3D globe library."));
+   return;
+  }
+
+  const script=document.createElement("script");
+  script.src=urls[index++];
+  script.async=true;
+  script.onload=()=>{
+   if(typeof window.Globe==="function")resolve(window.Globe);
+   else loadNext();
+  };
+  script.onerror=loadNext;
+  document.head.appendChild(script);
+ }
+
+ loadNext();
+});
+</script>
+
 <script>
 const categories=[
 ["⚽","Football","football"],
@@ -404,7 +416,7 @@ const movieScenes=[
 {image:"https://image.tmdb.org/t/p/w780/hlLXt2tOPT6RRnjiUmoxyG1LTFi.jpg",answer:"Chernobyl",options:["Chernobyl","Dark","The Crown","Breaking Bad"]},
 {image:"https://image.tmdb.org/t/p/w780/apbrbWs8M9lyOpJYU5WXrpFbk1Z.jpg",answer:"Dark",options:["FROM","Dark","Lost","Stranger Things"]},
 {image:"https://image.tmdb.org/t/p/w780/pB8BM7pdSp6B6Ih7QZ4DrQ3PmJK.jpg",answer:"Fight Club",options:["Joker","Fight Club","The Godfather","Inception"]},
-{image:"https://image.tmdb.org/t/p/w780/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg",answer:"Interstellar",options:["Gravity","Interstellar","Avatar","The Martian"]},
+{image:"https://image.tmdb.org/t/p/w780/gEU2Qni6E6E77NI6lCU6MxlNBvIx.jpg",answer:"Interstellar",options:["Gravity","Interstellar","Avatar","The Martian"]},
 {image:"https://image.tmdb.org/t/p/w780/49WJfeN0moxb9IPfGn8AIqMGskD.jpg",answer:"Stranger Things",options:["FROM","Stranger Things","Dark","The Walking Dead"]}
 ];
 
@@ -450,7 +462,8 @@ function renderAchievements(){
  const el=$("achievements");
  el.innerHTML="";
  achievements.forEach(a=>{
-  const done=unlocked.includes(a[0]),d=document.createElement("div");
+  const done=unlocked.includes(a[0]);
+  const d=document.createElement("div");
   d.className="feature";
   d.innerHTML=`<h3>${done?"✅":"🔒"} ${a[1]}</h3><p>${a[2]}</p><span class="tag">${done?"UNLOCKED":"LOCKED"}</span>`;
   el.appendChild(d);
@@ -465,9 +478,9 @@ function unlock(id){
  alert("🏅 Achievement unlocked!");
 }
 
-function checkAchievements(total){
+function checkAchievements(total,currentScore=score){
  if(played>=1)unlock("first");
- if(score===total)unlock("perfect");
+ if(currentScore===total)unlock("perfect");
  if(totalCorrect>=10)unlock("ten");
  if(played>=5)unlock("five");
  if(xp>=500)unlock("champion");
@@ -480,7 +493,7 @@ categories.forEach(([emoji,name,id])=>{
  const d=document.createElement("div");
  d.className="category";
  d.innerHTML=`<div class="emoji">${emoji}</div><h3>${name}</h3>`;
- d.onclick=()=>id==="countries3d"?document.getElementById("countriesWorld").scrollIntoView({behavior:"smooth"}):chooseCategory(name,id);
+ d.onclick=()=>id==="countries3d"?openCountries():chooseCategory(name,id);
  $("categories").appendChild(d);
 });
 
@@ -578,7 +591,8 @@ function dailyChallenge(){
   alert("You have already completed today's challenge! Come back tomorrow.");
   return;
  }
- const a=categories.filter(c=>typeof c[2]==="number"),c=a[Math.floor(Math.random()*a.length)];
+ const a=categories.filter(c=>typeof c[2]==="number");
+ const c=a[Math.floor(Math.random()*a.length)];
  currentCategory={name:c[1],id:c[2]};
  dailyMode=true;
  $("categoryTitle").textContent="📅 Daily Challenge: "+c[1];
@@ -590,13 +604,14 @@ function dailyChallenge(){
 function randomQuiz(){
  const c=categories[Math.floor(Math.random()*categories.length)];
  if(c[2]==="countries3d"){
-  $("countriesWorld").scrollIntoView({behavior:"smooth"});
+  openCountries();
   return;
  }
  chooseCategory(c[1],c[2]);
 }
 
 async function startQuiz(){
+ if(!currentCategory)return;
  clearInterval(timer);
  const b=$("startButton"),n=Number($("amount").value),d=$("difficulty").value;
  b.disabled=true;
@@ -693,7 +708,7 @@ function finishQuiz(){
   localStorage.setItem("qa_daily",new Date().toISOString().slice(0,10));
   rewards++;
  }
- checkAchievements(questions.length);
+ checkAchievements(questions.length,score);
  save();
  updateStats();
  show("result");
@@ -795,7 +810,7 @@ function finishMovie(){
  totalCorrect+=moviePoints;
  best=Math.max(best,moviePoints);
  streak=moviePoints>0?streak+1:0;
- checkAchievements(movieQuestions.length);
+ checkAchievements(movieQuestions.length,moviePoints);
  save();
  updateStats();
  show("movieResult");
@@ -938,13 +953,13 @@ function finishWho(){
  totalCorrect+=whoPoints;
  best=Math.max(best,whoPoints);
  streak=whoPoints>0?streak+1:0;
- checkAchievements(whoQuestions.length);
+ checkAchievements(30,whoPoints);
  save();
  updateStats();
  show("whoResult");
  $("whoFinalScore").textContent=whoPoints+" points";
  $("whoEarned").textContent=earned;
- $("whoFinalMessage").textContent=whoPoints>=25?"🏆 Incredible! You know your famous people!":whoPoints>=15?"🔥 Great guessing!":"👏 Keep practicing your clues!";
+ $("whoFinalMessage").textContent=whoPoints===30?"🏆 PERFECT! You guessed everyone without hints!":whoPoints>=25?"🏆 Incredible! You know your famous people!":whoPoints>=15?"🔥 Great guessing!":"👏 Keep practicing your clues!";
 }
 
 function exitWho(){
@@ -976,24 +991,34 @@ function resizeGlobe(){
 
 async function openCountries(){
  $("countriesWorld").scrollIntoView({behavior:"smooth"});
+
  if(countryGlobe){
   setTimeout(resizeGlobe,250);
   return;
  }
+
  if(globeLoading)return;
  globeLoading=true;
+
  $("globeLoading").classList.remove("hidden");
  $("globeLoading").textContent="🌍 Loading Planet Earth...";
+
  try{
-  if(typeof Globe!=="function")throw Error("3D globe library did not load. Refresh the page and try again.");
+  if(!window.WebGLRenderingContext){
+   throw Error("Your browser does not support WebGL.");
+  }
+
+  const GlobeFactory=await window.__globeReady;
 
   const response=await fetch("https://raw.githubusercontent.com/datasets/geo-countries/master/data/countries.geojson");
   if(!response.ok)throw Error("Could not download country map data.");
+
   const geo=await response.json();
   countryList=geo.features;
 
   const box=$("globeBox");
-  countryGlobe=Globe()(box)
+
+  countryGlobe=GlobeFactory()(box)
    .width(box.clientWidth)
    .height(box.clientHeight)
    .globeImageUrl("https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg")
@@ -1028,6 +1053,9 @@ async function openCountries(){
 }
 
 function retryGlobe(){
+ if(globeLoading)return;
+ countryGlobe=null;
+ $("globeBox").querySelectorAll("canvas").forEach(c=>c.remove());
  $("globeLoading").innerHTML="🌍 Loading Planet Earth...";
  openCountries();
 }
@@ -1060,6 +1088,7 @@ async function selectCountry(feature){
  try{
   const r=await fetch("https://restcountries.com/v3.1/name/"+encodeURIComponent(name)+"?fullText=true");
   if(!r.ok)throw Error("Country information unavailable");
+
   const data=await r.json();
   const c=data[0];
 
@@ -1101,7 +1130,9 @@ async function selectCountry(feature){
     <button onclick="randomCountry()">🎲 ANOTHER COUNTRY</button>
    </div>
   `;
+
   $("countryInfo").scrollIntoView({behavior:"smooth",block:"nearest"});
+
  }catch(e){
   $("countryInfo").innerHTML=`
    <h2>⚠️ ${name}</h2>
@@ -1112,19 +1143,24 @@ async function selectCountry(feature){
 }
 
 function randomCountry(){
- if(!countryList.length)return;
+ if(!countryList.length){
+  openCountries();
+  return;
+ }
+
  const f=countryList[Math.floor(Math.random()*countryList.length)];
  selectCountry(f);
+
  let coords=[];
  if(f.geometry.type==="Polygon")coords=f.geometry.coordinates[0];
  else if(f.geometry.type==="MultiPolygon")coords=f.geometry.coordinates[0][0];
+
  if(countryGlobe&&coords.length){
   const center=coords[Math.floor(coords.length/2)];
   countryGlobe.pointOfView({lat:center[1],lng:center[0],altitude:1.8},1200);
  }
 }
 
-/* Rebuild quiz elements every time, including after results */
 function buildCountryQuiz(){
  $("countryQuiz").innerHTML=`
   <h2>🧠 COUNTRY QUIZ</h2>
@@ -1170,6 +1206,7 @@ function startCountryQuiz(){
 function displayCountryQuestion(){
  countryAnswered=false;
  const q=countryQuestions[countryIndex];
+
  $("countryQCount").textContent="Question "+(countryIndex+1)+" / "+countryQuestions.length;
  $("countryQScore").textContent=countryScore;
  $("countryQBar").style.width=(countryIndex/countryQuestions.length*100)+"%";
@@ -1179,8 +1216,10 @@ function displayCountryQuestion(){
 
  const other=countryQuestions.filter((x,i)=>i!==countryIndex).map(x=>x.a);
  const answers=shuffle([...new Set([q.a,...other])].slice(0,4));
+
  const box=$("countryOptions");
  box.innerHTML="";
+
  answers.forEach(a=>{
   const d=document.createElement("div");
   d.className="option";
@@ -1193,12 +1232,15 @@ function displayCountryQuestion(){
 function answerCountry(answer){
  if(countryAnswered)return;
  countryAnswered=true;
+
  const q=countryQuestions[countryIndex];
+
  document.querySelectorAll("#countryOptions .option").forEach(e=>{
   e.onclick=null;
   if(e.textContent===q.a)e.classList.add("correct");
   if(e.textContent===answer&&answer!==q.a)e.classList.add("wrong");
  });
+
  if(answer===q.a){
   countryScore++;
   beep(850);
@@ -1207,6 +1249,7 @@ function answerCountry(answer){
   beep(200);
   $("countryFeedback").textContent="❌ Correct answer: "+q.a;
  }
+
  $("countryQScore").textContent=countryScore;
  $("countryNext").classList.remove("hidden");
  $("countryNext").textContent=countryIndex===countryQuestions.length-1?"SEE RESULTS 🏆":"NEXT →";
@@ -1214,6 +1257,7 @@ function answerCountry(answer){
 
 function nextCountryQuestion(){
  if(!countryAnswered)return;
+
  if(countryIndex===countryQuestions.length-1){
   const earned=countryScore*10;
   xp+=earned;
@@ -1221,7 +1265,8 @@ function nextCountryQuestion(){
   totalCorrect+=countryScore;
   best=Math.max(best,countryScore);
   streak=countryScore>0?streak+1:0;
-  checkAchievements(countryQuestions.length);
+
+  checkAchievements(countryQuestions.length,countryScore);
   save();
   updateStats();
 
@@ -1236,6 +1281,7 @@ function nextCountryQuestion(){
   `;
   return;
  }
+
  countryIndex++;
  displayCountryQuestion();
 }
@@ -1243,8 +1289,12 @@ function nextCountryQuestion(){
 /* AI CHATBOT */
 const AI_URL="https://bot.ahouzirachid219.workers.dev";
 
-function toggleAI(){
- $("aiChat").classList.toggle("hidden");
+function toggleAI(force){
+ const chat=$("aiChat");
+ const open=typeof force==="boolean"?force:chat.classList.contains("hidden");
+
+ chat.classList.toggle("hidden",!open);
+ $("aiButton").setAttribute("aria-expanded",String(open));
 }
 
 function addAIMessage(message,type){
@@ -1257,29 +1307,38 @@ function addAIMessage(message,type){
 
 async function sendAI(){
  const input=$("aiInput"),button=$("aiSend"),message=input.value.trim();
+
  if(!message)return;
+
  addAIMessage(message,"user");
  input.value="";
  button.disabled=true;
  button.textContent="...";
+
  const loading=document.createElement("div");
  loading.className="aiMessage aiBot";
  loading.textContent="🤖 Thinking...";
  $("aiMessages").appendChild(loading);
+
  try{
   const r=await fetch(AI_URL,{
    method:"POST",
    headers:{"Content-Type":"application/json"},
    body:JSON.stringify({message})
   });
+
   const data=await r.json();
   loading.remove();
+
   if(!r.ok)throw Error(data.error||"AI request failed");
+
   addAIMessage(data.reply||"No answer received.","bot");
+
  }catch(e){
   loading.remove();
   addAIMessage("⚠️ AI is not responding. Please try again.","bot");
   console.error("QUIZ AI error:",e);
+
  }finally{
   button.disabled=false;
   button.textContent="➤";
