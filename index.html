@@ -447,5 +447,46 @@ $("globeOpen").onclick = () => {
 $("globeBack").onclick = () => { $("globeGame").classList.add("hidden"); goHome(); };
 })();
 </script>
+<script>
+/* Bigger or smaller? */
+(() => {
+const URL_ = "https://cdn.jsdelivr.net/npm/world-countries@5.1.0/countries.json";
+$("home").querySelector("h2").insertAdjacentHTML("beforebegin", '<button id="bgOpen">📊 BIGGER OR SMALLER?</button>');
+$("home").insertAdjacentHTML("afterend", '<section id="bgGame" class="panel hidden"><h2>📊 Bigger or smaller?</h2><p id="bgScore" class="muted"></p><div class="question">Which country has the larger area?</div><div id="bgOptions"></div><p id="bgMsg"></p><button id="bgAgain" class="hidden">🔄 PLAY AGAIN</button><button id="bgBack" style="background:#293550">← HOME</button></section>');
+let list, a, streak = 0, record = 0, run = 0;
+try { record = Number(localStorage.getItem("qa_bigger")) || 0; } catch (e) {}
+const rand = () => list[Math.floor(Math.random() * list.length)];
+const label = () => $("bgScore").textContent = `Streak: ${streak} | Record: ${record}`;
+function round() {
+  let b; do b = rand(); while (b.area === a.area);
+  label(); $("bgMsg").textContent = ""; const box = $("bgOptions"); box.innerHTML = "";
+  let done = false; const id = run;
+  shuffle([a, b]).forEach(c => {
+    const d = document.createElement("div"); d.className = "option"; d.textContent = c.flag + " " + c.name.common; box.appendChild(d);
+    d.onclick = () => {
+      if (done) return; done = true;
+      const other = c === a ? b : a, win = c.area > other.area;
+      d.classList.add(win ? "correct" : "wrong"); beep(win ? 850 : 200);
+      $("bgMsg").textContent = [a, b].map(x => `${x.name.common}: ${x.area.toLocaleString("en")} km²`).join(" | ");
+      if (win) {
+        streak++; xp += 5; if (streak > record) { record = streak; try { localStorage.setItem("qa_bigger", record); } catch (e) {} }
+        save(); updateStats(); label(); a = c;
+        setTimeout(() => id === run && round(), 1800);
+      } else $("bgAgain").classList.remove("hidden");
+    };
+  });
+}
+async function start() {
+  const id = ++run; streak = 0; $("bgAgain").classList.add("hidden"); $("bgOptions").innerHTML = ""; $("bgMsg").textContent = "Loading…";
+  try {
+    if (!list) { const r = await fetch(URL_); if (!r.ok) throw Error(); list = (await r.json()).filter(c => c.independent && c.area > 20000); const m = list.find(c => c.cca3 === "MAR"); m.area = 710850; }
+    if (id !== run) return; a = rand(); round();
+  } catch (e) { $("bgMsg").textContent = "⚠️ Could not load. Check your connection and try again."; $("bgAgain").classList.remove("hidden"); }
+}
+$("bgOpen").onclick = () => { $("home").classList.add("hidden"); $("bgGame").classList.remove("hidden"); start(); };
+$("bgAgain").onclick = start;
+$("bgBack").onclick = () => { run++; $("bgGame").classList.add("hidden"); goHome(); };
+})();
+</script>
 </body>
 </html>
