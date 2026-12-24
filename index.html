@@ -151,7 +151,7 @@ select,#aiInput{font-family:inherit}
 <h2>🎬 MOVIE & SERIES SCENE CHALLENGE</h2><p class="muted">Identify the title from a famous scene — no title or poster clues!</p>
 <div class="topline"><span id="movieCount">Question 1</span><span>⏱️ <b id="movieTimer">15</b>s</span><span>⭐ <b id="movieScore">0</b></span></div>
 <img id="movieImage" class="movie-image" alt="A scene from a movie or TV series">
-<div class="movie-caption">Look carefully at the scene and guess the title.</div>
+<div class="movie-caption">Guess the title from the scene.</div>
 <h3 id="movieQuestion">Which movie or series is this?</h3><div id="movieOptions"></div><p id="movieFeedback" class="muted"></p>
 <button id="movieNext" onclick="nextMovie()" class="hidden">NEXT →</button><button onclick="exitMovie()" style="background:#293550">← HOME</button>
 </section>
@@ -227,27 +227,28 @@ ufc:[
 ["What does a corner team do?",["Support and advise a fighter between rounds","Judge the fight","Sell the cage","Choose the winner"],0]
 ]};
 
+const sceneText={"interstellar": "An astronaut watches years of video messages from his children after a short visit to a planet with giant waves.", "the-dark-knight": "A villain in clown make-up makes a pencil disappear in front of a table of mobsters.", "game-of-thrones": "A wedding feast turns into a massacre after the musicians start a sinister song.", "stranger-things": "A mother hangs Christmas lights on the wall to talk with her missing son.", "titanic": "Two lovers stand at the front of a ship with her arms spread wide at sunset.", "breaking-bad": "A chemistry teacher in his underwear stands on a desert road holding a gun, next to an old camper van.", "money-heist": "Robbers in red jumpsuits and painter masks print money inside the Royal Mint.", "the-matrix": "A man bends backwards in slow motion to dodge bullets on a rooftop.", "joker": "A man in a red suit dances down a long flight of city stairs.", "the-witcher": "A white-haired monster hunter fights a cursed creature as a song asks people to toss him a coin.", "gladiator": "A masked fighter in an arena removes his helmet and reveals his name to the emperor.", "squid-game": "Players in green tracksuits freeze when a giant doll turns her head.", "peaky-blinders": "A man in a flat cap rides a black horse slowly through a smoky industrial street.", "the-godfather": "A film producer wakes up and finds a horse's head in his bed.", "forrest-gump": "A man on a bench with a box of chocolates tells his life story to strangers.", "chernobyl": "Men have only seconds to shovel radioactive graphite off a power plant roof.", "dark": "In a small German town, children vanish near a cave that links different years.", "fight-club": "Two men start punching each other in the car park outside a bar.", "interstellar-2": "A man floating behind a bookshelf tries to send a message to his young daughter.", "stranger-things-2": "A girl with a shaved head moves objects with her mind and loves waffles."};
 const movieScenes=[
-{image:"https://image.tmdb.org/t/p/w780/xJHokMbljvjADYdit5fK5VNsxv1.jpg",answer:"Interstellar",options:["Gravity","Interstellar","The Martian","Avatar"]},
-{image:"https://image.tmdb.org/t/p/w780/nMKdUUepR0i5zn0y1T4ofa6eZ2x.jpg",answer:"The Dark Knight",options:["Joker","The Dark Knight","Batman Begins","John Wick"]},
-{image:"https://image.tmdb.org/t/p/w780/2OMB0ynKlyIenMJWI2Dy9IWT4c.jpg",answer:"Game of Thrones",options:["Vikings","Game of Thrones","The Witcher","The Last Kingdom"]},
-{image:"https://image.tmdb.org/t/p/w780/56v2KjBlU4XaOv9rVYEQypROD7P.jpg",answer:"Stranger Things",options:["FROM","Stranger Things","Dark","Lost"]},
-{image:"https://image.tmdb.org/t/p/w780/9xjZS2rlVxm8SFx8kPC3aIGCOYQ.jpg",answer:"Titanic",options:["Titanic","The Notebook","Avatar","The Great Gatsby"]},
-{image:"https://image.tmdb.org/t/p/w780/ztkUQFLlC19CCMYHW9o1zWhJRNq.jpg",answer:"Breaking Bad",options:["Breaking Bad","Prison Break","Narcos","Peaky Blinders"]},
-{image:"https://image.tmdb.org/t/p/w780/reEMJA1uzscCbkpeRJeTT2bjqUp.jpg",answer:"Money Heist",options:["Lupin","Money Heist","Prison Break","The Blacklist"]},
-{image:"https://image.tmdb.org/t/p/w780/f89U3ADr1oiB1s9GkdPOEpXUk5H.jpg",answer:"The Matrix",options:["The Matrix","Inception","Blade Runner","Minority Report"]},
-{image:"https://image.tmdb.org/t/p/w780/udDclJoHjfjb8Ekgsd4FDteOkCU.jpg",answer:"Joker",options:["Joker","The Batman","The Dark Knight","Taxi Driver"]},
-{image:"https://image.tmdb.org/t/p/w780/7vjaCdMw15FEbXyLQTVa04URsPm.jpg",answer:"The Witcher",options:["Vikings","The Witcher","Game of Thrones","Shadow and Bone"]},
-{image:"https://image.tmdb.org/t/p/w780/ty8TGRuvJLPUmAR1H1nRIsgwvim.jpg",answer:"Gladiator",options:["Gladiator","Troy","300","Braveheart"]},
-{image:"https://image.tmdb.org/t/p/w780/dDlEmu3EZ0Pgg93K2SVNLCjCSvE.jpg",answer:"Squid Game",options:["Squid Game","Alice in Borderland","Dark","Money Heist"]},
-{image:"https://image.tmdb.org/t/p/w780/vUUqzWa2LnHIVqkaKVlVGkVcZIW.jpg",answer:"Peaky Blinders",options:["Peaky Blinders","Vikings","Sherlock","Narcos"]},
-{image:"https://image.tmdb.org/t/p/w780/3bhkrj58Vtu7enYsRolD1fZdja1.jpg",answer:"The Godfather",options:["Scarface","The Godfather","Goodfellas","The Irishman"]},
-{image:"https://image.tmdb.org/t/p/w780/arw2vcBveWOVZr6pxd9XTd1TdQa.jpg",answer:"Forrest Gump",options:["Titanic","Forrest Gump","The Green Mile","Cast Away"]},
-{image:"https://image.tmdb.org/t/p/w780/hlLXt2tOPT6RRnjiUmoxyG1LTFi.jpg",answer:"Chernobyl",options:["Chernobyl","Dark","The Crown","Breaking Bad"]},
-{image:"https://image.tmdb.org/t/p/w780/apbrbWs8M9lyOpJYU5WXrpFbk1Z.jpg",answer:"Dark",options:["FROM","Dark","Lost","Stranger Things"]},
-{image:"https://image.tmdb.org/t/p/w780/pB8BM7pdSp6B6Ih7QZ4DrQ3PmJK.jpg",answer:"Fight Club",options:["Joker","Fight Club","The Godfather","Inception"]},
-{image:"https://image.tmdb.org/t/p/w780/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg",answer:"Interstellar",options:["Gravity","Interstellar","Avatar","The Martian"]},
-{image:"https://image.tmdb.org/t/p/w780/49WJfeN0moxb9IPfGn8AIqMGskD.jpg",answer:"Stranger Things",options:["FROM","Stranger Things","Dark","The Walking Dead"]}
+{image:"images/interstellar.jpg",answer:"Interstellar",options:["Gravity","Interstellar","The Martian","Avatar"]},
+{image:"images/the-dark-knight.jpg",answer:"The Dark Knight",options:["Joker","The Dark Knight","Batman Begins","John Wick"]},
+{image:"images/game-of-thrones.jpg",answer:"Game of Thrones",options:["Vikings","Game of Thrones","The Witcher","The Last Kingdom"]},
+{image:"images/stranger-things.jpg",answer:"Stranger Things",options:["FROM","Stranger Things","Dark","Lost"]},
+{image:"images/titanic.jpg",answer:"Titanic",options:["Titanic","The Notebook","Avatar","The Great Gatsby"]},
+{image:"images/breaking-bad.jpg",answer:"Breaking Bad",options:["Breaking Bad","Prison Break","Narcos","Peaky Blinders"]},
+{image:"images/money-heist.jpg",answer:"Money Heist",options:["Lupin","Money Heist","Prison Break","The Blacklist"]},
+{image:"images/the-matrix.jpg",answer:"The Matrix",options:["The Matrix","Inception","Blade Runner","Minority Report"]},
+{image:"images/joker.jpg",answer:"Joker",options:["Joker","The Batman","The Dark Knight","Taxi Driver"]},
+{image:"images/the-witcher.jpg",answer:"The Witcher",options:["Vikings","The Witcher","Game of Thrones","Shadow and Bone"]},
+{image:"images/gladiator.jpg",answer:"Gladiator",options:["Gladiator","Troy","300","Braveheart"]},
+{image:"images/squid-game.jpg",answer:"Squid Game",options:["Squid Game","Alice in Borderland","Dark","Money Heist"]},
+{image:"images/peaky-blinders.jpg",answer:"Peaky Blinders",options:["Peaky Blinders","Vikings","Sherlock","Narcos"]},
+{image:"images/the-godfather.jpg",answer:"The Godfather",options:["Scarface","The Godfather","Goodfellas","The Irishman"]},
+{image:"images/forrest-gump.jpg",answer:"Forrest Gump",options:["Titanic","Forrest Gump","The Green Mile","Cast Away"]},
+{image:"images/chernobyl.jpg",answer:"Chernobyl",options:["Chernobyl","Dark","The Crown","Breaking Bad"]},
+{image:"images/dark.jpg",answer:"Dark",options:["FROM","Dark","Lost","Stranger Things"]},
+{image:"images/fight-club.jpg",answer:"Fight Club",options:["Joker","Fight Club","The Godfather","Inception"]},
+{image:"images/interstellar-2.jpg",answer:"Interstellar",options:["Gravity","Interstellar","Avatar","The Martian"]},
+{image:"images/stranger-things-2.jpg",answer:"Stranger Things",options:["FROM","Stranger Things","Dark","The Walking Dead"]}
 ];
 
 let currentCategory=null,questions=[],index=0,score=0,lives=3,timeLeft=20,timer=null,answered=false;
@@ -288,7 +289,7 @@ function finishQuiz(){if(quizFinished)return;quizFinished=true;clearInterval(tim
 /* MOVIE SCENE CHALLENGE */
 let movieQuestions=[],movieIndex=0,moviePoints=0,movieTime=15,movieClock=null,movieAnswered=false;
 function startMovie(){clearInterval(movieClock);clearInterval(timer);clearInterval(whoClock);movieQuestions=shuffle(movieScenes);movieIndex=0;moviePoints=0;show("movieGame");displayMovie()}
-function displayMovie(){clearInterval(movieClock);movieAnswered=false;movieTime=15;const q=movieQuestions[movieIndex];$("movieCount").textContent=`Question ${movieIndex+1} / ${movieQuestions.length}`;$("movieScore").textContent=moviePoints;$("movieTimer").textContent=movieTime;$("movieFeedback").textContent="";$("movieNext").classList.add("hidden");const img=$("movieImage");img.style.display="block";img.alt="Movie or TV scene";img.onerror=()=>{img.style.display="none";$("movieFeedback").textContent="⚠️ This scene image is temporarily unavailable. Please skip this question."};img.onload=()=>img.style.display="block";img.src=q.image;const box=$("movieOptions");box.innerHTML="";shuffle(q.options).forEach(a=>{const d=document.createElement("div");d.className="option";d.textContent=a;d.onclick=()=>answerMovie(a);box.appendChild(d)});movieClock=setInterval(()=>{movieTime--;$("movieTimer").textContent=movieTime;if(movieTime<=0)answerMovie(null)},1000)}
+function displayMovie(){clearInterval(movieClock);movieAnswered=false;movieTime=15;const q=movieQuestions[movieIndex];$("movieCount").textContent=`Question ${movieIndex+1} / ${movieQuestions.length}`;$("movieScore").textContent=moviePoints;$("movieTimer").textContent=movieTime;$("movieFeedback").textContent="";$("movieNext").classList.add("hidden");$("movieQuestion").textContent="Which movie or series is this?";const img=$("movieImage");img.style.display="none";img.alt="Movie or TV scene";img.onerror=()=>{img.style.display="none";$("movieQuestion").textContent=sceneText[q.image.slice(7,-4)]};img.onload=()=>img.style.display="block";img.src=q.image;const box=$("movieOptions");box.innerHTML="";shuffle(q.options).forEach(a=>{const d=document.createElement("div");d.className="option";d.textContent=a;d.onclick=()=>answerMovie(a);box.appendChild(d)});movieClock=setInterval(()=>{movieTime--;$("movieTimer").textContent=movieTime;if(movieTime<=0)answerMovie(null)},1000)}
 function answerMovie(answer){if(movieAnswered)return;movieAnswered=true;clearInterval(movieClock);const q=movieQuestions[movieIndex];document.querySelectorAll("#movieOptions .option").forEach(e=>{e.onclick=null;if(e.textContent===q.answer)e.classList.add("correct");if(e.textContent===answer&&answer!==q.answer)e.classList.add("wrong")});if(answer===q.answer){moviePoints++;beep(850);$("movieFeedback").textContent="🔥 Correct! +1 point"}else{beep(200);$("movieFeedback").textContent=answer===null?"⏰ Time is up! Answer: "+q.answer:"❌ Wrong! Answer: "+q.answer}$("movieScore").textContent=moviePoints;const n=$("movieNext");n.classList.remove("hidden");n.textContent=movieIndex===movieQuestions.length-1?"SEE RESULTS 🏆":"NEXT →"}
 function nextMovie(){if(!movieAnswered)return;if(movieIndex===movieQuestions.length-1){finishMovie();return}movieIndex++;displayMovie()}
 function finishMovie(){clearInterval(movieClock);const earned=moviePoints*10;xp+=earned;played++;totalCorrect+=moviePoints;best=Math.max(best,moviePoints);streak=moviePoints>0?streak+1:0;checkAchievements(movieQuestions.length);save();updateStats();show("movieResult");$("movieFinalScore").textContent=moviePoints+"/"+movieQuestions.length;$("movieEarned").textContent=earned;$("movieFinalMessage").textContent=moviePoints===movieQuestions.length?"🏆 PERFECT! MOVIE MASTER!":moviePoints>=Math.ceil(movieQuestions.length*.7)?"🔥 Excellent movie knowledge!":"👏 Keep watching and practicing!"}
