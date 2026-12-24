@@ -299,5 +299,117 @@ function toggleAI(){$("aiChat").classList.toggle("hidden")}
 function addAIMessage(message,type){const d=document.createElement("div");d.className="aiMessage "+(type==="user"?"aiUser":"aiBot");d.textContent=message;$("aiMessages").appendChild(d);$("aiMessages").scrollTop=$("aiMessages").scrollHeight}
 async function sendAI(){const input=$("aiInput"),button=$("aiSend"),message=input.value.trim();if(!message)return;addAIMessage(message,"user");input.value="";button.disabled=true;button.textContent="...";const loading=document.createElement("div");loading.className="aiMessage aiBot";loading.textContent="🤖 Thinking...";$("aiMessages").appendChild(loading);try{const r=await fetch(AI_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message})});const data=await r.json();loading.remove();if(!r.ok)throw Error(data.error||"AI request failed");addAIMessage(data.reply||"No answer received.","bot")}catch(e){loading.remove();addAIMessage("⚠️ AI is not responding. Please try again.","bot");console.error("QUIZ AI error:",e)}finally{button.disabled=false;button.textContent="➤"}}
 </script>
+<script>
+/* QUIZ AI — 3D globe. Country explorer and quiz. */
+(() => {
+const SAHARA_WITH_MOROCCO = true; // false = show Western Sahara separately
+const LIB = "https://cdn.jsdelivr.net/npm/globe.gl@2.39.7/dist/globe.gl.min.js";
+const INFO = "https://cdn.jsdelivr.net/npm/world-countries@5.1.0/countries.json";
+const MAP = "https://cdn.jsdelivr.net/npm/globe.gl@2.39.7/example/datasets/ne_110m_admin_0_countries.geojson";
+const FIX = { SAH: "ESH", SDS: "SSD", PSX: "PSE", KOS: "UNK" };
+
+document.head.insertAdjacentHTML("beforeend", "<style>#globeBox{height:min(420px,60vh);margin-top:12px;border-radius:15px;overflow:hidden;touch-action:none}#globeInfo p{margin:7px 0;line-height:1.5}</style>");
+$("home").querySelector("h2").insertAdjacentHTML("beforebegin", '<button id="globeOpen">🌍 3D GLOBE — EXPLORE COUNTRIES</button>');
+$("home").insertAdjacentHTML("afterend", `<section id="globeGame" class="panel hidden"><h2>🌍 3D Globe</h2>
+<label for="globePick">Choose your country (or tap it on the globe)</label><select id="globePick" disabled><option>Loading…</option></select>
+<div id="globeBox"></div><div id="globeInfo"></div><div id="globeQuiz"></div><button id="globeBack" style="background:#293550">← HOME</button></section>`);
+
+let globe, list = [], shapes = [], current, loading;
+const code = f => { const a = f.properties.ADM0_A3, c = FIX[a] || a; return SAHARA_WITH_MOROCCO && c === "ESH" ? "MAR" : c; };
+
+function loadScript(src) {
+  return new Promise((ok, no) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.appendChild(s); });
+}
+async function getJSON(u) { const r = await fetch(u); if (!r.ok) throw Error(); return r.json(); }
+
+async function init() {
+  const [, info, map] = await Promise.all([loadScript(LIB), getJSON(INFO), getJSON(MAP)]);
+  shapes = map.features;
+  list = info.filter(c => !(SAHARA_WITH_MOROCCO && c.cca3 === "ESH")).sort((a, b) => a.name.common.localeCompare(b.name.common));
+  const box = $("globeBox");
+  globe = new Globe(box).width(box.clientWidth).height(box.clientHeight).backgroundColor("#02040c")
+    .polygonsData(shapes).polygonSideColor(() => "#10234a").polygonStrokeColor(() => SAHARA_WITH_MOROCCO ? null : "#9dcfff")
+    .polygonLabel(f => code(f) === "MAR" ? "Morocco" : f.properties.NAME)
+    .onPolygonClick(f => pick(code(f)));
+  globe.globeMaterial().color.set("#0b1d45");
+  new ResizeObserver(() => box.clientWidth && globe.width(box.clientWidth)).observe(box);
+  $("globePick").innerHTML = list.map(c => `<option value="${c.cca3}">${c.flag} ${c.name.common}</option>`).join("");
+  $("globePick").disabled = false;
+  let saved; try { saved = localStorage.getItem("qa_country"); } catch (e) {}
+  pick(saved || "MAR");
+}
+
+function pick(id) {
+  const c = list.find(x => x.cca3 === id); if (!c) return;
+  current = c; $("globePick").value = id;
+  try { localStorage.setItem("qa_country", id); } catch (e) {}
+  globe.polygonCapColor(f => code(f) === id ? "#ffb347" : "#2869c9").polygonAltitude(f => code(f) === id ? .05 : .008);
+  globe.pointOfView({ lat: c.latlng[0], lng: c.latlng[1], altitude: 1.8 }, 900);
+  const pop = shapes.filter(f => code(f) === id).reduce((n, f) => n + (f.properties.POP_EST || 0), 0);
+  const rows = [
+    ["🏛️ Capital", c.capital.join(", ") || "—"],
+    ["🗣️ Languages", Object.values(c.languages).join(", ") || "—"],
+    ["💰 Currency", Object.values(c.currencies || {}).map(x => x.name).join(", ") || "—"],
+    ["🌍 Region", c.subregion || c.region],
+    ["📐 Area", id === "MAR" && SAHARA_WITH_MOROCCO ? "about 710,850 km²" : c.area.toLocaleString("en") + " km²"],
+    id === "MAR" ? ["👥 Population (2024 census)", "36,828,330"] : ["👥 Population (estimate, around 2017)", pop ? Math.round(pop).toLocaleString("en") : "—"]
+  ];
+  $("globeInfo").innerHTML = `<h3>${c.flag} ${c.name.common} <bdi>${c.translations.ara?.common || ""}</bdi></h3>` +
+    rows.map(r => `<p><b>${r[0]}:</b> ${r[1]}</p>`).join("");
+  $("globeQuiz").innerHTML = '<button id="globeStart">🧠 QUIZ ME ON THIS COUNTRY</button>';
+  $("globeStart").onclick = quiz;
+}
+
+function quiz() {
+  const c = current;
+  const make = (text, get) => {
+    const good = get(c); if (!good) return null;
+    const wrong = shuffle([...new Set(list.map(get).filter(v => v && v !== good))]).slice(0, 3);
+    return { text, good, options: shuffle([good, ...wrong]) };
+  };
+  const name = c.name.common;
+  let qs = [
+    make(`What is the capital of ${name}?`, x => x.capital[0]),
+    make(`Which currency is used in ${name}?`, x => Object.values(x.currencies || {})[0]?.name),
+    make(`Which is an official language of ${name}?`, x => Object.values(x.languages)[0]),
+    make(`Which flag belongs to ${name}?`, x => x.flag),
+    make(`What is the internet domain of ${name}?`, x => x.tld[0])
+  ].filter(Boolean);
+  // a language question must not offer another language of the same country as a wrong answer
+  const own = Object.values(c.languages);
+  qs.forEach(q => { if (own.includes(q.good)) q.options = shuffle([q.good, ...shuffle([...new Set(list.flatMap(x => Object.values(x.languages)))].filter(l => !own.includes(l))).slice(0, 3)]); });
+  qs = shuffle(qs);
+  let i = 0, score = 0;
+  const ask = () => {
+    const q = qs[i], box = $("globeQuiz");
+    box.innerHTML = `<div class="question">${i + 1}/${qs.length} — ${q.text}</div>`;
+    let done = false;
+    q.options.forEach(o => {
+      const d = document.createElement("div"); d.className = "option"; d.textContent = o; box.appendChild(d);
+      d.onclick = () => {
+        if (done) return; done = true;
+        if (o === q.good) { score++; d.classList.add("correct"); beep(850); }
+        else { d.classList.add("wrong"); beep(200); [...box.querySelectorAll(".option")].find(e => e.textContent === q.good).classList.add("correct"); }
+        const n = document.createElement("button"); n.textContent = i === qs.length - 1 ? "SEE SCORE 🏆" : "NEXT →"; box.appendChild(n);
+        n.onclick = () => {
+          if (++i < qs.length) return ask();
+          xp += score * 10; totalCorrect += score; played++; save(); updateStats();
+          box.innerHTML = `<div class="question">🏆 ${score}/${qs.length} — +${score * 10} XP</div><button>🔄 PLAY AGAIN</button>`;
+          box.querySelector("button").onclick = quiz;
+        };
+      };
+    });
+  };
+  ask();
+}
+
+$("globePick").onchange = e => pick(e.target.value);
+$("globeOpen").onclick = () => {
+  show("home"); $("home").classList.add("hidden"); $("globeGame").classList.remove("hidden");
+  loading ||= init().catch(() => { loading = null; $("globeInfo").textContent = "⚠️ The globe could not load. Check your connection, go back and open it again."; });
+};
+$("globeBack").onclick = () => { $("globeGame").classList.add("hidden"); goHome(); };
+})();
+</script>
 </body>
 </html>
