@@ -489,5 +489,71 @@ $("bgAgain").onclick = start;
 $("bgBack").onclick = () => { run++; $("bgGame").classList.add("hidden"); goHome(); };
 })();
 </script>
+<script>
+/* BOSS FIGHT */
+(() => {
+const BOSSES=[["👾","Zorg"],["🐙","Kraken Nova"],["🐉","Astro Dragon"],["🤖","Mega Bot"],["👹","Dark Comet"],["🦂","Scorpio X"],["👽","Emperor Vex"]];
+document.head.insertAdjacentHTML("beforeend",`<style>
+#bossFace{font-size:96px;text-align:center;transition:transform .4s,filter .3s}
+#bossHp{height:16px;background:#2a1230;border-radius:20px;overflow:hidden;margin:8px 0}
+#bossHp div{height:100%;background:linear-gradient(90deg,#ff4d7d,#ffc76b);transition:width .5s}
+.rage #bossFace{filter:drop-shadow(0 0 22px #ff2d55) hue-rotate(-40deg)}
+.shake{animation:shake .5s}.hit #bossFace{animation:hit .6s}.super #bossFace{animation:boom 1s}.dead #bossFace{transform:scale(2) rotate(40deg);filter:brightness(3);opacity:0;transition:1.2s}
+@keyframes shake{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+@keyframes hit{30%{transform:scale(.75) rotate(-12deg);filter:brightness(2.5)}}
+@keyframes boom{30%{transform:scale(1.6) rotate(20deg);filter:brightness(3)}60%{transform:scale(.6) rotate(-20deg)}}
+</style>`);
+$("home").querySelector("h2").insertAdjacentHTML("beforebegin",'<button id="bossOpen">👾 BOSS FIGHT</button>');
+$("home").insertAdjacentHTML("afterend",`<section id="bossGame" class="panel hidden"><h2 id="bossName"></h2><div id="bossFace"></div><div id="bossHp"><div></div></div>
+<div class="topline"><span id="bossLives"></span><span id="bossCombo"></span><span id="bossTime"></span></div>
+<div class="question" id="bossQ"></div><div id="bossOpts"></div><p id="bossMsg"></p><button id="bossAgain" class="hidden">🔄 PLAY AGAIN</button><button id="bossBack" style="background:#293550">← HOME</button></section>`);
+let boss,qs,i,hp,hearts,combo,time,clock,wait,done;
+const box=$("bossGame");
+const stop=()=>{clearInterval(clock);clearTimeout(wait)};
+const fx=c=>{box.classList.remove("shake","hit","super");void box.offsetWidth;box.classList.add(c)};
+function hud(){$("bossHp").firstChild.style.width=hp+"%";$("bossLives").textContent="❤️".repeat(hearts)||"💔";$("bossCombo").textContent="⚡ Combo "+combo+"/3";box.classList.toggle("rage",hp>0&&hp<=30)}
+function start(){
+  stop();const day=Math.floor(Date.now()/86400000);boss=BOSSES[day%BOSSES.length];
+  qs=shuffle([...custom.football,...custom.ufc]);i=0;hp=100;hearts=3;combo=0;
+  box.classList.remove("dead","shake","hit","super");$("bossName").textContent="Boss: "+boss[1];$("bossFace").textContent=boss[0];
+  $("bossAgain").classList.add("hidden");ask();
+}
+function ask(){
+  done=false;hud();const q=qs[i%qs.length],good=q[1][q[2]];
+  time=hp<=30?10:20;$("bossTime").textContent="⏱️ "+time+"s";$("bossMsg").textContent=hp<=30?"🔥 Boss is angry! Only 10 seconds!":"";
+  $("bossQ").textContent=q[0];const o=$("bossOpts");o.innerHTML="";
+  shuffle(q[1]).forEach(a=>{const d=document.createElement("div");d.className="option";d.textContent=a;d.onclick=()=>answer(a,good);o.appendChild(d)});
+  clock=setInterval(()=>{time--;$("bossTime").textContent="⏱️ "+time+"s";if(time<=0)answer(null,good)},1000);
+}
+function answer(a,good){
+  if(done)return;done=true;clearInterval(clock);
+  document.querySelectorAll("#bossOpts .option").forEach(e=>{if(e.textContent===good)e.classList.add("correct");else if(e.textContent===a)e.classList.add("wrong")});
+  if(a===good){
+    totalCorrect++;combo++;
+    if(combo===3){hp-=30;combo=0;fx("super");beep(1200);$("bossMsg").textContent="💥 SUPER ATTACK!"}
+    else{hp-=10;fx("hit");beep(850);$("bossMsg").textContent="🔫 Laser hit!"}
+  }else{hearts--;combo=0;fx("shake");beep(200);$("bossMsg").textContent="👊 "+boss[1]+" hit you!"}
+  hp=Math.max(0,hp);hud();save();
+  wait=setTimeout(()=>{if(hp===0||hearts===0)return end();i++;ask()},1500);
+}
+function end(){
+  const win=hp===0;let gain=0;played++;
+  if(win){
+    box.classList.remove("hit","super","rage");box.classList.add("dead");
+    let badges=[];try{badges=JSON.parse(localStorage.getItem("qa_badges")||"[]")}catch(e){}
+    const today=new Date().toISOString().slice(0,10);
+    gain=localStorage.getItem("qa_boss_day")===today?30:100;
+    if(!badges.includes(boss[1]))badges.push(boss[1]);
+    try{localStorage.setItem("qa_badges",JSON.stringify(badges));localStorage.setItem("qa_boss_day",today)}catch(e){}
+    xp+=gain;
+    $("bossMsg").textContent=`🌟 You defeated ${boss[1]}! +${gain} XP. Badges: ${badges.length}/${BOSSES.length} 🏅`;
+  }else $("bossMsg").textContent=boss[1]+" wins… try again!";
+  save();updateStats();$("bossQ").textContent=win?"🏆 VICTORY!":"💀 GAME OVER";$("bossOpts").innerHTML="";$("bossAgain").classList.remove("hidden");
+}
+$("bossOpen").onclick=()=>{$("home").classList.add("hidden");box.classList.remove("hidden");start()};
+$("bossAgain").onclick=start;
+$("bossBack").onclick=()=>{stop();box.classList.add("hidden");goHome()};
+})();
+</script>
 </body>
 </html>
