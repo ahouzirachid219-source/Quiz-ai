@@ -202,7 +202,8 @@ football:[
 ["Which club is nicknamed The Gunners?",["Arsenal","Chelsea","Tottenham","Newcastle"],0],
 ["Which nation won Euro 2024?",["England","France","Spain","Portugal"],2],
 ["What is the maximum number of substitutions generally allowed in modern top-level football matches?",["2","3","5","8"],2],
-["Which Moroccan player is Hakim Ziyech?",["Goalkeeper","Footballer","Tennis player","Boxer"],1]
+["Which Moroccan player is Hakim Ziyech?",["Goalkeeper","Footballer","Tennis player","Boxer"],1],
+["Which Moroccan goalkeeper starred at the 2022 World Cup?",["Yassine Bounou","Munir El Kajoui","Reda Tagnaouti","Ayoub El Khayati"],0]
 ],
 ufc:[
 ["What does UFC stand for?",["Ultimate Fighting Championship","United Fight Club","Universal Fighting Competition","Ultimate Football Championship"],0],
@@ -275,7 +276,7 @@ $("soundSetting").value=soundOn?"on":"off";
 function beep(f=600){if(!soundOn)return;try{const C=window.AudioContext||window.webkitAudioContext,c=new C(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=f;g.gain.value=.06;o.start();o.stop(c.currentTime+.12);o.onended=()=>c.close()}catch(e){}}
 function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function decode(t){const e=document.createElement("textarea");e.innerHTML=t;return e.value}
-function makeCustomQuestions(id,n){const b=custom[id]||[];if(b.length<n)throw Error("Not enough questions in this category.");return shuffle(b).slice(0,n).map(q=>{let a=shuffle(q[1]);return{question:q[0],answers:a,correct:a.indexOf(q[1][q[2]])}})}
+function makeCustomQuestions(id,n){const b=custom[id]||[];if(!b.length)throw Error("Not enough questions in this category.");return shuffle(b).slice(0,n).map(q=>{let a=shuffle(q[1]);return{question:q[0],answers:a,correct:a.indexOf(q[1][q[2]])}})}
 async function fetchQuestions(id,n,diff){const u=new URL("https://opentdb.com/api.php");u.searchParams.set("amount",n);u.searchParams.set("category",id);u.searchParams.set("type","multiple");if(diff)u.searchParams.set("difficulty",diff);const r=await fetch(u);if(!r.ok)throw Error("Network problem");const data=await r.json();if(data.response_code!==0)throw Error("Not enough questions for this selection.");const out=[],seen=new Set();data.results.forEach(q=>{const question=decode(q.question),key=question.toLowerCase().trim();if(seen.has(key))return;seen.add(key);const correctAnswer=decode(q.correct_answer),answers=shuffle([...q.incorrect_answers.map(decode),correctAnswer]);out.push({question,answers,correct:answers.indexOf(correctAnswer)})});if(out.length<n)throw Error("Not enough unique questions. Try another difficulty.");return shuffle(out).slice(0,n)}
 
 function dailyChallenge(){const today=new Date().toISOString().slice(0,10);if(localStorage.getItem("qa_daily")===today){alert("You have already completed today's challenge! Come back tomorrow.");return}const a=categories.filter(c=>typeof c[2]==="number"),c=a[Math.floor(Math.random()*a.length)];currentCategory={name:c[1],id:c[2]};dailyMode=true;$("categoryTitle").textContent="📅 Daily Challenge: "+c[1];$("amount").value="10";$("difficulty").value="";show("settings")}
